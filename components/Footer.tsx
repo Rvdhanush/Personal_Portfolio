@@ -21,7 +21,7 @@ const Footer = () => {
   const socialLinks = [
     {
       icon: Linkedin,
-      href: 'https://linkedin.com/in/dhanush-rv-365b3b184',
+      href: 'https://www.linkedin.com/in/dhanush-rathinavelu-365b3b184/',
       label: 'LinkedIn'
     },
     {

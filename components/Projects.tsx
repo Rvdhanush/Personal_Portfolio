@@ -17,7 +17,7 @@ const Projects = () => {
       impact: '41% WER reduction (0.964→0.564); outperformed larger IndicWhisper baseline (0.564 vs 0.879 CS-WER) while eliminating repetition-collapse hallucinations.',
       technologies: ['Whisper', 'LoRA/PEFT', 'Hugging Face', 'FastAPI', 'Python', 'ASR', 'Code-Switching'],
       icon: Mic,
-      github: 'https://github.com/Rvdhanush/whisper-small-tanglish-lora',
+      github: 'https://github.com/Rvdhanush/indic_codeswitched_asr',
       demo: '#',
       color: 'primary',
       priority: 'main'

@@ -41,7 +41,7 @@ const Contact = () => {
     {
       icon: Linkedin,
       label: 'LinkedIn',
-      link: 'https://linkedin.com/in/dhanush-rv-365b3b184',
+      link: 'https://www.linkedin.com/in/dhanush-rathinavelu-365b3b184/',
       color: 'blue'
     },
     {
