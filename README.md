@@ -1,231 +1,132 @@
-# 🌟 Dhanush Rathinavelu - Portfolio Website
+# Dhanush Rathinavelu — Portfolio
 
-> A professional, modern portfolio website showcasing expertise in Machine Learning, Data Science, and AI development.
+> Fine-tuning speech models, building LLM observability layers, and shipping multilingual AI pipelines at production scale.
 
-**🔗 Live Site**: [https://dhanushrv.vercel.app](https://dhanushrv.vercel.app)
-
----
-
-## 📋 Table of Contents
-
-- [✨ Features](#-features)
-- [🛠️ Tech Stack](#️-tech-stack)
-- [📁 Project Structure](#-project-structure)
-- [🚀 Getting Started](#-getting-started)
-- [📝 Customization](#-customization)
-- [🎨 Design System](#-design-system)
-- [📱 Responsive Design](#-responsive-design)
-- [🚀 Deployment](#-deployment)
-- [📞 Contact](#-contact)
+**Live**: [https://dhanushrv.vercel.app](https://dhanushrv.vercel.app) · **GitHub**: [Rvdhanush/Personal_Portfolio](https://github.com/Rvdhanush/Personal_Portfolio)
 
 ---
 
-## ✨ Features
-
-- **🎨 Modern Design**: Clean, minimal, and recruiter-friendly interface
-- **📱 Fully Responsive**: Optimized for all devices and screen sizes
-- **🎭 Smooth Animations**: Framer Motion powered animations for enhanced UX
-- **⚡ Interactive Components**: Engaging user interface with hover effects
-- **🔍 SEO Optimized**: Meta tags and structured content for better visibility
-- **🌙 Dark Mode Support**: Professional light and dark themes
-- **📄 Resume Download**: Direct resume download functionality
-- **📧 Contact Integration**: Direct email and social media links
-
----
-
-## 🛠️ Tech Stack
+## Tech Stack
 
 | Category | Technologies |
 |----------|-------------|
-| **Framework** | Next.js 14 with App Router |
-| **Styling** | Tailwind CSS with custom design system |
-| **Animations** | Framer Motion for smooth transitions |
-| **Icons** | Lucide React for consistent iconography |
-| **Language** | TypeScript for full type safety |
-| **Deployment** | Vercel with automatic CI/CD |
+| Framework | Next.js 14 (App Router) |
+| Styling | Tailwind CSS — `darkMode: 'class'` |
+| Animations | Framer Motion |
+| Icons | Lucide React |
+| Language | TypeScript (strict) |
+| Deployment | Vercel (auto CI/CD from main) |
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 PORTFOLIO/
-├── 📁 app/
-│   ├── 🎨 globals.css          # Global styles and Tailwind imports
-│   ├── 📄 layout.tsx           # Root layout component
-│   └── 🏠 page.tsx             # Main page component
-├── 📁 components/
-│   ├── 🧭 Navigation.tsx       # Sticky navigation bar
-│   ├── 🦸 Hero.tsx            # Hero section with animated titles
-│   ├── 👤 About.tsx           # About section with bio and education
-│   ├── 💻 Skills.tsx          # Technical skills showcase
-│   ├── 💼 Experience.tsx      # Work experience details
-│   ├── 🚀 Projects.tsx        # Project portfolio
-│   ├── 👑 Leadership.tsx      # Leadership experience
-│   ├── 🏆 Certifications.tsx  # Professional certifications
-│   ├── 📞 Contact.tsx         # Contact information
-│   └── 🔗 Footer.tsx          # Footer with quick links
-├── 📁 public/
-│   └── 📄 resume.pdf          # Resume file
-├── 📦 package.json            # Dependencies and scripts
-├── ⚙️ tailwind.config.js      # Tailwind configuration
-├── 📝 tsconfig.json           # TypeScript configuration
-└── 📖 README.md               # Project documentation
+├── app/
+│   ├── globals.css           # Global styles, Tailwind, mobile overrides
+│   ├── layout.tsx            # Root layout — ScrollProgressBar, Navigation, MobileBottomNav
+│   └── page.tsx              # Main page, scroll-based section tracking
+├── components/
+│   ├── Navigation.tsx        # Desktop/tablet nav + dark mode toggle (transparent on mobile)
+│   ├── MobileBottomNav.tsx   # Fixed bottom bar (mobile only) + floating scroll-to-top
+│   ├── ScrollProgressBar.tsx # 3px scroll progress bar at top (z-60)
+│   ├── Hero.tsx              # Hero — Open to Work badge, resume download, Web Share
+│   ├── About.tsx             # About — professional summary, What I'm Building Now card
+│   ├── Skills.tsx            # Skills — 4 categories, uniform blue styling
+│   ├── Experience.tsx        # Experience — InCruiter (current) + Schnell Energy
+│   ├── Projects.tsx          # Projects — Show More/Less on mobile, 10 projects
+│   ├── Leadership.tsx        # FOSS Club leadership
+│   ├── Certifications.tsx    # Professional certifications
+│   ├── Contact.tsx           # Contact — copy email button (mobile), social links
+│   └── Footer.tsx            # Footer — quick links, scroll to top
+├── hooks/
+│   └── useMobile.ts          # Viewport detection hook + animation config
+├── public/
+│   └── Dhanush_Rathinavelu .pdf   # Resume (latest)
+├── tailwind.config.js        # darkMode: 'class', custom colors, fonts, keyframes
+├── tsconfig.json
+└── next.config.js
 ```
 
 ---
 
-## 🚀 Getting Started
+## Features
 
-### 📋 Prerequisites
+**Content**
+- Two internships: InCruiter (Nov 2025–Present, Bengaluru) + Schnell Energy (Jul–Dec 2024)
+- 10 projects with GitHub links, impact metrics, and tech tags
+- Skills across 4 categories — updated to include VAPI, DSPy, Structlog, Whisper, LoRA/PEFT, YOLOv8, Prometheus, Grafana, Loki, Pinecone and more
+- 5 certifications, FOSS Club leadership section
 
-- **Node.js** 18+ 
-- **npm** or **yarn** package manager
+**Desktop & Tablet**
+- Sticky navbar with smooth scroll and active section highlighting
+- Framer Motion section animations (`whileInView`, `amount: 0.05`, `-80px margin`)
+- Dark / light mode toggle persisted to `localStorage`
+- Scroll progress bar
 
-### ⚡ Quick Start
+**Mobile (primary focus)**
+- Fixed bottom navigation bar — Home · Skills · Experience · Projects · Contact
+- Floating scroll-to-top button (appears after 400px scroll, sits above bottom bar)
+- All Framer Motion animations disabled via CSS — sections render instantly
+- "Open to Opportunities" pulsing green badge in hero
+- Web Share API button — triggers native share sheet (clipboard fallback)
+- Projects collapsed to 4 cards with Show More / Show Less toggle
+- One-tap copy email button in Contact section
+- Transparent navbar on mobile — dark mode toggle floats in top-right corner
+- iOS safe-area inset support on bottom nav
 
-1. **📥 Clone the repository**
-   ```bash
-   git clone https://github.com/Rvdhanush/Personal_Portfolio.git
-   cd Personal_Portfolio
-   ```
-
-2. **📦 Install dependencies**
-   ```bash
-   npm install
-   # or
-   yarn install
-   ```
-
-3. **🚀 Run the development server**
-   ```bash
-   npm run dev
-   # or
-   yarn dev
-   ```
-
-4. **🌐 Open your browser**
-   Navigate to [http://localhost:3000](http://localhost:3000)
+**Dark Mode**
+- Tailwind `darkMode: 'class'` — toggled by sun/moon button in navbar
+- Preference saved in `localStorage`, read before first paint (no flash)
+- Falls back to system preference (`prefers-color-scheme`) on first visit
 
 ---
 
-## 📝 Customization
-
-### 👤 Personal Information
-
-Update these files with your information:
-
-| File | Content |
-|------|---------|
-| `components/Hero.tsx` | Name and professional titles |
-| `components/About.tsx` | Bio, education, and coursework |
-| `components/Experience.tsx` | Work experience details |
-| `components/Projects.tsx` | Project portfolio |
-| `components/Contact.tsx` | Contact information |
-
-### 🎨 Styling
-
-- **Colors**: Modify `tailwind.config.js` for color schemes
-- **Global Styles**: Update `app/globals.css` for custom styles
-- **Components**: Adjust styles in individual component files
-
-### 📄 Resume
-
-Replace `public/resume.pdf` with your actual resume file
-
----
-
-## 🎨 Design System
-
-### 🎯 Color Palette
-
-- **Primary**: Blue shades for main actions and highlights
-- **Dark**: Gray shades for text and backgrounds
-- **Accent**: Various colors for different skill categories
-
-### ✍️ Typography
-
-- **Headings**: Inter font family for modern, clean look
-- **Body**: Inter for optimal readability
-- **Code**: JetBrains Mono for technical content
-
-### 🧩 Components
-
-- **Cards**: Consistent design with hover effects and glassmorphism
-- **Buttons**: Primary and secondary styles with smooth transitions
-- **Navigation**: Sticky header with smooth scrolling behavior
-
----
-
-## 📱 Responsive Design
-
-Fully responsive across all devices:
-
-| Breakpoint | Screen Size | Optimizations |
-|------------|-------------|---------------|
-| **Mobile** | < 640px | Stacked layout, mobile navigation |
-| **Tablet** | 640px - 1024px | Optimized spacing and typography |
-| **Desktop** | > 1024px | Full layout with animations |
-
----
-
-## 🚀 Deployment
-
-### 🏗️ Build for Production
+## Getting Started
 
 ```bash
-npm run build
-# or
-yarn build
+git clone https://github.com/Rvdhanush/Personal_Portfolio.git
+cd Personal_Portfolio
+npm install
+npm run dev
 ```
 
-### 🌐 Deploy Options
+Open [http://localhost:3000](http://localhost:3000)
 
-- **✅ Vercel** (Recommended): Automatic deployment from GitHub
-- **Netlify**: Alternative with similar features
-- **AWS/GCP**: For custom hosting solutions
-
-### 🔄 Automatic Deployment
-
-This project is configured for automatic deployment:
-1. Push changes to GitHub
-2. Vercel automatically builds and deploys
-3. Live site updates in ~2 minutes
+**Build for production**
+```bash
+npm run build
+npm run start
+```
 
 ---
 
-## 🔧 Available Scripts
+## Updating Content
 
-| Script | Description |
-|--------|-------------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm run start` | Start production server |
-| `npm run lint` | Run ESLint |
-
----
-
-## 📄 License
-
-This project is licensed under the **MIT License**.
+| What | File |
+|------|------|
+| Hero tagline / resume file | `components/Hero.tsx` |
+| About summary / current work | `components/About.tsx` |
+| Experience entries | `components/Experience.tsx` |
+| Projects | `components/Projects.tsx` |
+| Skills | `components/Skills.tsx` |
+| Contact details | `components/Contact.tsx`, `components/Footer.tsx` |
+| Resume PDF | `public/` — update filename in `Hero.tsx` href |
 
 ---
 
-## 📞 Contact
+## Deployment
+
+Push to `main` → Vercel builds and deploys automatically (~2 min).
+No `vercel.json` needed — default settings work.
+
+---
+
+## Contact
 
 **Dhanush Rathinavelu**
-
-- 📧 **Email**: [veludhanush93@gmail.com](mailto:veludhanush93@gmail.com)
-- 💼 **LinkedIn**: [dhanush-rv-365b3b184](https://linkedin.com/in/dhanush-rv-365b3b184)
-- 🐙 **GitHub**: [Rvdhanush](https://github.com/Rvdhanush)
-- 🌐 **Portfolio**: [https://dhanushrv.vercel.app](https://dhanushrv.vercel.app)
-
----
-
-<div align="center">
-
-**Built with ❤️ using Next.js, Tailwind CSS, and Framer Motion**
-
-⭐ **Star this repo if you found it helpful!** ⭐
-
-</div>
+- Email: [veludhanush93@gmail.com](mailto:veludhanush93@gmail.com)
+- LinkedIn: [dhanush-rathinavelu-365b3b184](https://www.linkedin.com/in/dhanush-rathinavelu-365b3b184/)
+- GitHub: [Rvdhanush](https://github.com/Rvdhanush)
+- Portfolio: [dhanushrv.vercel.app](https://dhanushrv.vercel.app)
