@@ -65,9 +65,9 @@ const Navigation = () => {
   }
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-gray-100 dark:border-gray-800 shadow-sm">
+    <nav className="fixed top-0 left-0 right-0 z-50 md:bg-white/95 md:dark:bg-gray-900/95 md:backdrop-blur-sm md:border-b md:border-gray-100 md:dark:border-gray-800 md:shadow-sm">
       <div className="container-custom">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-end md:justify-between h-12 md:h-16">
 
           {/* Logo — hidden on mobile, visible on tablet+ */}
           <div className="hidden md:flex items-center gap-3">
