@@ -53,7 +53,7 @@ const Footer = () => {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.05, margin: "0px 0px -80px 0px" }}
           className="grid lg:grid-cols-4 gap-8"
         >
           {/* Brand Section */}

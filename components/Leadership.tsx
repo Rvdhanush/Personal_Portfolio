@@ -58,7 +58,7 @@ const Leadership = () => {
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
-          viewport={{ once: true, amount: 0.3 }}
+          viewport={{ once: true, amount: 0.05, margin: "0px 0px -80px 0px" }}
           className="max-w-4xl mx-auto"
         >
           {/* Section Header */}
