@@ -1,9 +1,15 @@
 'use client'
 
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Github, ExternalLink, TrendingUp, Code, Brain, Shield, Mic, Car, MessageSquare, Camera } from 'lucide-react'
+import { Github, ExternalLink, TrendingUp, Code, Brain, Shield, Mic, Car, MessageSquare, Camera, ChevronDown, ChevronUp } from 'lucide-react'
+import { useMobile } from '@/hooks/useMobile'
+
+const MOBILE_INITIAL_COUNT = 4
 
 const Projects = () => {
+  const isMobile = useMobile()
+  const [showAll, setShowAll] = useState(false)
   const projects = [
     {
       title: 'Tamil-English Code-Switched ASR: Failure Analysis & Targeted LoRA Fine-tuning',
@@ -193,7 +199,7 @@ const Projects = () => {
 
           {/* Projects Grid */}
           <div className="grid lg:grid-cols-2 gap-8">
-            {projects.map((project, index) => (
+            {(isMobile && !showAll ? projects.slice(0, MOBILE_INITIAL_COUNT) : projects).map((project, index) => (
               <motion.div
                 key={index}
                 variants={itemVariants}
@@ -265,6 +271,23 @@ const Projects = () => {
               </motion.div>
             ))}
           </div>
+
+          {/* Show More / Show Less — mobile only */}
+          {isMobile && projects.length > MOBILE_INITIAL_COUNT && (
+            <div className="mt-6 text-center">
+              <button
+                type="button"
+                onClick={() => setShowAll(prev => !prev)}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border-2 border-primary-600 text-primary-600 dark:text-primary-400 dark:border-primary-400 font-semibold text-sm"
+              >
+                {showAll ? (
+                  <><ChevronUp size={18} /> Show Less</>
+                ) : (
+                  <><ChevronDown size={18} /> Show {projects.length - MOBILE_INITIAL_COUNT} More Projects</>
+                )}
+              </button>
+            </div>
+          )}
 
           {/* Call to Action */}
           <motion.div variants={itemVariants} className="mt-12 text-center">

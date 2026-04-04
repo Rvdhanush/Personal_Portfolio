@@ -1,9 +1,18 @@
 'use client'
 
+import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, Phone, MapPin, Linkedin, Github } from 'lucide-react'
+import { Mail, Phone, MapPin, Linkedin, Github, Copy, Check } from 'lucide-react'
 
 const Contact = () => {
+  const [copied, setCopied] = useState(false)
+
+  const copyEmail = () => {
+    navigator.clipboard.writeText('veludhanush93@gmail.com')
+    setCopied(true)
+    setTimeout(() => setCopied(false), 2000)
+  }
+
   const contactInfo = [
     {
       icon: Mail,
@@ -108,6 +117,22 @@ const Contact = () => {
                   </div>
                 </motion.a>
               ))}
+            </div>
+
+            {/* Copy Email — mobile-friendly one-tap action */}
+            <div className="mt-4 md:hidden">
+              <button
+                type="button"
+                onClick={copyEmail}
+                className={`w-full flex items-center justify-center gap-2 py-3 px-4 rounded-lg border-2 font-semibold text-sm transition-colors ${
+                  copied
+                    ? 'border-green-500 text-green-600 bg-green-50'
+                    : 'border-primary-600 text-primary-600 bg-white'
+                }`}
+              >
+                {copied ? <Check size={18} /> : <Copy size={18} />}
+                {copied ? 'Email Copied!' : 'Copy Email Address'}
+              </button>
             </div>
           </motion.div>
 

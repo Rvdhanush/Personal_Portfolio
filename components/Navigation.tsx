@@ -81,11 +81,11 @@ const Navigation = () => {
             ))}
           </div>
 
-          {/* Mobile Menu Button — plain button, no Framer Motion */}
+          {/* Mobile Menu Button — only on tablets (md–lg); phones use bottom nav */}
           <button
             type="button"
             onClick={() => setIsOpen(prev => !prev)}
-            className="lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-gray-100"
+            className="hidden md:block lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-gray-100"
             aria-label="Toggle menu"
             aria-expanded={isOpen}
           >
@@ -94,9 +94,9 @@ const Navigation = () => {
         </div>
       </div>
 
-      {/* Mobile Navigation — CSS-driven, no Framer Motion */}
+      {/* Tablet Navigation dropdown — md to lg only */}
       <div
-        className={`lg:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 overflow-hidden transition-all duration-200 ${
+        className={`hidden md:block lg:hidden bg-white dark:bg-gray-900 border-t border-gray-100 dark:border-gray-800 overflow-hidden transition-all duration-200 ${
           isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
         }`}
         style={{ transitionProperty: 'max-height, opacity' }}
