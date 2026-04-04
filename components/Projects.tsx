@@ -66,9 +66,20 @@ const Projects = () => {
       impact: '22 FPS real-time processing with identity-consistent tracking across occlusions and re-entries.',
       technologies: ['YOLOv8', 'InsightFace', 'ArcFace', 'ByteTrack', 'Flask', 'SQLite', 'Python', 'OpenCV'],
       icon: Camera,
-      github: 'https://github.com/Rvdhanush',
+      github: 'https://github.com/Rvdhanush/-Intelligent-Face-Tracker-with-Auto--Registration-and-Visitor-Counting',
       demo: '#',
       color: 'purple',
+      priority: 'side'
+    },
+    {
+      title: 'AI-Powered Public Speaking Training Platform',
+      description: 'SpeakCoach — a gamified platform using Google Gemini AI for real-time speech analysis and training through three interactive games: Rapid Fire Analogies, The Conductor, and Triple Step.',
+      impact: 'Real-time performance metrics (energy levels, topic coherence, word integration) with analytics dashboard for skill development tracking.',
+      technologies: ['React 18', 'TypeScript', 'Vite', 'Node.js', 'Express.js', 'WebSockets', 'Google Gemini API', 'PostgreSQL'],
+      icon: Mic,
+      github: 'https://github.com/Rvdhanush/AI-Powered-Public-Speaking-Training-Platform',
+      demo: '#',
+      color: 'primary',
       priority: 'side'
     },
     {
