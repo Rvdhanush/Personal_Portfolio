@@ -1,10 +1,21 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Github, ExternalLink, TrendingUp, Code, Brain, Shield, Mic, Car, MessageSquare } from 'lucide-react'
+import { Github, ExternalLink, TrendingUp, Code, Brain, Shield, Mic, Car, MessageSquare, Camera } from 'lucide-react'
 
 const Projects = () => {
   const projects = [
+    {
+      title: 'Tamil-English Code-Switched ASR: Failure Analysis & Targeted LoRA Fine-tuning',
+      description: 'Conducted first structured failure taxonomy for Tanglish ASR evaluating Whisper, IndicWhisper, and Wav2Vec2. Synthesized code-switching data (IndicVoices-R Tamil + LibriSpeech English). Fine-tuned Whisper-small via targeted LoRA (r=32, 1.44% parameters) with 3× failure-category oversampling. Published LoRA adapter on HuggingFace with FastAPI /compare endpoint for live Tanglish transcription demo.',
+      impact: '41% WER reduction (0.964→0.564); outperformed larger IndicWhisper baseline (0.564 vs 0.879 CS-WER) while eliminating repetition-collapse hallucinations.',
+      technologies: ['Whisper', 'LoRA/PEFT', 'Hugging Face', 'FastAPI', 'Python', 'ASR', 'Code-Switching'],
+      icon: Mic,
+      github: 'https://github.com/Rvdhanush/whisper-small-tanglish-lora',
+      demo: '#',
+      color: 'primary',
+      priority: 'main'
+    },
     {
       title: 'LanPaint-ComfyUI',
       description: 'Interactive local image editing and generation workflow built on ComfyUI with efficient diffusion pipelines and node customizations.',
@@ -39,26 +50,26 @@ const Projects = () => {
       priority: 'main'
     },
     {
-      title: 'AI-Powered Public Speaking Training Platform',
-      description: 'Comprehensive platform for improving public speaking skills using AI-driven feedback, speech analysis, and personalized training modules.',
-      impact: 'Helps users develop confidence and improve communication skills through AI-powered coaching and real-time feedback.',
-      technologies: ['AI/ML', 'Speech Recognition', 'NLP', 'Python', 'React', 'TensorFlow', 'OpenAI API'],
-      icon: Mic,
-      github: 'https://github.com/Rvdhanush/AI-Powered-Public-Speaking-Training-Platform',
-      demo: '#',
-      color: 'primary',
-      priority: 'main'
-    },
-    {
       title: 'Adaptive RAG System with Web Search',
       description: 'Intelligent question-answering system combining document retrieval with web search capabilities and LLM-based document grading.',
-      impact: 'Implemented LLM-based document grading to filter irrelevant results, improving answer quality by 35%.',
+      impact: 'LLM-based document grading filters irrelevant results, improving answer quality by 35%.',
       technologies: ['RAG', 'LLM', 'Web Search', 'Document Grading', 'Python', 'FastAPI', 'Vector DB'],
       icon: Brain,
       github: 'https://github.com/Rvdhanush/-Adaptive-RAG-system-with-web-search',
       demo: '#',
       color: 'green',
       priority: 'main'
+    },
+    {
+      title: 'Real-time Face Tracking & Visitor Analytics',
+      description: 'Orchestrated multi-stage CV pipeline — YOLOv8 → InsightFace ArcFace (512-dim embeddings) → Kalman filter ByteTrack MOT → SQLite — with quality-gated face filtering and entry/exit detection on RTSP streams. Shipped Flask dashboard with live MJPEG streaming, real-time visitor statistics, and config-driven GPU acceleration.',
+      impact: '22 FPS real-time processing with identity-consistent tracking across occlusions and re-entries.',
+      technologies: ['YOLOv8', 'InsightFace', 'ArcFace', 'ByteTrack', 'Flask', 'SQLite', 'Python', 'OpenCV'],
+      icon: Camera,
+      github: 'https://github.com/Rvdhanush',
+      demo: '#',
+      color: 'purple',
+      priority: 'side'
     },
     {
       title: 'Face Mask Detection using MobileNetV2',
@@ -85,7 +96,7 @@ const Projects = () => {
     {
       title: 'Luminator Assistant Chatbot (OpenAI Model)',
       description: 'Domain-specific AI chatbot developed during Schnell Energy internship using OpenAI models for field engineer assistance.',
-      impact: 'Improved field engineers\' efficiency by 50% and reduced support tickets by 35% through intelligent assistance.',
+      impact: "Improved field engineers' efficiency by 50% and reduced support tickets by 35% through intelligent assistance.",
       technologies: ['OpenAI API', 'GPT Models', 'FastAPI', 'Docker', 'RAG', 'Python', 'Company Knowledge Base'],
       icon: MessageSquare,
       github: 'https://github.com/Rvdhanush/LUMINATOR-ASSISTANT-CHATBOT-OPENAI-MODEL-',
@@ -183,7 +194,7 @@ const Projects = () => {
                     <project.icon className="w-6 h-6" />
                   </div>
                   <div className="flex-1">
-                    <div className="flex items-center gap-2 mb-2">
+                    <div className="flex items-center gap-2 mb-2 flex-wrap">
                       <h3 className="text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary-600 transition-colors">
                         {project.title}
                       </h3>
@@ -251,7 +262,7 @@ const Projects = () => {
                 Interested in Collaborating?
               </h3>
               <p className="text-gray-600 dark:text-gray-300 mb-6 max-w-2xl mx-auto">
-                I'm always open to discussing new opportunities, interesting projects, or potential collaborations. 
+                I'm always open to discussing new opportunities, interesting projects, or potential collaborations.
                 Let's build something amazing together!
               </p>
               <a

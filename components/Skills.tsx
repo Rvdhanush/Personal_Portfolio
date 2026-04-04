@@ -12,15 +12,15 @@ const Skills = () => {
     },
     {
       title: 'Tools & Frameworks',
-      skills: ['FastAPI', 'Flask', 'Docker', 'Kubernetes', 'Git', 'VS Code', 'Jupyter', 'Anaconda', 'Selenium', 'Colab', 'LangChain', 'LangGraph', 'ComfyUI']
+      skills: ['FastAPI', 'Flask', 'Docker', 'Kubernetes', 'Git', 'VS Code', 'Jupyter', 'Anaconda', 'Selenium', 'Colab', 'LangChain', 'LangGraph', 'ComfyUI', 'VAPI', 'Jinja2', 'DSPy', 'Structlog', 'N8N', 'Millis']
     },
     {
       title: 'ML & AI',
-      skills: ['TensorFlow', 'PyTorch', 'Keras', 'scikit-learn', 'NumPy', 'Pandas', 'SciPy', 'OpenCV', 'spaCy', 'Hugging Face', 'Matplotlib', 'Seaborn', 'Plotly']
+      skills: ['TensorFlow', 'PyTorch', 'Keras', 'scikit-learn', 'NumPy', 'Pandas', 'SciPy', 'OpenCV', 'spaCy', 'Hugging Face', 'LoRA/PEFT', 'YOLOv8', 'InsightFace', 'MTCNN', 'Matplotlib', 'Seaborn', 'Plotly']
     },
     {
       title: 'Cloud Platforms & Databases',
-      skills: ['AWS', 'GCP', 'PostgreSQL', 'MongoDB', 'Redis', 'Analytics', 'PowerBI', 'Tableau', 'Pub/Sub', 'BigQuery', 'Cloud Storage']
+      skills: ['AWS', 'GCP', 'BigQuery', 'Pub/Sub', 'Cloud Functions', 'PostgreSQL', 'MongoDB', 'Redis', 'FAISS', 'Pinecone', 'Prometheus', 'Grafana', 'Loki', 'PowerBI', 'Tableau']
     }
   ]
 

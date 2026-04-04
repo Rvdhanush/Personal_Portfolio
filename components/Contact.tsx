@@ -22,7 +22,7 @@ const Contact = () => {
     {
       icon: MapPin,
       label: 'Location',
-      value: 'Coimbatore, Tamil Nadu, India',
+      value: 'Bengaluru, Karnataka, India',
       link: '#',
       color: 'blue'
     }

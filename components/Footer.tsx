@@ -78,7 +78,7 @@ const Footer = () => {
               </div>
               <div className="flex items-center gap-3 text-gray-300">
                 <MapPin className="w-4 h-4 text-primary-400" />
-                <span>Coimbatore, Tamil Nadu, India</span>
+                <span>Bengaluru, Karnataka, India</span>
               </div>
             </div>
           </motion.div>
@@ -126,7 +126,7 @@ const Footer = () => {
           className="border-t border-gray-700 mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center"
         >
           <p className="text-gray-400 text-sm">
-            © 2024 Dhanush Rathinavelu. All rights reserved.
+            © 2025 Dhanush Rathinavelu. All rights reserved.
           </p>
           
           <button

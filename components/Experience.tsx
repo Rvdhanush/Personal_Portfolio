@@ -4,39 +4,72 @@ import { motion } from 'framer-motion'
 import { Briefcase, Calendar, MapPin, TrendingUp } from 'lucide-react'
 
 const Experience = () => {
-  const experience = {
-    company: 'Schnell Energy',
-    position: 'Data Science Intern',
-    duration: 'Jul–Dec 2024',
-    location: 'Coimbatore, Tamil Nadu (In-person)',
-    achievements: [
-      {
-        title: 'Real-time Data Pipeline Engineering',
-        description: 'Engineered real-time smart lighting data ingestion pipelines using Python, Pub/Sub, and GCP. Implemented data validation, error handling, and monitoring systems.',
-        impact: 'Improved data processing efficiency by 40% and reduced data loss by 95%'
-      },
-      {
-        title: 'BigQuery Schema Architecture & Optimization',
-        description: 'Designed comprehensive BigQuery schema architecture and optimized SQL workflows for complex analytics queries. Implemented partitioning and clustering strategies.',
-        impact: 'Improved query performance by 25% and reduced costs by 30%'
-      },
-      {
-        title: 'Scalable ETL Pipelines & IoT Migration',
-        description: 'Built scalable ETL pipelines and led IoT server migration project. Implemented automated data transformation workflows and real-time monitoring dashboards.',
-        impact: 'Reduced manual effort by 30% and improved system reliability by 50%'
-      },
-      {
-        title: 'AI Chatbot Development with RAG',
-        description: 'Developed a domain-specific RAG-based AI chatbot using GPT-4, FAISS, FastAPI, and Docker. Integrated with company knowledge base and implemented user feedback loops.',
-        impact: 'Improved field engineers\' efficiency by 50% and reduced support tickets by 35%'
-      },
-      {
-        title: 'Data Analytics & Visualization',
-        description: 'Created comprehensive dashboards and reports for stakeholders using Tableau and Python. Provided actionable insights for business decision-making.',
-        impact: 'Enabled data-driven decisions leading to 20% improvement in operational efficiency'
-      }
-    ]
-  }
+  const experiences = [
+    {
+      company: 'InCruiter India Pvt. Ltd.',
+      position: 'Data Scientist Intern',
+      duration: 'Nov 2025 – Present',
+      location: 'Bengaluru, India',
+      team: 'AI Services & Product Team',
+      products: ['IncBot', 'IncScreen', 'IncServe'],
+      achievements: [
+        {
+          title: 'STT/TTS Pipeline & Interview Call Scheduling',
+          description: 'Architected STT/TTS pipeline for IncScreen telephonic AI interviews, benchmarking VAPI, Millis AI, Azure Speech, and Whisper across 7 Indian languages. Built InterviewCallScheduler agent with dynamic model distribution, edge-case handling, and SSML-tuned TTS.',
+          impact: 'Sub-500ms TTS latency achieved in production telephonic interview pipeline'
+        },
+        {
+          title: 'Proctoring, Lip-sync Evaluation & DSPy Scoring',
+          description: 'Developed MTCNN proctoring pipeline (face/blur/lighting) for IncBot video interviews with real-candidate threshold tuning. Evaluated SyncNet, Wav2Lip, TalkNet, and LipFD lip-sync models. Implemented DSPy-based scoring optimization for candidate transcript evaluation.',
+          impact: 'Automated visual integrity checks across video interview sessions, reducing manual review overhead'
+        },
+        {
+          title: 'LLM Observability, CEFR Assessment & IncServe Benchmarking',
+          description: 'Created unified LLM observability layer (LLMDecorator + UnifiedLLMService) with Structlog logging and Jinja2/Mako prompt templating. Developed CEFR English assessment module with 4-section question bank and time-constrained multi-level scoring. Benchmarked 120B reasoning model for IncServe CandidateFeedback, CodingFeedback, and InterviewApproval.',
+          impact: 'Full structured observability across LLM calls covering latency, cost, token usage, and error traces'
+        },
+        {
+          title: 'MLOps Observability & Workflow Automation',
+          description: 'Established LLM/API observability architecture using Prometheus, Grafana, and Loki. Engineered workflow automation pipelines via n8n with Azure GPT-4.1, MongoDB, and 8+ API tools. Explored Azure custom voice cloning for regional TTS and constructed psychometric scoring modules with custom weightage schema.',
+          impact: 'End-to-end monitoring and automated orchestration across AI product pipelines'
+        }
+      ],
+      technologies: [
+        'Python', 'VAPI', 'Millis AI', 'Azure Speech', 'Whisper', 'MTCNN',
+        'DSPy', 'Structlog', 'Jinja2', 'LangChain', 'LangGraph', 'OpenAI API',
+        'Prometheus', 'Grafana', 'Loki', 'n8n', 'MongoDB', 'FastAPI', 'Docker', 'Git'
+      ]
+    },
+    {
+      company: 'Schnell Energy',
+      position: 'Data Science Intern',
+      duration: 'Jul 2024 – Dec 2024',
+      location: 'Coimbatore, India',
+      team: 'Data Engineering & Analytics',
+      products: [],
+      achievements: [
+        {
+          title: 'Domain-Specific RAG Chatbot',
+          description: 'Deployed domain-specific RAG chatbot using GPT-4 + FAISS with semantic retrieval and custom prompt engineering via FastAPI and Docker. Integrated with company knowledge base for field engineer query resolution.',
+          impact: 'Improved field engineer query resolution by 50%'
+        },
+        {
+          title: 'Real-time IoT ETL Pipelines on GCP',
+          description: 'Built real-time IoT ETL pipelines on GCP (BigQuery, Pub/Sub, Cloud Functions). Optimized BigQuery schema with partitioning and clustering strategies for smart lighting telemetry.',
+          impact: 'Improved query performance by 25% and reduced manual data effort by 30%'
+        },
+        {
+          title: 'IoT Server Migration to GCP',
+          description: 'Led IoT server migration to GCP, establishing scalable ETL architecture and automated data ingestion for smart lighting telemetry with real-time monitoring dashboards.',
+          impact: 'Improved system reliability by 50% while achieving scalable cloud-native architecture'
+        }
+      ],
+      technologies: [
+        'Python', 'GCP', 'BigQuery', 'Pub/Sub', 'Cloud Functions', 'FastAPI',
+        'Docker', 'GPT-4', 'FAISS', 'SQL', 'IoT', 'Tableau', 'Pandas', 'NumPy', 'Git'
+      ]
+    }
+  ]
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -74,83 +107,97 @@ const Experience = () => {
             </p>
           </motion.div>
 
-          {/* Experience Card */}
-          <motion.div variants={itemVariants} className="card">
-            {/* Header */}
-            <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
-              <div className="flex items-center gap-3 mb-4 lg:mb-0">
-                <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center">
-                  <Briefcase className="w-6 h-6 text-primary-600" />
-                </div>
-                <div>
-                  <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{experience.position}</h3>
-                  <p className="text-xl text-primary-600 font-semibold">{experience.company}</p>
-                </div>
-              </div>
-              
-              <div className="flex flex-col sm:flex-row gap-4 text-sm text-gray-600 dark:text-gray-300">
-                <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4" />
-                  <span>{experience.duration}</span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <MapPin className="w-4 h-4" />
-                  <span>{experience.location}</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Achievements */}
-            <div className="space-y-6">
-              <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">Key Achievements & Impact</h4>
-              
-              {experience.achievements.map((achievement, index) => (
-                <motion.div
-                  key={index}
-                  variants={itemVariants}
-                  className="border-l-4 border-primary-200 pl-4 py-2"
-                >
-                  <div className="flex items-start gap-3">
-                    <div className="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0"></div>
-                    <div className="flex-1">
-                      <h5 className="font-semibold text-gray-800 dark:text-gray-200 mb-1">
-                        {achievement.title}
-                      </h5>
-                      <p className="text-gray-600 dark:text-gray-300 mb-2">
-                        {achievement.description}
-                      </p>
-                      <div className="flex items-center gap-2 text-sm">
-                        <TrendingUp className="w-4 h-4 text-green-600" />
-                        <span className="text-green-700 dark:text-green-400 font-medium">
-                          {achievement.impact}
-                        </span>
-                      </div>
+          {/* Experience Cards */}
+          <div className="space-y-8">
+            {experiences.map((experience, expIndex) => (
+              <motion.div key={expIndex} variants={itemVariants} className="card">
+                {/* Header */}
+                <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between mb-6">
+                  <div className="flex items-center gap-3 mb-4 lg:mb-0">
+                    <div className="w-12 h-12 bg-primary-100 rounded-xl flex items-center justify-center">
+                      <Briefcase className="w-6 h-6 text-primary-600" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-gray-900 dark:text-white">{experience.position}</h3>
+                      <p className="text-xl text-primary-600 font-semibold">{experience.company}</p>
+                      {experience.team && (
+                        <p className="text-sm text-gray-500 dark:text-gray-400">{experience.team}</p>
+                      )}
                     </div>
                   </div>
-                </motion.div>
-              ))}
-            </div>
 
-            {/* Technologies Used */}
-            <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-700">
-              <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">Technologies & Tools</h4>
-              <div className="flex flex-wrap gap-2">
-                {[
-                  'Python', 'Google Cloud Platform', 'BigQuery', 'Pub/Sub', 'FastAPI', 
-                  'Docker', 'GPT-4', 'FAISS', 'SQL', 'IoT', 'Tableau', 'TensorFlow',
-                  'PyTorch', 'Pandas', 'NumPy', 'Scikit-learn', 'Apache Kafka',
-                  'Redis', 'MongoDB', 'Git', 'Docker Compose', 'Postman'
-                ].map((tech, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-2 bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-300 rounded-lg text-sm font-medium border border-primary-200 dark:border-primary-700"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+                  <div className="flex flex-col sm:flex-row gap-4 text-sm text-gray-600 dark:text-gray-300">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4" />
+                      <span>{experience.duration}</span>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <MapPin className="w-4 h-4" />
+                      <span>{experience.location}</span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Products */}
+                {experience.products.length > 0 && (
+                  <div className="mb-6 flex flex-wrap gap-2 items-center">
+                    <span className="text-sm font-semibold text-gray-700 dark:text-gray-300">Products:</span>
+                    {experience.products.map((product, i) => (
+                      <span key={i} className="px-2 py-1 bg-indigo-50 dark:bg-indigo-900/20 text-indigo-700 dark:text-indigo-300 rounded-md text-xs font-medium border border-indigo-200 dark:border-indigo-700">
+                        {product}
+                      </span>
+                    ))}
+                  </div>
+                )}
+
+                {/* Achievements */}
+                <div className="space-y-6">
+                  <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">Key Achievements & Impact</h4>
+
+                  {experience.achievements.map((achievement, index) => (
+                    <motion.div
+                      key={index}
+                      variants={itemVariants}
+                      className="border-l-4 border-primary-200 pl-4 py-2"
+                    >
+                      <div className="flex items-start gap-3">
+                        <div className="w-2 h-2 bg-primary-500 rounded-full mt-2 flex-shrink-0"></div>
+                        <div className="flex-1">
+                          <h5 className="font-semibold text-gray-800 dark:text-gray-200 mb-1">
+                            {achievement.title}
+                          </h5>
+                          <p className="text-gray-600 dark:text-gray-300 mb-2">
+                            {achievement.description}
+                          </p>
+                          <div className="flex items-center gap-2 text-sm">
+                            <TrendingUp className="w-4 h-4 text-green-600" />
+                            <span className="text-green-700 dark:text-green-400 font-medium">
+                              {achievement.impact}
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </motion.div>
+                  ))}
+                </div>
+
+                {/* Technologies Used */}
+                <div className="mt-8 pt-6 border-t border-gray-100 dark:border-gray-700">
+                  <h4 className="text-lg font-semibold text-gray-800 dark:text-gray-200 mb-4">Technologies & Tools</h4>
+                  <div className="flex flex-wrap gap-2">
+                    {experience.technologies.map((tech, index) => (
+                      <span
+                        key={index}
+                        className="px-3 py-2 bg-primary-50 dark:bg-primary-900/20 text-primary-700 dark:text-primary-300 rounded-lg text-sm font-medium border border-primary-200 dark:border-primary-700"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
 
           {/* Future Focus */}
           <motion.div variants={itemVariants} className="mt-8 text-center">
@@ -159,9 +206,10 @@ const Experience = () => {
                 Looking Forward
               </h3>
               <p className="text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
-                I'm actively seeking opportunities to apply my ML engineering skills in challenging environments, 
-                where I can contribute to building next-generation AI systems and continue growing as a professional. 
-                My experience at Schnell Energy has given me valuable insights into real-world ML deployment challenges.
+                I'm actively seeking full-time opportunities to apply my ML engineering skills in challenging environments,
+                where I can contribute to building next-generation AI systems and continue growing as a professional.
+                My internships across AI product development and data engineering have given me a strong foundation in
+                building production-grade intelligent systems.
               </p>
             </div>
           </motion.div>
