@@ -69,8 +69,8 @@ const Navigation = () => {
       <div className="container-custom">
         <div className="flex items-center justify-between h-16">
 
-          {/* Logo */}
-          <div className="flex items-center gap-3">
+          {/* Logo — hidden on mobile, visible on tablet+ */}
+          <div className="hidden md:flex items-center gap-3">
             <div className="w-10 h-10 bg-gradient-to-br from-primary-600 to-primary-500 rounded-lg flex items-center justify-center">
               <span className="text-white font-bold text-lg">DR</span>
             </div>
