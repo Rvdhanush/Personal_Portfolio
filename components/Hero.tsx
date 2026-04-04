@@ -121,7 +121,7 @@ const Hero = () => {
           {/* Description */}
           {isMobile ? (
             <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto leading-relaxed">
-              Building intelligent systems and data-driven solutions that drive business impact
+              Fine-tuning speech models, building LLM observability layers, and shipping multilingual AI pipelines at production scale
             </p>
           ) : (
             <motion.p
