@@ -1,11 +1,12 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Sun, Moon } from 'lucide-react'
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('home')
+  const [isDark, setIsDark] = useState(false)
 
   const navItems = [
     { name: 'Home', href: '#home' },
@@ -19,10 +20,13 @@ const Navigation = () => {
   ]
 
   useEffect(() => {
+    setIsDark(document.documentElement.classList.contains('dark'))
+  }, [])
+
+  useEffect(() => {
     const handleScroll = () => {
       const sections = navItems.map(item => item.href.substring(1))
       const scrollPosition = window.scrollY + 100
-
       for (let i = sections.length - 1; i >= 0; i--) {
         const section = document.getElementById(sections[i])
         if (section && section.offsetTop <= scrollPosition) {
@@ -31,20 +35,30 @@ const Navigation = () => {
         }
       }
     }
-
     window.addEventListener('scroll', handleScroll, { passive: true })
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
+  const toggleDark = () => {
+    const html = document.documentElement
+    if (html.classList.contains('dark')) {
+      html.classList.remove('dark')
+      localStorage.setItem('theme', 'light')
+      setIsDark(false)
+    } else {
+      html.classList.add('dark')
+      localStorage.setItem('theme', 'dark')
+      setIsDark(true)
+    }
+  }
+
   const scrollToSection = (href: string) => {
-    // Close menu first, then scroll after layout settles
     setIsOpen(false)
     setTimeout(() => {
       const id = href.substring(1)
       const element = document.getElementById(id)
       if (element) {
-        const navHeight = 64
-        const top = element.getBoundingClientRect().top + window.scrollY - navHeight
+        const top = element.getBoundingClientRect().top + window.scrollY - 64
         window.scrollTo({ top, behavior: 'smooth' })
       }
     }, 150)
@@ -54,6 +68,7 @@ const Navigation = () => {
     <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-gray-900/95 backdrop-blur-sm border-b border-gray-100 dark:border-gray-800 shadow-sm">
       <div className="container-custom">
         <div className="flex items-center justify-between h-16">
+
           {/* Logo */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-gradient-to-br from-primary-600 to-primary-500 rounded-lg flex items-center justify-center">
@@ -68,29 +83,37 @@ const Navigation = () => {
               <a
                 key={item.name}
                 href={item.href}
-                onClick={(e) => {
-                  e.preventDefault()
-                  scrollToSection(item.href)
-                }}
-                className={`nav-link ${
-                  activeSection === item.href.substring(1) ? 'nav-link-active' : ''
-                }`}
+                onClick={(e) => { e.preventDefault(); scrollToSection(item.href) }}
+                className={`nav-link ${activeSection === item.href.substring(1) ? 'nav-link-active' : ''}`}
               >
                 {item.name}
               </a>
             ))}
           </div>
 
-          {/* Mobile Menu Button — only on tablets (md–lg); phones use bottom nav */}
-          <button
-            type="button"
-            onClick={() => setIsOpen(prev => !prev)}
-            className="hidden md:block lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-gray-100"
-            aria-label="Toggle menu"
-            aria-expanded={isOpen}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          {/* Right side: dark toggle (all sizes) + hamburger (tablet only) */}
+          <div className="flex items-center gap-2">
+            {/* Dark / Light toggle */}
+            <button
+              type="button"
+              onClick={toggleDark}
+              aria-label="Toggle dark mode"
+              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-600 dark:text-gray-300 transition-colors"
+            >
+              {isDark ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+
+            {/* Hamburger — tablets only (md to lg) */}
+            <button
+              type="button"
+              onClick={() => setIsOpen(prev => !prev)}
+              className="hidden md:block lg:hidden p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 text-gray-900 dark:text-gray-100"
+              aria-label="Toggle menu"
+              aria-expanded={isOpen}
+            >
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
+          </div>
         </div>
       </div>
 

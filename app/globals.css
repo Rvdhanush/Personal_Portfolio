@@ -61,23 +61,20 @@
     box-sizing: border-box;
   }
   
-  /* Dark mode improvements */
-  @media (prefers-color-scheme: dark) {
-    html {
-      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
-    }
-    
-    body {
-      color: #f9fafb;
-      background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
-    }
-    
-    /* Dark mode mobile optimizations */
-    @media (max-width: 768px) {
-      html, body {
-        /* Simpler dark background for mobile */
-        background: #111827;
-      }
+  /* Dark mode — controlled by .dark class on <html> (set by toggle or system pref on load) */
+  html.dark {
+    background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+  }
+
+  html.dark body {
+    color: #f9fafb;
+    background: linear-gradient(135deg, #111827 0%, #1f2937 100%);
+  }
+
+  @media (max-width: 768px) {
+    html.dark,
+    html.dark body {
+      background: #111827;
     }
   }
   

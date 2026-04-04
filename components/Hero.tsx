@@ -1,13 +1,30 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Download, ArrowDown } from 'lucide-react'
+import { Download, ArrowDown, Share2 } from 'lucide-react'
 import { motion } from 'framer-motion'
 import { useMobile, getMobileAnimationConfig } from '@/hooks/useMobile'
 
 const Hero = () => {
   const [currentTitleIndex, setCurrentTitleIndex] = useState(0)
   const isMobile = useMobile()
+
+  const handleShare = async () => {
+    const shareData = {
+      title: 'Dhanush Rathinavelu — ML Engineer & Data Scientist',
+      text: 'Check out Dhanush\'s portfolio — ML Engineer, Generative AI Developer & Data Scientist',
+      url: 'https://dhanushrv.vercel.app',
+    }
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData)
+      } else {
+        await navigator.clipboard.writeText('https://dhanushrv.vercel.app')
+      }
+    } catch {
+      // user cancelled share
+    }
+  }
   const titles = [
     'Machine Learning Engineer',
     'Data Science Practitioner',
@@ -36,6 +53,17 @@ const Hero = () => {
           {...getMobileAnimationConfig(isMobile)}
           className="space-y-6"
         >
+          {/* Open to Work Badge */}
+          <div className="flex justify-center">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 bg-green-50 dark:bg-green-900/30 border border-green-200 dark:border-green-700 rounded-full text-xs font-semibold text-green-700 dark:text-green-400">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
+              </span>
+              Open to Opportunities
+            </span>
+          </div>
+
           {/* Greeting */}
           {isMobile ? (
             <p className="text-lg text-gray-600 dark:text-gray-300 font-medium">
@@ -123,6 +151,14 @@ const Hero = () => {
               >
                 Learn More
                 <ArrowDown size={20} />
+              </button>
+              <button
+                type="button"
+                onClick={handleShare}
+                className="inline-flex items-center gap-2 px-6 py-3 rounded-lg bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 font-medium hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
+              >
+                <Share2 size={20} />
+                Share
               </button>
             </div>
           ) : (
