@@ -6,9 +6,33 @@ import { Briefcase, Calendar, MapPin, TrendingUp } from 'lucide-react'
 const Experience = () => {
   const experiences = [
     {
+      company: 'CropIn Technology Solutions',
+      position: 'Data Science Intern',
+      duration: 'Jun 2026 – Present',
+      location: 'Bangalore, India',
+      team: 'AI Labs Applied Research Team',
+      products: [],
+      achievements: [
+        {
+          title: 'Geospatial Foundation Model Evaluation',
+          description: 'Evaluating 15+ geospatial foundation models (TerraMind, Presto, OLMoEarth) for satellite-based crop detection using Sentinel-1/Sentinel-2 imagery.',
+          impact: 'Comprehensive benchmarking across multiple remote sensing architectures'
+        },
+        {
+          title: 'Self-Supervised Learning Architecture Analysis',
+          description: 'Analyzing self-supervised learning architectures and benchmark performance across remote sensing tasks to identify optimal models for agricultural applications.',
+          impact: 'Driving model selection for satellite-based crop intelligence pipelines'
+        }
+      ],
+      technologies: [
+        'Python', 'PyTorch', 'Remote Sensing', 'Sentinel-1', 'Sentinel-2',
+        'Geospatial ML', 'Self-Supervised Learning', 'Foundation Models'
+      ]
+    },
+    {
       company: 'InCruiter India Pvt. Ltd.',
       position: 'Data Scientist Intern',
-      duration: 'Nov 2025 – Present',
+      duration: 'Nov 2025 – May 2026',
       location: 'Bengaluru, India',
       team: 'AI Services & Product Team',
       products: ['IncBot', 'IncScreen', 'IncServe'],
