@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Github, ExternalLink, TrendingUp, Code, Brain, Shield, Mic, Car, MessageSquare, Camera, ChevronDown, ChevronUp } from 'lucide-react'
+import { Github, TrendingUp, Code, Brain, Shield, Mic, Car, MessageSquare, Camera, ChevronDown, ChevronUp } from 'lucide-react'
 import { useMobile } from '@/hooks/useMobile'
 
 const MOBILE_INITIAL_COUNT = 4
@@ -18,7 +18,7 @@ const Projects = () => {
       technologies: ['Whisper', 'LoRA/PEFT', 'Hugging Face', 'FastAPI', 'Python', 'ASR', 'Code-Switching'],
       icon: Mic,
       github: 'https://github.com/Rvdhanush/indic_codeswitched_asr',
-      demo: '#',
+
       color: 'primary',
       priority: 'main'
     },
@@ -29,7 +29,7 @@ const Projects = () => {
       technologies: ['ComfyUI', 'Stable Diffusion', 'Python', 'Node Customization', 'Image Processing'],
       icon: Code,
       github: 'https://github.com/Rvdhanush/LanPaint-ComfyUI',
-      demo: '#',
+
       color: 'blue',
       priority: 'main'
     },
@@ -40,7 +40,7 @@ const Projects = () => {
       technologies: ['Python', 'PSO-FA', 'ML', 'Finance', 'Optimization'],
       icon: TrendingUp,
       github: 'https://github.com/Rvdhanush/ML-Enhanced-PSO-FA-Portfolio',
-      demo: '#',
+
       color: 'indigo',
       priority: 'main'
     },
@@ -51,7 +51,7 @@ const Projects = () => {
       technologies: ['RAG', 'LLM', 'Python', 'FastAPI', 'Vector DB'],
       icon: Brain,
       github: 'https://github.com/Rvdhanush/CLIMATEgpt',
-      demo: '#',
+
       color: 'green',
       priority: 'main'
     },
@@ -62,7 +62,7 @@ const Projects = () => {
       technologies: ['RAG', 'LLM', 'Web Search', 'Document Grading', 'Python', 'FastAPI', 'Vector DB'],
       icon: Brain,
       github: 'https://github.com/Rvdhanush/-Adaptive-RAG-system-with-web-search',
-      demo: '#',
+
       color: 'green',
       priority: 'main'
     },
@@ -73,7 +73,7 @@ const Projects = () => {
       technologies: ['YOLOv8', 'InsightFace', 'ArcFace', 'ByteTrack', 'Flask', 'SQLite', 'Python', 'OpenCV'],
       icon: Camera,
       github: 'https://github.com/Rvdhanush/-Intelligent-Face-Tracker-with-Auto--Registration-and-Visitor-Counting',
-      demo: '#',
+
       color: 'purple',
       priority: 'side'
     },
@@ -84,7 +84,7 @@ const Projects = () => {
       technologies: ['React 18', 'TypeScript', 'Vite', 'Node.js', 'Express.js', 'WebSockets', 'Google Gemini API', 'PostgreSQL'],
       icon: Mic,
       github: 'https://github.com/Rvdhanush/AI-Powered-Public-Speaking-Training-Platform',
-      demo: '#',
+
       color: 'primary',
       priority: 'side'
     },
@@ -95,7 +95,7 @@ const Projects = () => {
       technologies: ['MobileNetV2', 'CNN', 'Computer Vision', 'Edge Computing', 'Python', 'OpenCV', 'TensorFlow'],
       icon: Shield,
       github: 'https://github.com/Rvdhanush/Face-Mask-Detection-using-MobileNetV2',
-      demo: '#',
+
       color: 'purple',
       priority: 'side'
     },
@@ -106,7 +106,7 @@ const Projects = () => {
       technologies: ['ML', 'Data Analysis', 'Predictive Modeling', 'Python', 'Pandas', 'Scikit-learn', 'Sports Analytics'],
       icon: Car,
       github: 'https://github.com/Rvdhanush/2025_F1_Predictions',
-      demo: '#',
+
       color: 'orange',
       priority: 'side'
     },
@@ -117,7 +117,7 @@ const Projects = () => {
       technologies: ['OpenAI API', 'GPT Models', 'FastAPI', 'Docker', 'RAG', 'Python', 'Company Knowledge Base'],
       icon: MessageSquare,
       github: 'https://github.com/Rvdhanush/LUMINATOR-ASSISTANT-CHATBOT-OPENAI-MODEL-',
-      demo: '#',
+
       color: 'indigo',
       priority: 'schnell'
     }
@@ -259,13 +259,6 @@ const Projects = () => {
                   >
                     <Github size={16} />
                     View Code
-                  </a>
-                  <a
-                    href={project.demo}
-                    className="flex items-center gap-2 text-gray-600 dark:text-gray-300 hover:text-primary-600 transition-colors text-sm font-medium"
-                  >
-                    <ExternalLink size={16} />
-                    Live Demo
                   </a>
                 </div>
               </motion.div>

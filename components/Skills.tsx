@@ -1,26 +1,26 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { Code, Database, Cloud, Wrench, Sigma, BarChart3, Brain } from 'lucide-react'
+import { Code, Database, Cloud, Wrench, Brain, MessageSquare } from 'lucide-react'
 
 const Skills = () => {
   // Categorized skills with uniform blue styling
   const skillCategories = [
     {
-      title: 'Programming Languages',
-      skills: ['Python', 'SQL']
+      title: 'LLMs & Speech AI',
+      skills: ['Agentic AI', 'RAG', 'LangChain', 'LangGraph', 'LlamaIndex', 'DSPy', 'BERT', 'Whisper', 'VAPI', 'ElevenLabs', 'Deepgram', 'LiveKit']
     },
     {
-      title: 'Tools & Frameworks',
-      skills: ['FastAPI', 'Flask', 'Docker', 'Kubernetes', 'Git', 'VS Code', 'Jupyter', 'Anaconda', 'Selenium', 'Colab', 'LangChain', 'LangGraph', 'ComfyUI', 'VAPI', 'Jinja2', 'DSPy', 'Structlog', 'N8N', 'Millis']
+      title: 'ML & Deep Learning',
+      skills: ['PyTorch', 'TensorFlow', 'Scikit-learn', 'LoRA/PEFT', 'GANs', 'OpenCV', 'MTCNN', 'YOLOv8', 'InsightFace', 'HuggingFace']
     },
     {
-      title: 'ML & AI',
-      skills: ['TensorFlow', 'PyTorch', 'Keras', 'scikit-learn', 'NumPy', 'Pandas', 'SciPy', 'OpenCV', 'spaCy', 'Hugging Face', 'LoRA/PEFT', 'YOLOv8', 'InsightFace', 'MTCNN', 'Matplotlib', 'Seaborn', 'Plotly']
+      title: 'Languages & Tools',
+      skills: ['Python', 'SQL', 'Bash', 'FastAPI', 'Pandas', 'NumPy', 'Docker', 'Git', 'n8n']
     },
     {
-      title: 'Cloud Platforms & Databases',
-      skills: ['AWS', 'GCP', 'BigQuery', 'Pub/Sub', 'Cloud Functions', 'PostgreSQL', 'MongoDB', 'Redis', 'FAISS', 'Pinecone', 'Prometheus', 'Grafana', 'Loki', 'PowerBI', 'Tableau']
+      title: 'Cloud & MLOps',
+      skills: ['GCP', 'BigQuery', 'Pub/Sub', 'Cloud Functions', 'AWS', 'FAISS', 'Prometheus', 'Grafana', 'Loki']
     }
   ]
 
@@ -41,10 +41,10 @@ const Skills = () => {
 
   const getCategoryIcon = (title: string) => {
     const icons = {
-      'Programming Languages': Code,
-      'Tools & Frameworks': Wrench,
-      'ML & AI': Brain,
-      'Cloud Platforms & Databases': Database
+      'LLMs & Speech AI': MessageSquare,
+      'ML & Deep Learning': Brain,
+      'Languages & Tools': Code,
+      'Cloud & MLOps': Cloud
     }
     return icons[title as keyof typeof icons] || Code
   }

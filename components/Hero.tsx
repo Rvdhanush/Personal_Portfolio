@@ -138,7 +138,7 @@ const Hero = () => {
           {isMobile ? (
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
               <a
-                href="/Dhanush_Rathinavelu%20.pdf"
+                href="/Dhanush_Rathinavelu.pdf"
                 download="Dhanush_Rathinavelu.pdf"
                 className="btn-primary inline-flex items-center gap-2"
               >
@@ -169,7 +169,7 @@ const Hero = () => {
               className="flex flex-col sm:flex-row gap-4 justify-center items-center"
             >
               <a
-                href="/Dhanush_Rathinavelu%20.pdf"
+                href="/Dhanush_Rathinavelu.pdf"
                 download="Dhanush_Rathinavelu.pdf"
                 className="btn-primary inline-flex items-center gap-2"
               >

@@ -1,7 +1,7 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import { GraduationCap, Mail, TrendingUp, Zap, User, Mic, Eye, BarChart3 } from 'lucide-react'
+import { GraduationCap, Mail, TrendingUp, Zap, User, Satellite, Brain, Leaf } from 'lucide-react'
 
 const About = () => {
 
@@ -19,9 +19,9 @@ const About = () => {
   }
 
   const currentWork = [
-    { icon: Mic,      label: 'Multilingual STT/TTS',  detail: 'VAPI · Millis AI · Azure · Whisper — 7 Indian languages' },
-    { icon: BarChart3, label: 'LLM Observability',     detail: 'Prometheus · Grafana · Loki — full call-level visibility' },
-    { icon: Eye,       label: 'AI Proctoring',         detail: 'MTCNN face/blur/lighting for video interviews' },
+    { icon: Satellite, label: 'Geospatial Foundation Models', detail: 'Evaluating TerraMind, Presto, OLMoEarth for satellite crop detection' },
+    { icon: Brain,     label: 'Self-Supervised Learning',     detail: 'Benchmarking SSL architectures across remote sensing tasks' },
+    { icon: Leaf,      label: 'Crop Intelligence',            detail: 'Sentinel-1/Sentinel-2 imagery for agricultural monitoring' },
   ]
 
   return (
@@ -56,7 +56,7 @@ const About = () => {
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                     <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500"></span>
                   </span>
-                  Currently @ InCruiter, Bengaluru
+                  Currently @ CropIn Technology, Bengaluru
                 </div>
 
                 <div className="flex items-center gap-3 mb-4">
