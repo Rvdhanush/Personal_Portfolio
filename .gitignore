@@ -77,3 +77,7 @@ Thumbs.db
 
 # Vercel
 .vercel
+
+# Scene source plates — large originals, kept local only.
+# The optimised, de-watermarked .webp files in public/ are what ship.
+public/*.png

@@ -1,132 +1,177 @@
 # Dhanush Rathinavelu — Portfolio
 
-> Fine-tuning speech models, building LLM observability layers, and shipping multilingual AI pipelines at production scale.
+> ML engineer working on speech, multilingual NLP and geospatial systems. Bengaluru.
 
-**Live**: [https://dhanushrv.vercel.app](https://dhanushrv.vercel.app) · **GitHub**: [Rvdhanush/Personal_Portfolio](https://github.com/Rvdhanush/Personal_Portfolio)
+**Live**: [dhanushrv.vercel.app](https://dhanushrv.vercel.app) · **Repo**: [Rvdhanush/Personal_Portfolio](https://github.com/Rvdhanush/Personal_Portfolio)
 
 ---
 
-## Tech Stack
+## Status
 
-| Category | Technologies |
-|----------|-------------|
+| | |
+|---|---|
+| **Design direction** | **Locked** — "Blueprint" (2026-08-21) |
+| **Design reference** | [`design/mockup.html`](design/mockup.html) — full-fidelity, self-contained |
+| **Scene plates** | In `public/`, optimised and de-watermarked |
+| **Site implementation** | **Not started.** `app/` and `components/` still hold the previous design |
+| **What's deployed** | The previous design. `main` is unchanged and still shipping it |
+
+The redesign was approved from a static mockup rather than built in place, so the live site kept
+deploying throughout. Component work begins after content arrangement is settled.
+
+**Open questions blocking implementation**
+- CropIn reads `Jun 2026 – Present` while InCruiter ends `May 2026` — one of those dates is wrong.
+- Whether `kavach`, `repo-doctor` and `indic_codeswitched_asr` get surfaced as first-class work.
+
+---
+
+## Design system — "Blueprint"
+
+A blue-and-white product-site register, set in a photographic Bengaluru window that moves from
+midnight to morning as the page scrolls.
+
+### Colour
+
+| Token | Value | Use |
+|---|---|---|
+| `--blue` | `#0D80F2` | Primary action, links, accents |
+| `--blue-700` | `#0A63BF` | Hover |
+| `--navy` | `#0B2545` | Dark bands, CTA |
+| `--navy-900` | `#061A33` | Footer |
+| `--white` / `--alt` | palette-driven | Panel surfaces |
+| `--text` / `--text-2` / `--text-3` | palette-driven | Type |
+
+**One fixed palette for the whole page.** An earlier version animated the palette from a night set
+to a day set on scroll; halfway through, surfaces and text both converged on mid-grey
+(`rgb(134,137,144)` against `rgb(123,139,159)` — a contrast ratio of about 1.05:1) and the page
+became unreadable. The photographs carry the time-of-day story on their own; the chrome does not
+participate.
+
+### Typography
+
+Inter throughout, split by optical size exactly as `razorpay.com` does it:
+
+```
+body      font-variation-settings: "opsz" 16     /* Inter Text    */
+buttons   font-variation-settings: "opsz" 28
+headings  font-variation-settings: "opsz" 32     /* Inter Display */
+```
+
+`JetBrains Mono` for code and data, `Anek Tamil` for Tamil script in the transcription examples.
+All from Google Fonts.
+
+### Surfaces
+
+Content sits on **opaque floating panels** — 960px max width, 20px radius, real drop shadow —
+so the scene is visible down both margins and in the gaps between them. Translucent frosted panels
+were tried and rejected: they washed out the text *and* obscured the scene.
+
+Two **full-viewport scene breaks** sit between sections, showing nothing but the photograph at that
+point in its arc.
+
+### The scene
+
+Three plates of the same desk cross-fade on scroll:
+
+| Plate | Holds | Size |
+|---|---|---|
+| `public/scene-night.webp` | 0 – 30% scroll | 182 KB |
+| `public/scene-dawn.webp` | 30 – 62% | 168 KB |
+| `public/scene-morning.webp` | 62 – 100% | 130 KB |
+
+2454×1536, generated with Gemini and edited from a single base image so the framing matches.
+The right 10.8% was cropped from each — identically, so alignment holds — to remove the SynthID
+star watermark. Full-resolution sources are kept locally and gitignored (`public/*.png`); they are
+36 MB and must not enter history.
+
+Drawn live on top of the plates, in a fixed full-viewport canvas at `z-index: -2`:
+
+- **260 rain streaks**, masked to the glass so nothing falls on the desk
+- **16 water beads** running down the pane, each with a refracting highlight and a wet trail
+- **Film grain** at 3.8% `overlay`, so the three plates sit in the same air
+- A slow 7% push-in across the page
+
+Everything suspends under `prefers-reduced-motion` and pauses when the tab is hidden.
+
+### Motion elsewhere
+
+Reveal on scroll (`opacity` + 14px rise, 550ms), counters that run once, hover lift on cards,
+a nav that goes transparent over the hero. An optional **ambient rain** toggle synthesises the
+sound from filtered white noise — no audio asset, off by default.
+
+---
+
+## Tech stack
+
+| | |
+|---|---|
 | Framework | Next.js 14 (App Router) |
 | Styling | Tailwind CSS — `darkMode: 'class'` |
-| Animations | Framer Motion |
-| Icons | Lucide React |
+| Animation | Framer Motion |
 | Language | TypeScript (strict) |
-| Deployment | Vercel (auto CI/CD from main) |
+| Deployment | Vercel, auto-deploy from `main` (~2 min, no `vercel.json`) |
 
 ---
 
-## Project Structure
+## Structure
 
 ```
 PORTFOLIO/
-├── app/
-│   ├── globals.css           # Global styles, Tailwind, mobile overrides
-│   ├── layout.tsx            # Root layout — ScrollProgressBar, Navigation, MobileBottomNav
-│   └── page.tsx              # Main page, scroll-based section tracking
-├── components/
-│   ├── Navigation.tsx        # Desktop/tablet nav + dark mode toggle (transparent on mobile)
-│   ├── MobileBottomNav.tsx   # Fixed bottom bar (mobile only) + floating scroll-to-top
-│   ├── ScrollProgressBar.tsx # 3px scroll progress bar at top (z-60)
-│   ├── Hero.tsx              # Hero — Open to Work badge, resume download, Web Share
-│   ├── About.tsx             # About — professional summary, What I'm Building Now card
-│   ├── Skills.tsx            # Skills — 4 categories, uniform blue styling
-│   ├── Experience.tsx        # Experience — InCruiter (current) + Schnell Energy
-│   ├── Projects.tsx          # Projects — Show More/Less on mobile, 10 projects
-│   ├── Leadership.tsx        # FOSS Club leadership
-│   ├── Certifications.tsx    # Professional certifications
-│   ├── Contact.tsx           # Contact — copy email button (mobile), social links
-│   └── Footer.tsx            # Footer — quick links, scroll to top
-├── hooks/
-│   └── useMobile.ts          # Viewport detection hook + animation config
+├── app/                  # ← previous design, awaiting rebuild
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/           # ← previous design, awaiting rebuild
+├── design/
+│   └── mockup.html       # locked design, self-contained reference
+├── hooks/useMobile.ts
+├── lib/                  # empty — content + motion modules land here
 ├── public/
-│   └── Dhanush_Rathinavelu .pdf   # Resume (latest)
-├── tailwind.config.js        # darkMode: 'class', custom colors, fonts, keyframes
-├── tsconfig.json
-└── next.config.js
+│   ├── scene-night.webp
+│   ├── scene-dawn.webp
+│   ├── scene-morning.webp
+│   └── Dhanush_Rathinavelu.pdf
+└── tailwind.config.js
 ```
 
----
-
-## Features
-
-**Content**
-- Two internships: InCruiter (Nov 2025–Present, Bengaluru) + Schnell Energy (Jul–Dec 2024)
-- 10 projects with GitHub links, impact metrics, and tech tags
-- Skills across 4 categories — updated to include VAPI, DSPy, Structlog, Whisper, LoRA/PEFT, YOLOv8, Prometheus, Grafana, Loki, Pinecone and more
-- 5 certifications, FOSS Club leadership section
-
-**Desktop & Tablet**
-- Sticky navbar with smooth scroll and active section highlighting
-- Framer Motion section animations (`whileInView`, `amount: 0.05`, `-80px margin`)
-- Dark / light mode toggle persisted to `localStorage`
-- Scroll progress bar
-
-**Mobile (primary focus)**
-- Fixed bottom navigation bar — Home · Skills · Experience · Projects · Contact
-- Floating scroll-to-top button (appears after 400px scroll, sits above bottom bar)
-- All Framer Motion animations disabled via CSS — sections render instantly
-- "Open to Opportunities" pulsing green badge in hero
-- Web Share API button — triggers native share sheet (clipboard fallback)
-- Projects collapsed to 4 cards with Show More / Show Less toggle
-- One-tap copy email button in Contact section
-- Transparent navbar on mobile — dark mode toggle floats in top-right corner
-- iOS safe-area inset support on bottom nav
-
-**Dark Mode**
-- Tailwind `darkMode: 'class'` — toggled by sun/moon button in navbar
-- Preference saved in `localStorage`, read before first paint (no flash)
-- Falls back to system preference (`prefers-color-scheme`) on first visit
+Open `design/mockup.html` with the dev server running (`npm run dev`, then the file directly) so the
+plates resolve from `public/`.
 
 ---
 
-## Getting Started
+## Implementation plan
+
+Ordered so the visual rebuild is safe:
+
+1. Extract all inline component data to `lib/content.ts`; one shared motion variant set in `lib/motion.ts`
+   (currently duplicated across 8 components with no easing specified).
+2. Rewrite `tailwind.config.js` tokens; wire the four fonts as CSS variables in `app/layout.tsx`
+   (`font-sans` currently points at a bare `'Inter'` string that never resolves).
+3. **Replace the `max-width: 768px` block in `globals.css`** (lines 22–58). It kills all motion below
+   768px with `transform: none !important` on `*` and will break every transform in the new design.
+   Use `prefers-reduced-motion` plus Framer's `useReducedMotion` instead — then re-verify the bug it
+   was masking, where sections rendered blank on direct hash navigation.
+4. Build the scene canvas and panel primitives, compose on a temporary `app/preview` route, then swap.
+
+**Also carried:** `Contact.tsx` has no dark variants and stays white in dark mode; six dead `'#'`
+links; footer reads © 2025; `useMobile` flashes desktop-first on hydration.
+
+---
+
+## Getting started
 
 ```bash
-git clone https://github.com/Rvdhanush/Personal_Portfolio.git
-cd Personal_Portfolio
 npm install
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000)
-
-**Build for production**
-```bash
+npm run dev      # http://localhost:3000
 npm run build
-npm run start
 ```
-
----
-
-## Updating Content
-
-| What | File |
-|------|------|
-| Hero tagline / resume file | `components/Hero.tsx` |
-| About summary / current work | `components/About.tsx` |
-| Experience entries | `components/Experience.tsx` |
-| Projects | `components/Projects.tsx` |
-| Skills | `components/Skills.tsx` |
-| Contact details | `components/Contact.tsx`, `components/Footer.tsx` |
-| Resume PDF | `public/` — update filename in `Hero.tsx` href |
-
----
-
-## Deployment
-
-Push to `main` → Vercel builds and deploys automatically (~2 min).
-No `vercel.json` needed — default settings work.
 
 ---
 
 ## Contact
 
-**Dhanush Rathinavelu**
-- Email: [veludhanush93@gmail.com](mailto:veludhanush93@gmail.com)
-- LinkedIn: [dhanush-rathinavelu-365b3b184](https://www.linkedin.com/in/dhanush-rathinavelu-365b3b184/)
-- GitHub: [Rvdhanush](https://github.com/Rvdhanush)
-- Portfolio: [dhanushrv.vercel.app](https://dhanushrv.vercel.app)
+**Dhanush Rathinavelu** — ML Engineer, Bengaluru
+[veludhanush93@gmail.com](mailto:veludhanush93@gmail.com) ·
+[LinkedIn](https://www.linkedin.com/in/dhanush-rathinavelu-365b3b184/) ·
+[GitHub](https://github.com/Rvdhanush) ·
+[Hugging Face](https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora)
