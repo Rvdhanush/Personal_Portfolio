@@ -22,6 +22,10 @@
 - **`design/mockup.html` references `/scene-*.webp` from `public/`.** Do not re-inline them as
   base64; that took the file from 67 KB to 707 KB.
 - When the design changes, update `design/mockup.html` and README together so they cannot drift.
+- **Keep this file current.** Before ending any session that moved state — branch, phase, a
+  decision settled, a question answered, an issue fixed — update the relevant section here and
+  commit it. This file does not update itself, and a stale one is worse than none: the next
+  session will act on it without questioning it.
 
 ## Settled — do not re-propose
 
