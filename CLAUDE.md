@@ -1,0 +1,58 @@
+# CLAUDE.md — Personal Portfolio
+
+> Concise session context. The design system, its rationale, and the implementation
+> plan are in **README.md** — read it before making any design or scope decision.
+
+## Where things stand
+
+- **Branch `design/blueprint`** holds the locked redesign. **`main` is untouched** and is what
+  Vercel deploys. Keep it that way until told otherwise.
+- The design is **locked**: "Blueprint" — blue-and-white product-site format, Inter split by
+  optical size, photographic night→morning scene. Reference: `design/mockup.html`.
+- **`app/` and `components/` still hold the previous design.** Nothing has been rebuilt yet.
+- **Next phase is content arrangement and project flow** — which projects appear, in what order,
+  at what depth. Component work comes after that, not before.
+
+## Rules
+
+- **Do not modify `app/` or `components/` yet.** The rebuild waits on content decisions.
+- **Do not commit to `main`.** Work on `design/blueprint` or a branch off it.
+- **`public/*.png` is gitignored.** The scene source plates are ~36 MB. Only the optimised
+  `.webp` files ship. Never commit the PNGs — it is irreversible once in history.
+- **`design/mockup.html` references `/scene-*.webp` from `public/`.** Do not re-inline them as
+  base64; that took the file from 67 KB to 707 KB.
+- When the design changes, update `design/mockup.html` and README together so they cannot drift.
+
+## Settled — do not re-propose
+
+These were tried and rejected for concrete reasons. Re-suggesting them wastes a cycle.
+
+- **Translucent / frosted content panels.** They washed out the text *and* obscured the scene.
+  Panels are opaque.
+- **A palette that animates from night to day on scroll.** Halfway through, surfaces and text
+  converge on the same mid-grey (`rgb(134,137,144)` on `rgb(123,139,159)`, ~1.05:1) and the page
+  becomes unreadable. One fixed palette. The photographs carry the time-of-day story alone.
+- **Procedurally drawn city / sky / room.** Replaced by real photographs. Canvas now draws only
+  what a still cannot do: rain, running water beads, grain.
+- **Clone-patching the watermark.** It pulled a window mullion in from the left and looked worse
+  than the watermark. The plates are cropped instead — right 10.8%, identically on all three.
+- **Austere monochrome editorial minimalism.** Explored across three earlier directions and
+  rejected. The brief is a vivid product-site register, referenced to razorpay.com.
+
+## Open questions — ask before assuming
+
+- **CropIn start date.** Experience reads `Jun 2026 – Present` while InCruiter ends `May 2026`.
+  One is wrong; a date gap is exactly what a hiring lead notices.
+- **Whether `kavach`, `repo-doctor` and `indic_codeswitched_asr` get surfaced.** They are the
+  three most recent and strongest pieces of work and none appear on the site today.
+
+## Known issues carried into the rebuild
+
+- `globals.css` lines 22–58 kill all motion below 768px with `transform: none !important` on `*`.
+  This will break every transform in the new design. Replace with `prefers-reduced-motion` plus
+  Framer's `useReducedMotion` — then re-verify the bug it was masking (sections rendering blank on
+  direct hash navigation).
+- `tailwind.config.js` points `font-sans` at a bare `'Inter'` string that never resolves.
+- `Contact.tsx` has no dark variants and stays white in dark mode.
+- Six dead `'#'` links. Footer reads © 2025.
+- The `itemVariants` / `containerVariants` pair is duplicated across 8 components with no easing.
