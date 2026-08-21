@@ -124,7 +124,8 @@ PORTFOLIO/
 ├── components/           # ← previous design, awaiting rebuild
 ├── design/
 │   ├── mockup.html          # locked design, single source of truth
-│   └── build-artifact.mjs   # inlines the plates for the published Artifact
+│   ├── build-artifact.mjs   # inlines the plates for the published Artifact
+│   └── plates.py            # Gemini source -> shipping .webp (crop, grade, encode)
 ├── hooks/useMobile.ts
 ├── lib/                  # empty — content + motion modules land here
 ├── public/               # *.png sources are gitignored; only .webp ships
@@ -135,6 +136,10 @@ PORTFOLIO/
 │   ├── exp-satellite.webp   # CropIn role
 │   ├── exp-earth.webp       # CropIn role
 │   ├── asr-writeup.webp     # Applied Research
+│   ├── exp-studio.webp      # InCruiter role
+│   ├── exp-call.webp        # InCruiter role
+│   ├── exp-street.webp      # Schnell Energy role
+│   ├── exp-node.webp        # Schnell Energy role
 │   ├── kavach-site.webp     # Projects
 │   └── Dhanush_Rathinavelu.pdf
 └── tailwind.config.js
