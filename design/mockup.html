@@ -90,6 +90,26 @@
 .lcard h4 { font-size: .9375rem; font-weight: 700; color: var(--text); margin-top: .6rem; }
 .lcard p { font-size: .8125rem; color: var(--text-3); line-height: 1.6; margin-top: .3rem; }
 
+
+/* ---- research: internal subheads, so four parts read as one argument ---- */
+.rpart { margin-top: clamp(2.6rem,5.5vw,4rem); }
+.rpart-h { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; margin-bottom: clamp(1rem,2.2vw,1.5rem); padding-bottom: .7rem; border-bottom: 1px solid var(--border); }
+.rpart-h h3 { font-family: var(--fd); font-variation-settings: "opsz" 32; font-size: 1.1875rem; font-weight: 700; letter-spacing: -.02em; color: var(--text); }
+.rpart-h span { font-family: var(--mono); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+
+/* ---- about: what I'm building now ---- */
+.nowlist { display: grid; gap: .95rem; }
+.nowitem b { display: block; font-size: .9375rem; font-weight: 700; color: var(--text); }
+.nowitem span { display: block; font-size: .8125rem; color: var(--text-3); margin-top: .2rem; line-height: 1.55; }
+.badge { display: inline-flex; align-items: center; gap: .5rem; font-family: var(--mono); font-size: .6875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--ok); margin-bottom: .9rem; }
+
+/* ---- contact detail rows ---- */
+.cinfo { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px,1fr)); gap: clamp(.7rem,1.6vw,1rem); margin-top: clamp(1.6rem,3.2vw,2.2rem); text-align: left; }
+.crow { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); border-radius: var(--r-s); padding: .85rem 1rem; }
+.crow span { display: block; font-family: var(--mono); font-size: .625rem; letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); }
+.crow a, .crow b { display: block; font-size: .9375rem; font-weight: 600; color: #fff; text-decoration: none; margin-top: .3rem; word-break: break-word; }
+.crow a:hover { color: var(--blue); }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: #0A1220; }
 #sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; }
@@ -501,99 +521,6 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
     <div class="scene-clock mono" id="clock">--:--</div>
   </header>
 
-  <!-- ============ STRIP ============ -->
-  <section class="strip">
-    <div class="wrap strip-in">
-      <div class="stat"><span class="n">−<em data-count="41" style="font-style:normal">0</em>%</span><span class="c">Word error rate,<br>Tamil–English ASR</span></div>
-      <div class="stat"><span class="n">&lt;<em data-count="500" style="font-style:normal">0</em>ms</span><span class="c">Production TTS latency,<br>telephonic pipeline</span></div>
-      <div class="stat"><span class="n"><em data-count="15" style="font-style:normal">0</em>+</span><span class="c">Geospatial foundation<br>models evaluated</span></div>
-      <div class="stat"><span class="n"><em data-count="22" style="font-style:normal">0</em> FPS</span><span class="c">Real-time multi-object<br>face tracking</span></div>
-    </div>
-  </section>
-
-  <!-- ============ ABOUT ============ -->
-  <section class="wrap sec" id="about">
-    <div class="dev">
-      <div>
-        <span class="eyebrow up">About</span>
-        <h2 class="up" style="--d:50ms">Break it first.</h2>
-        <p class="lede up" style="--d:100ms">Most of what I build starts with measuring how the existing thing breaks. Before fine-tuning the Tamil&ndash;English speech model I catalogued exactly where every baseline failed, and that taxonomy is what determined the training mix.</p>
-        <p class="sub up" style="--d:140ms;margin-top:1rem">The same instinct runs through the observability layer at InCruiter and the foundation-model work at CropIn's AI Labs: find out what is actually failing, name it, then change the one thing that fixes it.</p>
-        <p class="sub up" style="--d:170ms;margin-top:1rem">I'm based in Bengaluru, finishing an MSc, and I work mostly on speech, multilingual NLP and geospatial ML &mdash; the places where models trained elsewhere meet data from here.</p>
-        <div style="margin-top:1.6rem" class="up"><a class="btn btn-s" href="#research">See the research <i>&rarr;</i></a></div>
-      </div>
-      <div class="up" style="--d:120ms">
-        <article class="fcard">
-          <div class="viz"><span class="vtag">Parcel segmentation</span><canvas id="crop"></canvas></div>
-          <div class="bd">
-            <h4>Currently: foundation models for crop detection</h4>
-            <p class="sub" style="margin-top:.5rem">At CropIn's AI Labs &mdash; testing geospatial foundation models on Sentinel-1 radar and Sentinel-2 optical imagery, and working out which self-supervised pre-training strategies actually transfer to Indian smallholder plots.</p>
-            <div class="chips" style="margin-top:1rem"><span>PyTorch</span><span>Sentinel-1/2</span><span>Remote sensing</span></div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SKILLS ============ -->
-  <section class="sec sec-alt" id="skills">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow up">Skills</span>
-        <h2 class="up" style="--d:50ms">What I reach for.</h2>
-      </div>
-      <div class="stack4">
-        <div class="scard up"><h4>LLMs &amp; Speech</h4><div class="chips"><span>Agentic AI</span><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>DSPy</span><span>Whisper</span><span>VAPI</span><span>ElevenLabs</span><span>Deepgram</span><span>LiveKit</span><span>BERT</span></div></div>
-        <div class="scard up" style="--d:60ms"><h4>ML &amp; Deep Learning</h4><div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>LoRA / PEFT</span><span>Hugging Face</span><span>YOLOv8</span><span>InsightFace</span><span>MTCNN</span><span>OpenCV</span><span>GANs</span></div></div>
-        <div class="scard up" style="--d:120ms"><h4>Languages &amp; Tools</h4><div class="chips"><span>Python</span><span>SQL</span><span>Bash</span><span>FastAPI</span><span>Pandas</span><span>NumPy</span><span>Docker</span><span>Git</span><span>n8n</span></div></div>
-        <div class="scard up" style="--d:180ms"><h4>Cloud &amp; MLOps</h4><div class="chips"><span>GCP</span><span>BigQuery</span><span>Pub/Sub</span><span>Cloud Functions</span><span>AWS</span><span>FAISS</span><span>Prometheus</span><span>Grafana</span><span>Loki</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ EXPERIENCE ============ -->
-  <section class="wrap sec" id="experience">
-    <div class="sec-head">
-      <span class="eyebrow up">Experience</span>
-      <h2 class="up" style="--d:50ms">Three teams, all shipping.</h2>
-    </div>
-    <div class="jobs">
-      <article class="job up">
-        <div class="job-top"><h3>CropIn Technology Solutions</h3><span class="job-when">Jun 2026 &mdash; Present &middot; Bengaluru</span></div>
-        <p class="job-role">Data Science Intern &middot; AI Labs Applied Research</p>
-        <ul>
-          <li><b>Geospatial foundation model evaluation.</b> Testing transformer architectures &mdash; TerraMind, Presto, OLMoEarth &mdash; for crop detection on multimodal satellite imagery, Sentinel-1 SAR paired with Sentinel-2 optical.<br><span class="win">15+ architectures compared across remote-sensing tasks</span></li>
-          <li><b>Downstream evaluation pipelines.</b> Building pipelines with classical ML heads to measure how well self-supervised representations transfer, rather than trusting the pre-training benchmark.</li>
-        </ul>
-      </article>
-      <article class="job up">
-        <div class="job-top"><h3>InCruiter</h3><span class="job-when">Nov 2025 &mdash; May 2026 &middot; Bengaluru</span></div>
-        <p class="job-role">Data Scientist Intern &middot; IncBot, IncScreen, IncServe</p>
-        <ul>
-          <li><b>STT/TTS pipeline for telephonic AI interviews.</b> Benchmarked VAPI, Millis AI, Azure Speech and Whisper across seven Indian languages; built the scheduling agent with dynamic model distribution and SSML-tuned TTS.<br><span class="win">Sub-500ms TTS latency in production</span></li>
-          <li><b>Proctoring &amp; lip-sync evaluation.</b> MTCNN face/blur/lighting pipeline tuned on real candidates; evaluated SyncNet, Wav2Lip, TalkNet and LipFD; DSPy scoring optimisation.</li>
-          <li><b>LLM observability.</b> Unified decorator and service layer with Structlog and Jinja2 templating, instrumented end to end.<br><span class="win">Latency, cost, tokens and error traces on every LLM call</span></li>
-          <li><b>MLOps &amp; automation.</b> Prometheus, Grafana and Loki for API observability; n8n orchestration over Azure GPT-4.1, MongoDB and 8+ API tools.</li>
-        </ul>
-      </article>
-      <article class="job up">
-        <div class="job-top"><h3>Schnell Energy</h3><span class="job-when">Jul 2024 &mdash; Dec 2024 &middot; Coimbatore</span></div>
-        <p class="job-role">Data Science Intern &middot; Data Engineering &amp; Analytics</p>
-        <ul>
-          <li><b>Domain-specific RAG chatbot.</b> GPT-4 and FAISS with semantic retrieval, shipped on FastAPI and Docker against the company knowledge base.<br><span class="win">50% faster field-engineer query resolution</span></li>
-          <li><b>Real-time IoT ETL on GCP.</b> BigQuery, Pub/Sub and Cloud Functions for smart-lighting telemetry, partitioned and clustered for query cost.<br><span class="win">25% faster queries &middot; 30% less manual effort</span></li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
-  <section class="brk">
-    <div class="brk-in">
-      <p class="brk-line">Same question every time. <em>Where does it break?</em></p>
-      <p class="brk-note">Find the failure, name it, then change the one thing that fixes it.</p>
-    </div>
-  </section>
-
   <!-- ============ APPLIED RESEARCH ============ -->
   <section class="sec sec-alt" id="research">
     <div class="wrap">
@@ -603,6 +530,7 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
         <p class="lede up" style="--d:100ms">Half of India switches language mid-sentence. Speech models are trained as if nobody does. This is the one piece of work I took all the way &mdash; from a production pipeline, through a failure taxonomy, to a published adapter anyone can download.</p>
       </div>
 
+      <!-- part 1: how it developed -->
       <div class="arcwrap up" id="arc">
         <i class="arc-fill" id="arc-fill"></i>
         <ol class="arc">
@@ -648,81 +576,71 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
         <div class="wer-bar"><i id="wer-bar"></i></div>
         <p class="wer-note">A 41% relative reduction, and it beats IndicWhisper &mdash; a substantially larger model &mdash; at 0.564 against 0.879. Repetition-collapse hallucinations disappear entirely.</p>
       </div>
-    </div>
-  </section>
 
-  <!-- ============ THE SPECIMEN ============ -->
-  <section class="wrap sec">
-    <div class="dev">
-      <div class="up">
-        <div class="panel">
-          <div class="panel-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="t">tanglish_utterance.wav &mdash; 4.2s</span></div>
-          <div class="panel-tabs"><span class="on">Transcription</span><span>Metrics</span><span>Taxonomy</span></div>
-          <canvas id="wave" aria-label="Waveform of a Tamil-English code-switched utterance"></canvas>
-          <div class="panel-body">
-            <div class="res res-bad">
-              <div class="h"><span class="n">whisper-small</span><span class="tagx tag-bad">Repetition collapse</span></div>
-              <div class="v">&#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &hellip; &times;25</div>
-            </div>
-            <div class="res">
-              <div class="h"><span class="n">whisper-small + LoRA</span><span class="tagx tag-good">Pass</span></div>
-              <div class="v"><span class="ta">&#2984;&#3006;&#2985;&#3021; &#2962;&#2992;&#3009;</span> meeting<span class="ta">-&#2996; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021;,</span> call me back in ten minutes.</div>
+      <!-- part 2: one utterance -->
+      <div class="rpart">
+        <div class="rpart-h"><h3>This is what breaking looks like</h3><span>One utterance &middot; 4.2s</span></div>
+        <div class="dev">
+          <div class="up">
+            <div class="panel">
+              <div class="panel-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="t">tanglish_utterance.wav &mdash; 4.2s</span></div>
+              <div class="panel-tabs"><span class="on">Transcription</span><span>Metrics</span><span>Taxonomy</span></div>
+              <canvas id="wave" aria-label="Waveform of a Tamil-English code-switched utterance"></canvas>
+              <div class="panel-body">
+                <div class="res res-bad">
+                  <div class="h"><span class="n">whisper-small</span><span class="tagx tag-bad">Repetition collapse</span></div>
+                  <div class="v">&#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &hellip; &times;25</div>
+                </div>
+                <div class="res">
+                  <div class="h"><span class="n">whisper-small + LoRA</span><span class="tagx tag-good">Pass</span></div>
+                  <div class="v"><span class="ta">&#2984;&#3006;&#2985;&#3021; &#2962;&#2992;&#3009;</span> meeting<span class="ta">-&#2996; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021;,</span> call me back in ten minutes.</div>
+                </div>
+              </div>
+              <div class="panel-foot"><span>Code-switched WER</span><span>0.964 &rarr; <b>0.564</b></span></div>
             </div>
           </div>
-          <div class="panel-foot"><span>Code-switched WER</span><span>0.964 &rarr; <b>0.564</b></span></div>
+          <div>
+            <p class="lede up">Four seconds of speech: a Tamil clause, the English word <em>meeting</em>, a Tamil suffix attached to it, then a full English sentence. The switch happens mid-word.</p>
+            <p class="sub up" style="--d:60ms;margin-top:1rem">The baseline does not fail politely. It locks onto one token and repeats it twenty-five times &mdash; confident, fluent and completely wrong. That is the failure mode that makes a transcript unusable rather than merely inaccurate, and it is the one the taxonomy was built to target.</p>
+          </div>
         </div>
       </div>
-      <div>
-        <span class="eyebrow up">One utterance</span>
-        <h2 class="up" style="--d:50ms">This is what breaking looks like.</h2>
-        <p class="lede up" style="--d:100ms">Four seconds of speech: a Tamil clause, the English word <em>meeting</em>, a Tamil suffix attached to it, then a full English sentence. The switch happens mid-word.</p>
-        <p class="sub up" style="--d:140ms;margin-top:1rem">The baseline does not fail politely. It locks onto one token and repeats it twenty-five times &mdash; confident, fluent and completely wrong. That is the failure mode that makes a transcript unusable rather than merely inaccurate, and it is the one the taxonomy was built to target.</p>
-        <div style="margin-top:1.6rem" class="up"><a class="btn btn-p" href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">Model card on Hugging Face <i>&rarr;</i></a></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- ============ BENCHMARK TABLE ============ -->
-  <section class="sec sec-alt" id="benchmarks">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow up">Benchmarks</span>
-        <h2 class="up" style="--d:50ms">Word error rate, by segment type.</h2>
-        <p class="lede up" style="--d:100ms">Four models on the same Tamil&ndash;English test set. Lower is better. The last column is the code-switch penalty &mdash; how much worse each model gets when the speaker switches language.</p>
+      <!-- part 3: the numbers -->
+      <div class="rpart" id="benchmarks">
+        <div class="rpart-h"><h3>Word error rate, by segment type</h3><span>Four models &middot; same test set</span></div>
+        <p class="lede up" style="margin-bottom:1.2rem">Lower is better. The last column is the code-switch penalty &mdash; how much worse each model gets when the speaker switches language.</p>
+        <div class="tbl-wrap up">
+          <table>
+            <thead><tr><th>Model</th><th>Overall WER</th><th>Mono-Tamil</th><th>Mono-English</th><th>Code-switched</th><th>CS penalty</th></tr></thead>
+            <tbody>
+              <tr><td>Whisper-small <span style="color:var(--text-3)">(baseline)</span></td><td class="num">0.976</td><td class="num">0.957</td><td class="num">1.009</td><td class="num">0.964</td><td class="num">0.98&times;</td></tr>
+              <tr><td>Whisper-tamil-medium</td><td class="num">0.829</td><td class="num">0.688</td><td class="num">0.980</td><td class="num">0.879</td><td class="num">1.05&times;</td></tr>
+              <tr><td>Wav2Vec2-tamil</td><td class="num">1.013</td><td class="num">1.031</td><td class="num">1.000</td><td class="num">0.999</td><td class="num">0.98&times;</td></tr>
+              <tr class="best"><td>Whisper-small + LoRA</td><td class="num">0.682</td><td class="num">0.769</td><td class="num">0.566</td><td class="num">0.564</td><td class="num">0.84&times;</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note up">A CS penalty below 1.0 means the model handles code-switched speech <em>better</em> than monolingual &mdash; the opposite of all three baselines. Evaluated on 50 samples for baselines and 150 for the tuned model; larger sets would be needed for statistically robust estimates.</p>
       </div>
-      <div class="tbl-wrap up">
-        <table>
-          <thead><tr><th>Model</th><th>Overall WER</th><th>Mono-Tamil</th><th>Mono-English</th><th>Code-switched</th><th>CS penalty</th></tr></thead>
-          <tbody>
-            <tr><td>Whisper-small <span style="color:var(--text-3)">(baseline)</span></td><td class="num">0.976</td><td class="num">0.957</td><td class="num">1.009</td><td class="num">0.964</td><td class="num">0.98&times;</td></tr>
-            <tr><td>Whisper-tamil-medium</td><td class="num">0.829</td><td class="num">0.688</td><td class="num">0.980</td><td class="num">0.879</td><td class="num">1.05&times;</td></tr>
-            <tr><td>Wav2Vec2-tamil</td><td class="num">1.013</td><td class="num">1.031</td><td class="num">1.000</td><td class="num">0.999</td><td class="num">0.98&times;</td></tr>
-            <tr class="best"><td>Whisper-small + LoRA</td><td class="num">0.682</td><td class="num">0.769</td><td class="num">0.566</td><td class="num">0.564</td><td class="num">0.84&times;</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="tbl-note up">A CS penalty below 1.0 means the model handles code-switched speech <em>better</em> than monolingual &mdash; the opposite of all three baselines. Evaluated on 50 samples for baselines and 150 for the tuned model; larger sets would be needed for statistically robust estimates.</p>
-    </div>
-  </section>
 
-  <!-- ============ RUN IT YOURSELF ============ -->
-  <section class="wrap sec" id="developers">
-    <div class="dev">
-      <div>
-        <span class="eyebrow up">Reproduce it</span>
-        <h2 class="up" style="--d:50ms">Don't take my word for it &mdash; run it.</h2>
-        <p class="lede up" style="--d:100ms">The adapter is public on Hugging Face under MIT. It's 14 MB and trains 1.44% of the base model's parameters.</p>
-        <ul class="up" style="--d:150ms">
-          <li>LoRA adapter published with a full model card</li>
-          <li>Evaluation harness and results committed to the repo</li>
-          <li>FastAPI <code class="mono">/compare</code> endpoint for side-by-side transcription</li>
-          <li>Tests and CI on every push</li>
-        </ul>
-        <div style="margin-top:1.6rem" class="up"><a class="btn btn-p" href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">View on Hugging Face <i>&rarr;</i></a></div>
-      </div>
-      <div class="code up" style="--d:80ms">
-        <div class="code-bar"><span>python</span><button class="copy" id="cp" type="button">Copy</button></div>
-        <pre><code id="snip"><span class="c-kw">from</span> transformers <span class="c-kw">import</span> WhisperProcessor, WhisperForConditionalGeneration
+      <!-- part 4: the model card -->
+      <div class="rpart" id="developers">
+        <div class="rpart-h"><h3>Don't take my word for it &mdash; run it</h3><span>Model card &middot; MIT</span></div>
+        <div class="dev">
+          <div>
+            <p class="lede up">The adapter is public on Hugging Face under MIT. It's 14 MB and trains 1.44% of the base model's parameters.</p>
+            <ul class="up" style="--d:60ms">
+              <li>LoRA adapter published with a full model card</li>
+              <li>Evaluation harness and results committed to the repo</li>
+              <li>FastAPI <code class="mono">/compare</code> endpoint for side-by-side transcription</li>
+              <li>Tests and CI on every push</li>
+            </ul>
+            <div style="margin-top:1.6rem" class="up"><a class="btn btn-p" href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">View on Hugging Face <i>&rarr;</i></a></div>
+          </div>
+          <div class="code up" style="--d:80ms">
+            <div class="code-bar"><span>python</span><button class="copy" id="cp" type="button">Copy</button></div>
+            <pre><code id="snip"><span class="c-kw">from</span> transformers <span class="c-kw">import</span> WhisperProcessor, WhisperForConditionalGeneration
 <span class="c-kw">from</span> peft <span class="c-kw">import</span> PeftModel
 
 processor = WhisperProcessor.<span class="c-fn">from_pretrained</span>(
@@ -736,7 +654,105 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
 )
 
 <span class="c-cm"># 41% relative WER reduction on code-switched speech</span></code></pre>
+          </div>
+        </div>
       </div>
+    </div>
+  </section>
+
+  <section class="brk">
+    <div class="brk-in">
+      <p class="brk-line">Same question every time. <em>Where does it break?</em></p>
+      <p class="brk-note">Find the failure, name it, then change the one thing that fixes it.</p>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="wrap sec" id="about">
+    <div class="sec-head">
+      <span class="eyebrow up">About</span>
+      <h2 class="up" style="--d:50ms">About me.</h2>
+    </div>
+    <div class="dev">
+      <div>
+        <span class="badge up"><i class="led"></i>Currently @ CropIn Technology, Bengaluru</span>
+        <p class="lede up" style="--d:60ms">I'm a results-driven <b>Data Scientist</b> with a proven track record of building and deploying intelligent systems at scale. With hands-on experience shipping production-ready ML solutions, I specialise in end-to-end ML workflows, real-time data pipelines and LLM-powered applications that drive measurable business impact.</p>
+        <div class="lgrid up" style="--d:110ms;margin-top:1.6rem;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+          <div class="lcard"><h4>Proven impact</h4><p>Every number on this page came from an evaluation run.</p></div>
+          <div class="lcard"><h4>Fast execution</h4><p>Research through to a deployed, downloadable artefact.</p></div>
+        </div>
+        <div style="margin-top:1.6rem" class="up"><a class="btn btn-p" href="mailto:veludhanush93@gmail.com?subject=Interested%20in%20Hiring%20-%20Dhanush%20Rathinavelu">Hire me <i>&rarr;</i></a></div>
+      </div>
+      <div class="up" style="--d:120ms">
+        <article class="fcard">
+          <div class="viz"><span class="vtag">Parcel segmentation</span><canvas id="crop"></canvas></div>
+          <div class="bd">
+            <h4>What I'm building now</h4>
+            <div class="nowlist" style="margin-top:.9rem">
+              <div class="nowitem"><b>Geospatial foundation models</b><span>Evaluating TerraMind, Presto and OLMoEarth for satellite crop detection.</span></div>
+              <div class="nowitem"><b>Self-supervised learning</b><span>Benchmarking SSL architectures across remote sensing tasks.</span></div>
+              <div class="nowitem"><b>Crop intelligence</b><span>Sentinel-1 and Sentinel-2 imagery for agricultural monitoring.</span></div>
+            </div>
+          </div>
+        </article>
+        <div class="lcard" style="margin-top:1rem">
+          <h4>Education</h4>
+          <p style="color:var(--text-2);font-size:.9375rem;margin-top:.35rem">MSc in Artificial Intelligence &amp; Machine Learning<br>Coimbatore Institute of Technology</p>
+          <p style="margin-top:.2rem">2021 &ndash; 2026 &middot; 82%</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS ============ -->
+  <section class="sec sec-alt" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow up">Skills</span>
+        <h2 class="up" style="--d:50ms">Technical skills.</h2>
+      </div>
+      <div class="stack4">
+        <div class="scard up"><h4>LLMs &amp; Speech AI</h4><div class="chips"><span>Agentic AI</span><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>DSPy</span><span>BERT</span><span>Whisper</span><span>VAPI</span><span>ElevenLabs</span><span>Deepgram</span><span>LiveKit</span></div></div>
+        <div class="scard up" style="--d:60ms"><h4>ML &amp; Deep Learning</h4><div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>LoRA/PEFT</span><span>GANs</span><span>OpenCV</span><span>MTCNN</span><span>YOLOv8</span><span>InsightFace</span><span>HuggingFace</span></div></div>
+        <div class="scard up" style="--d:120ms"><h4>Languages &amp; Tools</h4><div class="chips"><span>Python</span><span>SQL</span><span>Bash</span><span>FastAPI</span><span>Pandas</span><span>NumPy</span><span>Docker</span><span>Git</span><span>n8n</span></div></div>
+        <div class="scard up" style="--d:180ms"><h4>Cloud &amp; MLOps</h4><div class="chips"><span>GCP</span><span>BigQuery</span><span>Pub/Sub</span><span>Cloud Functions</span><span>AWS</span><span>FAISS</span><span>Prometheus</span><span>Grafana</span><span>Loki</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="wrap sec" id="experience">
+    <div class="sec-head">
+      <span class="eyebrow up">Experience</span>
+      <h2 class="up" style="--d:50ms">Professional experience.</h2>
+    </div>
+    <div class="jobs">
+      <article class="job up">
+        <div class="job-top"><h3>CropIn Technology Solutions</h3><span class="job-when">Jun 2026 &mdash; Present &middot; Bengaluru</span></div>
+        <p class="job-role">Data Science Intern &middot; AI Labs Applied Research</p>
+        <ul>
+          <li><b>Geospatial foundation model evaluation.</b> Testing transformer architectures &mdash; TerraMind, Presto, OLMoEarth &mdash; for crop detection on multimodal satellite imagery, Sentinel-1 SAR paired with Sentinel-2 optical.<br><span class="win">15+ architectures compared across remote-sensing tasks</span></li>
+          <li><b>Downstream evaluation pipelines.</b> Building pipelines with classical ML heads to measure how well self-supervised representations transfer, rather than trusting the pre-training benchmark.</li>
+        </ul>
+      </article>
+      <article class="job up">
+        <div class="job-top"><h3>InCruiter</h3><span class="job-when">Nov 2025 &mdash; May 2026 &middot; Bengaluru</span></div>
+        <p class="job-role">Data Scientist Intern &middot; IncBot, IncScreen, IncServe</p>
+        <ul>
+          <li><b>STT/TTS pipeline for telephonic AI interviews.</b> Benchmarked VAPI, Millis AI, Azure Speech and Whisper across seven Indian languages; built the scheduling agent with dynamic model distribution and SSML-tuned TTS.<br><span class="win">Sub-500ms TTS latency in production</span></li>
+          <li><b>Proctoring &amp; lip-sync evaluation.</b> MTCNN face/blur/lighting pipeline tuned on real candidates; evaluated SyncNet, Wav2Lip, TalkNet and LipFD; DSPy scoring optimisation.</li>
+          <li><b>LLM observability.</b> Unified decorator and service layer with Structlog and Jinja2 templating, instrumented end to end.<br><span class="win">Latency, cost, tokens and error traces on every LLM call</span></li>
+          <li><b>MLOps &amp; automation.</b> Prometheus, Grafana and Loki for API observability; n8n orchestration over Azure GPT-4.1, MongoDB and 8+ API tools.</li>
+        </ul>
+      </article>
+      <article class="job up">
+        <div class="job-top"><h3>Schnell Energy</h3><span class="job-when">Jul 2024 &mdash; Dec 2024 &middot; Coimbatore</span></div>
+        <p class="job-role">Data Science Intern &middot; Data Engineering &amp; Analytics</p>
+        <ul>
+          <li><b>Domain-specific RAG chatbot.</b> GPT-4 and FAISS with semantic retrieval, shipped on FastAPI and Docker against the company knowledge base.<br><span class="win">50% faster field-engineer query resolution</span></li>
+          <li><b>Real-time IoT ETL on GCP.</b> BigQuery, Pub/Sub and Cloud Functions for smart-lighting telemetry, partitioned and clustered for query cost.<br><span class="win">25% faster queries &middot; 30% less manual effort</span></li>
+        </ul>
+      </article>
     </div>
   </section>
 
@@ -745,13 +761,13 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow up">Projects</span>
-        <h2 class="up" style="--d:50ms">Five I'd actually defend.</h2>
+        <h2 class="up" style="--d:50ms">Featured projects.</h2>
         <p class="lede up" style="--d:100ms">Every repository is public and every number below came from an evaluation run, not an estimate.</p>
       </div>
       <div class="cgrid">
         <div class="pcard up"><div class="ic">&#9683;</div>
           <h4>Kavach<span class="flag">Live</span></h4>
-          <p class="sub">An independent robustness benchmark for LLM guardrails, because the vendors grade their own homework. 300 attacks and 300 benign inputs through Llama Guard, Prompt Guard and ProtectAI &mdash; then the whole set re-run in Tanglish to see whether code-switching slips past them.</p>
+          <p class="sub">An independent robustness benchmark for LLM guardrails, because the vendors grade their own homework. 300 attacks and 300 benign inputs through Llama Guard, Prompt Guard and ProtectAI, scored with 95% Wilson confidence intervals &mdash; then the whole set re-run in Tanglish to see whether code-switching slips past them.</p>
           <span class="met">Prompt Guard: 79.0% detection, 99.7% false positives</span>
           <div class="acts"><a class="lnk" href="https://rvdhanush.github.io/kavach/">Explore the results <i>&rarr;</i></a><a class="lnk" href="https://github.com/Rvdhanush/kavach">GitHub <i>&#8599;</i></a></div>
         </div>
@@ -766,18 +782,6 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
           <p class="sub">A multi-stage vision pipeline on live RTSP streams: YOLOv8 detection into ArcFace 512-dim embeddings, Kalman-filtered ByteTrack for identity, SQLite for the ledger, and a Flask dashboard with MJPEG streaming on top.</p>
           <span class="met">22 FPS, identity held across occlusions</span>
           <div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/-Intelligent-Face-Tracker-with-Auto--Registration-and-Visitor-Counting">GitHub <i>&#8599;</i></a></div>
-        </div>
-        <div class="pcard up" style="--d:180ms"><div class="ic">&#9672;</div>
-          <h4>Adaptive RAG with web search</h4>
-          <p class="sub">Retrieval that checks itself. An LLM grades every retrieved document for relevance before generation, and when the corpus comes up short the system falls through to live web search rather than answering from nothing.</p>
-          <span class="met">35% better answer quality</span>
-          <div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/-Adaptive-RAG-system-with-web-search">GitHub <i>&#8599;</i></a></div>
-        </div>
-        <div class="pcard up" style="--d:240ms"><div class="ic">&#9671;</div>
-          <h4>CLIMATEgpt</h4>
-          <p class="sub">A domain-tuned climate and sustainability assistant built on a curated corpus, with retrieval-augmented and explainable answers &mdash; every claim traceable back to the source it came from.</p>
-          <span class="met">RAG &middot; FastAPI &middot; vector store</span>
-          <div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/CLIMATEgpt">GitHub <i>&#8599;</i></a></div>
         </div>
       </div>
     </div>
@@ -794,18 +798,18 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
   <section class="wrap sec" id="leadership">
     <div class="sec-head">
       <span class="eyebrow up">Leadership</span>
-      <h2 class="up" style="--d:50ms">Running the open-source club.</h2>
+      <h2 class="up" style="--d:50ms">Leadership &amp; community.</h2>
     </div>
     <div class="up">
       <div class="lead-top">
         <h3>Innovation Head &middot; FOSS Club of CIT</h3>
-        <span>Chennai Institute of Technology</span>
+        <span>Coimbatore Institute of Technology</span>
       </div>
       <div class="lgrid">
-        <div class="lcard"><span class="num">20+</span><h4>Team leadership</h4><p>Led the core team, keeping a volunteer group shipping across a full academic year.</p></div>
-        <div class="lcard"><span class="num">50+</span><h4>Workshops &amp; events</h4><p>Ran hands-on sessions to build open-source habits, not just awareness of them.</p></div>
-        <div class="lcard"><span class="num">120+</span><h4>The Coding Season</h4><p>Organised the club's flagship event, focused on LLMs and practical programming.</p></div>
-        <div class="lcard"><span class="num">150+</span><h4>First-year outreach</h4><p>Designed a separate track for first-years, since the usual events assume too much.</p></div>
+        <div class="lcard"><span class="num">20+</span><h4>Team leadership</h4><p>Led a dynamic team, fostering collaboration and innovation across a full academic year.</p></div>
+        <div class="lcard"><span class="num">50+</span><h4>Workshops &amp; events</h4><p>Ran workshops and events promoting open-source culture and technical skills.</p></div>
+        <div class="lcard"><span class="num">120+</span><h4>The Coding Season</h4><p>Organised the club's flagship event, focused on LLMs and programming.</p></div>
+        <div class="lcard"><span class="num">150+</span><h4>First-year outreach</h4><p>Designed events specifically for first-year students to promote open-source culture.</p></div>
       </div>
     </div>
   </section>
@@ -815,26 +819,34 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow up">Certifications</span>
-        <h2 class="up" style="--d:50ms">Coursework worth listing.</h2>
+        <h2 class="up" style="--d:50ms">Certifications.</h2>
       </div>
       <div class="faq up">
-        <details open><summary>Cyber Threat Management &mdash; Cisco Networking Academy &middot; Aug 2024</summary><p>Threat assessment, vulnerability management, risk planning and incident response, with compliance frameworks, security controls and forensic investigation technique.</p></details>
-        <details><summary>Google Cloud Data Engineering Fundamentals &mdash; Google Cloud &middot; 2024</summary><p>Data engineering on GCP &mdash; the BigQuery, Pub/Sub and Cloud Functions work at Schnell Energy came directly out of this.</p></details>
-        <details><summary>Natural Language Processing Specialization &mdash; Coursera &middot; 2023</summary><p>Sequence models, attention and applied NLP technique, which is the groundwork the ASR research sits on.</p></details>
-        <details><summary>Prompt Engineering for LLMs &mdash; DeepLearning.AI &middot; 2023</summary><p>Designing and evaluating prompts for large language models, including structured output and failure handling.</p></details>
-        <details><summary>Introduction to Generative AI &mdash; Google &middot; 2023</summary><p>Foundations of generative models and where they are and are not the right tool.</p></details>
+        <details open><summary>Cyber Threat Management &mdash; Cisco Networking Academy &middot; Aug 2024</summary><p>Threat assessment, vulnerability management, risk planning and incident response, including compliance frameworks, security controls and forensic investigation techniques.</p></details>
+        <details><summary>Google Cloud Data Engineering Fundamentals &mdash; Google Cloud &middot; 2024</summary><p>Data engineering concepts on Google Cloud Platform &mdash; the BigQuery, Pub/Sub and Cloud Functions work at Schnell Energy came directly out of this.</p></details>
+        <details><summary>NLP Specialization &mdash; Coursera &middot; 2023</summary><p>Advanced natural language processing techniques and applications, which is the groundwork the ASR research sits on.</p></details>
+        <details><summary>Prompt Engineering for LLMs &mdash; DeepLearning.AI &middot; 2023</summary><p>Techniques for designing effective prompts for large language models, including structured output and failure handling.</p></details>
+        <details><summary>Introduction to Generative AI &mdash; Google &middot; 2023</summary><p>Foundational knowledge of generative AI technologies and their applications.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- ============ CTA ============ -->
+  <!-- ============ CONTACT ============ -->
   <section class="cta" id="contact">
     <div class="wrap cta-in">
-      <h2>Building something that has to work in the real world?</h2>
-      <p>I'm looking for data science and ML roles where the data is messy and the latency matters.</p>
+      <h2>Let's work together.</h2>
+      <p>Open to data science and ML roles where the data is messy and the latency matters.</p>
+      <div class="cinfo">
+        <div class="crow"><span>Email</span><a href="mailto:veludhanush93@gmail.com">veludhanush93@gmail.com</a></div>
+        <div class="crow"><span>Phone</span><a href="tel:+919360402803">+91 9360402803</a></div>
+        <div class="crow"><span>Location</span><b>Bengaluru, Karnataka, India</b></div>
+        <div class="crow"><span>LinkedIn</span><a href="https://www.linkedin.com/in/dhanush-rathinavelu-365b3b184/">dhanush-rathinavelu</a></div>
+        <div class="crow"><span>GitHub</span><a href="https://github.com/Rvdhanush">Rvdhanush</a></div>
+        <div class="crow"><span>Hugging Face</span><a href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">Dhanush66-rv</a></div>
+      </div>
       <div class="btns">
-        <a class="btn btn-p" href="mailto:veludhanush93@gmail.com">veludhanush93@gmail.com</a>
-        <a class="btn btn-s" href="/Dhanush_Rathinavelu.pdf">Download résumé</a>
+        <a class="btn btn-p" href="mailto:veludhanush93@gmail.com?subject=Project%20Discussion%20-%20Dhanush%20Rathinavelu">Send a message</a>
+        <a class="btn btn-s" href="/Dhanush_Rathinavelu.pdf">Download r&eacute;sum&eacute;</a>
       </div>
     </div>
   </section>

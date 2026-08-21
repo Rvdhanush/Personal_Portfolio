@@ -10,16 +10,21 @@
 - The design is **locked**: "Blueprint" — blue-and-white product-site format, Inter split by
   optical size, photographic night→morning scene. Reference: `design/mockup.html`.
 - **`app/` and `components/` still hold the previous design.** Nothing has been rebuilt yet.
-- **Content architecture is settled** (2026-08-21). `design/mockup.html` now carries it. Section
-  list mirrors the live site, plus one new section:
-  `Hero → About → Skills → Experience → **Applied Research** → Projects → Leadership →
-  Certifications → Contact`.
-- **Applied Research holds the speech work alone** — a five-step arc (production speech at
-  InCruiter → the question → the failure taxonomy → targeted LoRA → published adapter), a
-  scroll-driven WER readout counting 0.964 → 0.564, the waveform specimen panel, the benchmark
-  table, and the Hugging Face model card.
-- **Projects is capped at five**: kavach, repo-doctor, real-time face tracking, adaptive RAG,
-  CLIMATEgpt. The ASR project is *not* here — it lives in Applied Research.
+- **Content architecture is settled** (2026-08-21). `design/mockup.html` carries it:
+  `Hero → **Applied Research** → About → Skills → Experience → Projects → Leadership →
+  Certifications → Contact`. Applied Research sits *immediately* after the hero; from there the
+  order follows the deployed site (`app/page.tsx`) exactly.
+- **Every section but the hero and Applied Research takes its content from the deployed site**
+  (`components/*.tsx`). Do not invent copy for them — read the component and use what is there.
+- **Applied Research is ONE section, four parts**: the five-step arc (production speech at
+  InCruiter → the question → the failure taxonomy → targeted LoRA → published adapter) with a
+  scroll-driven WER readout counting 0.964 → 0.564; the waveform specimen panel; the benchmark
+  table (`#benchmarks`); the Hugging Face model card (`#developers`). It was split across four
+  top-level sections once — that was wrong, don't re-split it.
+- **Projects carries three entries only**: kavach, repo-doctor, real-time face tracking. No
+  fillers were wanted. The ASR project is *not* here — it lives in Applied Research.
+- **The four-number stat band under the hero was removed** and is not to come back.
+- Both full-viewport scene breaks stay — they carry pacing, not content.
 - Title is **Data Scientist**, not ML Engineer. The announcement bar cycles
   ML Engineer / AI Engineer / Data Scientist on a 2s fade.
 - **Palette is locked dark.** No theme toggle. The old JS `applyPalette()` wrote tokens as inline
