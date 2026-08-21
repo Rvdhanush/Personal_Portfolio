@@ -36,10 +36,12 @@
 - **All three roles now carry a `.jmedia` pair** (2026-08-21). InCruiter: `exp-studio.webp` +
   `exp-call.webp`. Schnell Energy: `exp-street.webp` + `exp-node.webp`. Same SynthID treatment —
   the star measured y≈0.83–0.93 on all four, so the standard bottom-21% crop clears it.
-- **The hero's closing line is an availability statement** (`.scene-sub2.scene-open`, pulsing `.led`):
-  "Open to <cycling role> roles — curious by default, and quick to make myself useful." It **replaced** a reflective paragraph about "the
-  awkward end of Indian data ... measure exactly how a system fails" — that copy was cut on purpose
-  (2026-08-21), not lost. Do not restore it.
+- **The hero's closing line is the degree** (`.scene-sub2`): "MSc in Artificial Intelligence &
+  Machine Learning — Coimbatore Institute of Technology, 2021–2026", matching the About education
+  card so the two cannot contradict. Two earlier versions were cut **on purpose**, not lost: a
+  reflective paragraph about "the awkward end of Indian data", then an availability line with a
+  cycling role and a pulsing `.led`. Do not restore either. The green `.led` means *live* elsewhere
+  on the page (Applied Research "Currently", About "Currently @ CropIn") — a degree is not a status.
 - **The InCruiter STT/TTS bullet claims the architecture** — "Architected the end-to-end call path
   and benchmarked...". It previously read as benchmarking and assembly only.
 - **Each role carries a `.job-what` line** naming what the company actually does — agritech,
@@ -75,10 +77,11 @@
   **if the file is missing it falls back to the procedural grid**, so the page never breaks.
 - **The four-number stat band under the hero was removed** and is not to come back.
 - Both full-viewport scene breaks stay — they carry pacing, not content.
-- Title is **Data Scientist**, not ML Engineer. **Both** the announcement bar and the hero's
-  availability line cycle ML Engineer / AI Engineer / Data Scientist on a 2s fade. One interval
-  drives every `.roll` element and seeds their text from the array, so they change on the same beat
-  and the markup cannot drift out of step. Held still under `prefers-reduced-motion`.
+- Title is **Data Scientist**, not ML Engineer. **Only the announcement bar** cycles
+  ML Engineer / AI Engineer / Data Scientist on a 2s fade. The JS drives every `.roll` by class and
+  seeds their text from the array, so a second roller would stay in step — but don't add one: the
+  hero carried one briefly and it read as a duplicate of the bar two inches below.
+  Held still under `prefers-reduced-motion`.
 - **Palette is locked dark.** No theme toggle. The old JS `applyPalette()` wrote tokens as inline
   `:root` styles, which beat every stylesheet rule — that was the light/dark mismatch. CSS owns
   colour outright now; do not reintroduce runtime palette injection.
