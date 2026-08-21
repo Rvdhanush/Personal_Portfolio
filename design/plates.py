@@ -46,7 +46,7 @@ def night_grade(im):
 
 PLATES = [
     ("incruiter1.png", "exp-studio.webp", None),
-    ("Incruiter2.png", "exp-call.webp",  night_grade),
+    ("Incruiter2.png", "exp-call.webp",  None),   # graded once; the grade read dull, original preferred
     ("Schnell1.png",   "exp-street.webp", None),
     ("Schnell2.png",   "exp-node.webp",  None),
 ]

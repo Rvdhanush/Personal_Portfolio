@@ -36,12 +36,17 @@
 - **All three roles now carry a `.jmedia` pair** (2026-08-21). InCruiter: `exp-studio.webp` +
   `exp-call.webp`. Schnell Energy: `exp-street.webp` + `exp-node.webp`. Same SynthID treatment —
   the star measured y≈0.83–0.93 on all four, so the standard bottom-21% crop clears it.
+- **Each role carries a `.job-what` line** naming what the company actually does — agritech,
+  interview-as-a-service, IoT street lighting. Written from the companies' own sites (cropin.com,
+  incruiter.com, schnellenergy.com), not from memory. The bullets stay résumé content; this line is
+  the context a résumé never carries.
 - **`design/plates.py` is the plate pipeline** — crop bottom 21%, resize to 1400 wide, webp q80. Run
   it rather than reinventing the numbers. `exp-call.webp` additionally gets `night_grade()`: its
   source was bright daylight on pale wood, the only plate out of the page's night register. The
   grade desaturates to 0.48 then applies per-channel gamma ≈2.1–2.6, landing mean luminance ~55
-  against 105 ungraded. **A gentler pass (gamma ~1.5) was tried and barely moved it** — don't retune
-  downward. The phone screen must stay the brightest thing in frame.
+  against 105 ungraded. **The grade is written but switched off** — graded, the plate read dull, and
+  the ungraded original was preferred (2026-08-21). `night_grade` stays in the file for the next
+  daylight plate; don't re-enable it on `exp-call` without being asked.
 - **Projects carries two entries**, as horizontal `.prow` rows (alternating with `.flip`), not a
   card grid: kavach (with `kavach-site.webp` and a `.pstat` findings table) and repo-doctor (with a
   `.term` run log from its real results). Content comes from the repo READMEs — re-fetch rather
