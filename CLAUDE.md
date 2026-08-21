@@ -61,6 +61,11 @@
   `:root` styles, which beat every stylesheet rule — that was the light/dark mismatch. CSS owns
   colour outright now; do not reintroduce runtime palette injection.
 - Ambient rain audio removed entirely.
+- **Experience dates are contiguous — settled 2026-08-21.** InCruiter `Nov 2025 – May 2026`,
+  CropIn `Jun 2026 – Present`. There is no gap; do not "fix" it.
+- **`public/Dhanush_Rathinavelu.pdf` is current** as of 2026-08-21 (128,938 bytes, replaced
+  Aug 17). Committed on `design/blueprint` only — **`main` still serves the older PDF** until the
+  rebuild merges.
 - **Next phase is component implementation** in `app/` and `components/`.
 
 ## Rules
@@ -95,9 +100,6 @@ These were tried and rejected for concrete reasons. Re-suggesting them wastes a 
 
 ## Open questions — ask before assuming
 
-- **CropIn start date.** Experience reads `Jun 2026 – Present` while InCruiter ends `May 2026`.
-  One is wrong; a date gap is exactly what a hiring lead notices.
-- **Résumé links** point at `/Dhanush_Rathinavelu.pdf`; confirm that file is current.
 - **Nav carries five items** (About, Experience, Research, Projects, Certifications). Skills,
   Leadership and Contact are scroll-reachable only — confirm that is acceptable.
 
