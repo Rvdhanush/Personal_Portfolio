@@ -23,6 +23,16 @@
   top-level sections once — that was wrong, don't re-split it.
 - **Projects carries three entries only**: kavach, repo-doctor, real-time face tracking. No
   fillers were wanted. The ASR project is *not* here — it lives in Applied Research.
+- **Applied Research opens with a live `.status` block** (pulsing `.led` + "Currently"): extending
+  the failure taxonomy beyond Tamil–English to further Indian language pairs. It must state
+  something true — never invent ongoing work to fill it.
+- **The waveform plays.** `drawWave(cv, onDark, head, t)` sweeps a playhead across 4.2s with a 0.8s
+  hold, lit behind and dimmed ahead, a per-bar sine breath, a `#clk` counter, and a `#ribbon` strip
+  naming the Tamil/English spans from `SEG`. One rAF loop, gated by IntersectionObserver and
+  `visibilitychange`; static and fully lit under `prefers-reduced-motion`.
+- **`public/crop-field.webp` is awaited** — a Gemini-generated Sentinel-2-style farmland plate for
+  the About canvas. `drawCrop()` cover-draws it and reduces the parcels to a detection overlay;
+  **if the file is missing it falls back to the procedural grid**, so the page never breaks.
 - **The four-number stat band under the hero was removed** and is not to come back.
 - Both full-viewport scene breaks stay — they carry pacing, not content.
 - Title is **Data Scientist**, not ML Engineer. The announcement bar cycles
