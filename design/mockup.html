@@ -134,7 +134,7 @@
 .chart { background: var(--alt); border: 1px solid var(--border); border-radius: var(--r); padding: clamp(1.1rem,2.4vw,1.6rem); box-shadow: var(--sd-sm); }
 .chart-h { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
 .chart-h span { font-family: var(--mono); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
-#wchart { display: block; width: 100%; height: 168px; }
+#wchart { display: block; width: 100%; height: 208px; }
 .chart-note { font-size: .8125rem; color: var(--text-3); margin-top: .9rem; line-height: 1.6; }
 
 /* ---- the published write-up ---- */
@@ -226,6 +226,10 @@ h3 { font-size: clamp(1.15rem, 1.9vw, 1.45rem); letter-spacing: -.024em; }
 h4 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.018em; }
 
 .eyebrow { font-family: var(--fd); font-size: .8125rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); }
+.eyebrow-row { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.ownt { font-family: var(--mono); font-size: .625rem; letter-spacing: .12em; text-transform: uppercase;
+  color: var(--text-3); border: 1px solid var(--border); background: var(--white);
+  border-radius: 999px; padding: .22rem .6rem; white-space: nowrap; }
 .lede { font-size: clamp(1rem, 1.35vw, 1.1875rem); line-height: 1.6; color: var(--text-2); }
 .sub  { font-size: .9375rem; line-height: 1.62; color: var(--text-2); }
 .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
@@ -513,11 +517,17 @@ details p { padding: 0 1.2rem 1.15rem; color: var(--text-2); font-size: .9375rem
 
 /* ---------- chips ---------- */
 
-.chips { display: flex; flex-wrap: wrap; gap: .35rem; }
-.chips span { font-size: .8125rem; padding: .3rem .65rem; border-radius: 999px; background: var(--blue-50); color: var(--blue-700); border: 1px solid var(--blue-100); font-weight: 600; }
-.stack4 { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,240px),1fr)); gap: .9rem; }
-.scard { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: 1.3rem; }
-.scard h4 { margin-bottom: .85rem; }
+/* Skills as a spec sheet: category in a rail, tools running as one line.
+   Forty equal-weight pills in four boxes read as a keyword wall. */
+.spec { display: grid; }
+.spec-row { display: grid; grid-template-columns: minmax(0,12rem) minmax(0,1fr);
+  gap: clamp(.6rem,2vw,2rem); padding: clamp(1rem,2vw,1.35rem) 0; border-top: 1px solid var(--border); }
+.spec-row:last-child { border-bottom: 1px solid var(--border); }
+.spec dt { font-family: var(--fd); font-variation-settings: "opsz" 24; font-weight: 700;
+  font-size: .9375rem; letter-spacing: -.015em; color: var(--text); margin: 0; }
+.spec dd { margin: 0; font-size: .9375rem; line-height: 1.9; color: var(--text-2); text-wrap: pretty; }
+.spec dd i { font-style: normal; color: var(--border-2); padding: 0 .3rem; }
+@media (max-width: 680px) { .spec-row { grid-template-columns: 1fr; gap: .35rem; } }
 
 /* ---------- CTA + footer ---------- */
 
@@ -619,7 +629,10 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
   <section class="sec sec-alt" id="research">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow up">Applied research</span>
+        <div class="eyebrow-row">
+          <span class="eyebrow up">Applied research</span>
+          <span class="ownt up" style="--d:20ms">Independent research</span>
+        </div>
         <div class="status up" style="--d:30ms">
           <i class="led"></i>
           <div>
@@ -779,12 +792,12 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
         <span class="eyebrow up">Skills</span>
         <h2 class="up" style="--d:50ms">Technical skills.</h2>
       </div>
-      <div class="stack4">
-        <div class="scard up"><h4>LLMs &amp; Speech AI</h4><div class="chips"><span>Agentic AI</span><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>DSPy</span><span>BERT</span><span>Whisper</span><span>VAPI</span><span>ElevenLabs</span><span>Deepgram</span><span>LiveKit</span></div></div>
-        <div class="scard up" style="--d:60ms"><h4>ML &amp; Deep Learning</h4><div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>Scikit-learn</span><span>LoRA/PEFT</span><span>GANs</span><span>OpenCV</span><span>MTCNN</span><span>YOLOv8</span><span>InsightFace</span><span>HuggingFace</span></div></div>
-        <div class="scard up" style="--d:120ms"><h4>Languages &amp; Tools</h4><div class="chips"><span>Python</span><span>SQL</span><span>Bash</span><span>FastAPI</span><span>Pandas</span><span>NumPy</span><span>Docker</span><span>Git</span><span>n8n</span></div></div>
-        <div class="scard up" style="--d:180ms"><h4>Cloud &amp; MLOps</h4><div class="chips"><span>GCP</span><span>BigQuery</span><span>Pub/Sub</span><span>Cloud Functions</span><span>AWS</span><span>FAISS</span><span>Prometheus</span><span>Grafana</span><span>Loki</span></div></div>
-      </div>
+      <dl class="spec">
+        <div class="spec-row up"><dt>LLMs &amp; Speech AI</dt><dd>Agentic AI <i>&middot;</i> RAG <i>&middot;</i> LangChain <i>&middot;</i> LangGraph <i>&middot;</i> LlamaIndex <i>&middot;</i> DSPy <i>&middot;</i> BERT <i>&middot;</i> Whisper <i>&middot;</i> VAPI <i>&middot;</i> ElevenLabs <i>&middot;</i> Deepgram <i>&middot;</i> LiveKit</dd></div>
+        <div class="spec-row up" style="--d:60ms"><dt>ML &amp; Deep Learning</dt><dd>PyTorch <i>&middot;</i> TensorFlow <i>&middot;</i> Scikit-learn <i>&middot;</i> LoRA/PEFT <i>&middot;</i> GANs <i>&middot;</i> OpenCV <i>&middot;</i> MTCNN <i>&middot;</i> YOLOv8 <i>&middot;</i> InsightFace <i>&middot;</i> HuggingFace</dd></div>
+        <div class="spec-row up" style="--d:120ms"><dt>Languages &amp; Tools</dt><dd>Python <i>&middot;</i> SQL <i>&middot;</i> Bash <i>&middot;</i> FastAPI <i>&middot;</i> Pandas <i>&middot;</i> NumPy <i>&middot;</i> Docker <i>&middot;</i> Git <i>&middot;</i> n8n</dd></div>
+        <div class="spec-row up" style="--d:180ms"><dt>Cloud &amp; MLOps</dt><dd>GCP <i>&middot;</i> BigQuery <i>&middot;</i> Pub/Sub <i>&middot;</i> Cloud Functions <i>&middot;</i> AWS <i>&middot;</i> FAISS <i>&middot;</i> Prometheus <i>&middot;</i> Grafana <i>&middot;</i> Loki</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -1142,34 +1155,28 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
   function drawChart(prog) {
     if (!wchart) return;
     var m = fit(wchart); if (!m) return;
-    var rows = WCHART.length, rowH = m.h / rows, pad = 6;
-    var labelW = Math.min(168, Math.max(120, m.w * 0.34)), valW = 52;
-    var trackW = Math.max(20, m.w - labelW - valW);
-    var maxV = 1.05;
+    /* Name and value share a line, the bar gets the full width underneath.
+       No label gutter, so a long model name can never end up under its own bar. */
+    var rows = WCHART.length, rowH = m.h / rows, maxV = 1.05, bh = 10;
     m.c.clearRect(0, 0, m.w, m.h);
     m.c.textBaseline = "middle";
     for (var i = 0; i < rows; i++) {
-      var r = WCHART[i], y = i * rowH + rowH / 2, bh = Math.min(16, rowH - pad * 2);
+      var r = WCHART[i], top = i * rowH, ty = top + rowH * .28, by = top + rowH * .68;
       var lit = clamp((prog - i * 0.08) / 0.6, 0, 1);
-      /* label */
       m.c.font = (r.best ? "700 " : "400 ") + "12px " + (css("--mono") || "monospace");
       m.c.fillStyle = r.best ? css("--ok") : css("--text-2");
       m.c.textAlign = "left";
-      m.c.fillText(r.n, 0, y);
+      m.c.fillText(r.n, 0, ty);
+      m.c.textAlign = "right";
+      m.c.fillText(r.v.toFixed(3), m.w, ty);
       /* track */
       m.c.fillStyle = css("--border");
-      m.c.fillRect(labelW, y - bh / 2, trackW, bh);
+      m.c.fillRect(0, by - bh / 2, m.w, bh);
       /* bar */
-      var w = trackW * (r.v / maxV) * lit;
       m.c.fillStyle = r.best ? css("--ok") : css("--text-3");
       m.c.globalAlpha = r.best ? 1 : .55;
-      m.c.fillRect(labelW, y - bh / 2, w, bh);
+      m.c.fillRect(0, by - bh / 2, m.w * (r.v / maxV) * lit, bh);
       m.c.globalAlpha = 1;
-      /* value */
-      m.c.font = (r.best ? "700 " : "400 ") + "12px " + (css("--mono") || "monospace");
-      m.c.fillStyle = r.best ? css("--ok") : css("--text-2");
-      m.c.textAlign = "right";
-      m.c.fillText(r.v.toFixed(3), m.w, y);
     }
   }
 

@@ -123,19 +123,35 @@ PORTFOLIO/
 │   └── page.tsx
 ├── components/           # ← previous design, awaiting rebuild
 ├── design/
-│   └── mockup.html       # locked design, self-contained reference
+│   ├── mockup.html          # locked design, single source of truth
+│   └── build-artifact.mjs   # inlines the plates for the published Artifact
 ├── hooks/useMobile.ts
 ├── lib/                  # empty — content + motion modules land here
-├── public/
+├── public/               # *.png sources are gitignored; only .webp ships
 │   ├── scene-night.webp
 │   ├── scene-dawn.webp
 │   ├── scene-morning.webp
+│   ├── crop-field.webp      # About canvas
+│   ├── exp-satellite.webp   # CropIn role
+│   ├── exp-earth.webp       # CropIn role
+│   ├── asr-writeup.webp     # Applied Research
+│   ├── kavach-site.webp     # Projects
 │   └── Dhanush_Rathinavelu.pdf
 └── tailwind.config.js
 ```
 
-Open `design/mockup.html` with the dev server running (`npm run dev`, then the file directly) so the
-plates resolve from `public/`.
+The mockup's plates are root-absolute (`/scene-night.webp`), so `file://` and a repo-root server both
+404 them. Serve `public/` as the document root instead:
+
+```bash
+cp design/mockup.html public/          # temporary; delete it afterwards
+python -m http.server 3005 --directory public
+# → http://localhost:3005/mockup.html
+```
+
+The published Artifact is a **second form** of the same page, with all eight images inlined as base64
+because its CSP blocks external hosts. Build it with `node design/build-artifact.mjs <out>` — never
+inline into `design/mockup.html` itself.
 
 ---
 

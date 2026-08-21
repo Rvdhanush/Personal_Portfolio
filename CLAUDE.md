@@ -66,6 +66,14 @@
 - **`public/Dhanush_Rathinavelu.pdf` is current** as of 2026-08-21 (128,938 bytes, replaced
   Aug 17). Committed on `design/blueprint` only — **`main` still serves the older PDF** until the
   rebuild merges.
+- **Applied Research carries an `Independent research` pill** beside its eyebrow (`.ownt`, mono and
+  grey, deliberately not blue). It exists so the section is not read as CropIn work — keep it.
+- **Skills is a spec sheet, not chips.** `.spec` / `.spec-row` — category in a 12rem rail, tools as
+  one middot-separated run per row. The four `.scard` boxes were a 40-pill wall with an orphaned
+  fourth card; `.chips` / `.stack4` / `.scard` are gone. Don't reintroduce them.
+- **`#wchart` draws name-and-value on one line, full-width bar underneath.** It used a fixed label
+  gutter (`m.w * 0.34`) with unmeasured text, so `Whisper-tamil-medium` and `Whisper-small + LoRA`
+  were painted over by the track. Never reintroduce a fixed label gutter there.
 - **Next phase is component implementation** in `app/` and `components/`.
 
 ## Rules
@@ -76,6 +84,15 @@
   `.webp` files ship. Never commit the PNGs — it is irreversible once in history.
 - **`design/mockup.html` references `/scene-*.webp` from `public/`.** Do not re-inline them as
   base64; that took the file from 67 KB to 707 KB.
+- **The page has two forms — do not confuse them.** The repo source stays lean with root-absolute
+  `/x.webp` paths. The published Artifact **must** inline all eight images as base64 (its CSP blocks
+  external hosts and there is no `public/` to serve from), which is why it is ~1.4 MB. Build it with
+  `node design/build-artifact.mjs <out>` — never by hand, and never into the repo source.
+- **The mockup is published at** `https://claude.ai/code/artifact/4b72e721-5d11-405c-8c50-022358b087a1`
+  (title `Blueprint`). Always republish by passing that URL, or a second artifact is created.
+- **To review locally:** `cp design/mockup.html public/ && python -m http.server 3005 --directory public`,
+  then `localhost:3005/mockup.html`. The paths are root-absolute, so `file://` and a repo-root server
+  both 404 every plate. **Delete `public/mockup.html` afterwards** — it is not gitignored.
 - When the design changes, update `design/mockup.html` and README together so they cannot drift.
 - **Keep this file current.** Before ending any session that moved state — branch, phase, a
   decision settled, a question answered, an issue fixed — update the relevant section here and
