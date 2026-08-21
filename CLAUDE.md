@@ -26,6 +26,13 @@
   Python snippet plus repo bullets were cut as repo material. Don't reintroduce them.
 - **`public/asr-writeup.webp`** is a screenshot of the write-up page, 52 KB. The page itself has
   no charts or figures on it — nothing there to reuse, which is why the results are drawn natively.
+- **A `.mcard` model-card panel** sits beside that screenshot: base model, LoRA rank, trainable
+  params, size, licence, CS-WER. Facts only — the install snippet stays on Hugging Face.
+- **Satellite plates** (2026-08-21): `crop-field.webp` (nadir smallholder farmland, feeds the About
+  parcel canvas), `exp-satellite.webp` and `exp-earth.webp` (a `.jmedia` pair on the CropIn role).
+  All three were Gemini-generated and carried the **SynthID star at x≈0.90–0.93, y≈0.81–0.885**;
+  removed by cropping the **bottom 21%**, not the right edge as on the scene plates — a right crop
+  would have cut the satellite's solar panel. Sources stay gitignored under `public/*.png`.
 - **Projects carries three entries only**: kavach, repo-doctor, real-time face tracking. No
   fillers were wanted. The ASR project is *not* here — it lives in Applied Research.
 - **Applied Research opens with a live `.status` block** (pulsing `.led` + "Currently"): extending
