@@ -10,8 +10,23 @@
 - The design is **locked**: "Blueprint" — blue-and-white product-site format, Inter split by
   optical size, photographic night→morning scene. Reference: `design/mockup.html`.
 - **`app/` and `components/` still hold the previous design.** Nothing has been rebuilt yet.
-- **Next phase is content arrangement and project flow** — which projects appear, in what order,
-  at what depth. Component work comes after that, not before.
+- **Content architecture is settled** (2026-08-21). `design/mockup.html` now carries it. Section
+  list mirrors the live site, plus one new section:
+  `Hero → About → Skills → Experience → **Applied Research** → Projects → Leadership →
+  Certifications → Contact`.
+- **Applied Research holds the speech work alone** — a five-step arc (production speech at
+  InCruiter → the question → the failure taxonomy → targeted LoRA → published adapter), a
+  scroll-driven WER readout counting 0.964 → 0.564, the waveform specimen panel, the benchmark
+  table, and the Hugging Face model card.
+- **Projects is capped at five**: kavach, repo-doctor, real-time face tracking, adaptive RAG,
+  CLIMATEgpt. The ASR project is *not* here — it lives in Applied Research.
+- Title is **Data Scientist**, not ML Engineer. The announcement bar cycles
+  ML Engineer / AI Engineer / Data Scientist on a 2s fade.
+- **Palette is locked dark.** No theme toggle. The old JS `applyPalette()` wrote tokens as inline
+  `:root` styles, which beat every stylesheet rule — that was the light/dark mismatch. CSS owns
+  colour outright now; do not reintroduce runtime palette injection.
+- Ambient rain audio removed entirely.
+- **Next phase is component implementation** in `app/` and `components/`.
 
 ## Rules
 
@@ -47,8 +62,9 @@ These were tried and rejected for concrete reasons. Re-suggesting them wastes a 
 
 - **CropIn start date.** Experience reads `Jun 2026 – Present` while InCruiter ends `May 2026`.
   One is wrong; a date gap is exactly what a hiring lead notices.
-- **Whether `kavach`, `repo-doctor` and `indic_codeswitched_asr` get surfaced.** They are the
-  three most recent and strongest pieces of work and none appear on the site today.
+- **Résumé links** point at `/Dhanush_Rathinavelu.pdf`; confirm that file is current.
+- **Nav carries five items** (About, Experience, Research, Projects, Certifications). Skills,
+  Leadership and Contact are scroll-reachable only — confirm that is acceptable.
 
 ## Known issues carried into the rebuild
 

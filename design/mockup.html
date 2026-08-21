@@ -5,30 +5,32 @@
 
 <style>
 /* ============================================================
-   Blue + white, fintech product-site register.
+   Blue on deep navy. One locked palette — the photographs carry
+   the time of day, the chrome stays put.
    ============================================================ */
 :root {
-  --blue:      #0D80F2;
-  --blue-700:  #0A63BF;
-  --blue-100:  #D3E6FD;
-  --blue-50:   #EAF3FE;
-  --navy:      #0B2545;
-  --navy-900:  #061A33;
+  --blue:      #5AAFFF;   /* readable as text on the dark ground */
+  --blue-700:  #8CC8FF;   /* hover brightens, it does not darken */
+  --blue-100:  #16324F;
+  --blue-50:   #10243C;
+  --navy:      #102B4E;   /* CTA band, a step up from the page */
+  --navy-900:  #061A33;   /* footer, a step down */
+  --on-blue:   #06182E;   /* text sitting on a --blue fill */
 
-  --white:     #FFFFFF;
-  --alt:       #F5F8FC;
-  --text:      #0B2545;
-  --text-2:    #47576E;
-  --text-3:    #7B8A9E;
-  --border:    #E1E8F2;
-  --border-2:  #CBD6E5;
+  --white:     #0A1220;
+  --alt:       #0E1826;
+  --text:      #EAF0F8;
+  --text-2:    #A8B7CA;
+  --text-3:    #7C8CA2;
+  --border:    #1D2B3F;
+  --border-2:  #2A3A52;
 
-  --ok:   #17A673;
-  --warn: #E8873B;
+  --ok:   #35D39B;
+  --warn: #F0A34E;
 
-  --sd-sm: 0 1px 2px rgba(11,37,69,.05), 0 2px 8px rgba(11,37,69,.05);
-  --sd-md: 0 2px 6px rgba(11,37,69,.06), 0 12px 28px rgba(11,37,69,.09);
-  --sd-lg: 0 8px 24px rgba(11,37,69,.10), 0 28px 64px rgba(11,37,69,.14);
+  --sd-sm: 0 1px 2px rgba(0,0,0,.5);
+  --sd-md: 0 2px 6px rgba(0,0,0,.5), 0 12px 28px rgba(0,0,0,.45);
+  --sd-lg: 0 8px 24px rgba(0,0,0,.5), 0 28px 64px rgba(0,0,0,.6);
 
   --f:    "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --fd:   "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
@@ -42,38 +44,51 @@
   --ease: cubic-bezier(.16,1,.3,1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --white:    #0A1220;
-    --alt:      #0E1826;
-    --text:     #EAF0F8;
-    --text-2:   #A8B7CA;
-    --text-3:   #7C8CA2;
-    --border:   #1D2B3F;
-    --border-2: #2A3A52;
-    --blue-50:  #10243C;
-    --blue-100: #16324F;
-    --sd-sm: 0 1px 2px rgba(0,0,0,.5);
-    --sd-md: 0 2px 6px rgba(0,0,0,.5), 0 12px 28px rgba(0,0,0,.45);
-    --sd-lg: 0 8px 24px rgba(0,0,0,.5), 0 28px 64px rgba(0,0,0,.6);
-  }
-}
-:root[data-theme="dark"] {
-  --white:    #0A1220;
-  --alt:      #0E1826;
-  --text:     #EAF0F8;
-  --text-2:   #A8B7CA;
-  --text-3:   #7C8CA2;
-  --border:   #1D2B3F;
-  --border-2: #2A3A52;
-  --blue-50:  #10243C;
-  --blue-100: #16324F;
-  --sd-sm: 0 1px 2px rgba(0,0,0,.5);
-  --sd-md: 0 2px 6px rgba(0,0,0,.5), 0 12px 28px rgba(0,0,0,.45);
-  --sd-lg: 0 8px 24px rgba(0,0,0,.5), 0 28px 64px rgba(0,0,0,.6);
-}
+/* ============================================================ *//* ============================================================ */
 
-/* ============================================================ */
+
+/* ---- the arc: how the speech work developed ---- */
+.arcwrap { position: relative; }
+.arcwrap::before { content: ""; position: absolute; left: clamp(.86rem,1.75vw,1.22rem); top: .55rem; bottom: .55rem; width: 2px; background: var(--border); border-radius: 2px; }
+.arc { list-style: none; padding: 0 0 0 clamp(2.6rem,5vw,3.6rem); margin: 0; }
+.arc-fill { position: absolute; left: clamp(.86rem,1.75vw,1.22rem); top: .55rem; width: 2px; height: 0; background: linear-gradient(var(--blue), var(--ok)); border-radius: 2px; transition: height .18s linear; }
+.arcstep { position: relative; padding-bottom: clamp(1.5rem,3vw,2.2rem); }
+.arcstep:last-child { padding-bottom: 0; }
+.arcstep .arcn { position: absolute; left: calc(-1 * clamp(2.6rem,5vw,3.6rem)); top: .1rem;
+  width: clamp(1.85rem,3.6vw,2.5rem); height: clamp(1.85rem,3.6vw,2.5rem); border-radius: 50%;
+  display: grid; place-items: center; font-family: var(--mono); font-size: .6875rem;
+  background: var(--white); border: 2px solid var(--border); color: var(--text-3);
+  transition: color .35s var(--ease), border-color .35s var(--ease), background-color .35s var(--ease); }
+.arcstep.lit .arcn { border-color: var(--blue); color: var(--blue); background: var(--blue-50); }
+.arcstep h4 { font-family: var(--fd); font-variation-settings: "opsz" 32; font-size: 1.0625rem; font-weight: 700; letter-spacing: -.015em; color: var(--text); }
+.arcstep .when { font-family: var(--mono); font-size: .6875rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); display: block; margin-bottom: .3rem; }
+.arcstep p { color: var(--text-2); font-size: .9375rem; line-height: 1.65; margin-top: .4rem; max-width: 46rem; }
+
+/* ---- the readout: word error rate, counted down on scroll ---- */
+.wer { margin-top: clamp(2rem,4vw,3rem); background: var(--alt); border: 1px solid var(--border); border-radius: var(--r); padding: clamp(1.2rem,2.6vw,1.8rem); box-shadow: var(--sd-sm); }
+.wer-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.wer-k { font-family: var(--mono); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); display: block; }
+.wer-v { font-family: var(--fd); font-variation-settings: "opsz" 32; font-size: clamp(2.2rem,6vw,3.6rem); font-weight: 800; letter-spacing: -.045em; line-height: 1; font-variant-numeric: tabular-nums; color: var(--blue); display: block; margin-top: .35rem; }
+.wer.done .wer-v { color: var(--ok); }
+.wer-end { text-align: right; }
+.wer-end .wer-v { font-size: clamp(1.1rem,2.4vw,1.4rem); color: var(--text-3); }
+.wer-bar { position: relative; height: 6px; border-radius: 3px; background: var(--border); margin-top: clamp(1rem,2.2vw,1.4rem); overflow: hidden; }
+.wer-bar i { position: absolute; inset: 0; transform-origin: left center; transform: scaleX(0); background: linear-gradient(90deg, var(--blue), var(--ok)); }
+.wer-note { font-size: .8125rem; color: var(--text-3); margin-top: .85rem; line-height: 1.6; }
+
+/* ---- project card metric line ---- */
+.pcard .met { font-family: var(--mono); font-size: .75rem; color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, transparent); border-radius: 5px; padding: .3rem .55rem; display: inline-block; margin-top: .1rem; }
+.pcard .flag { font-family: var(--mono); font-size: .625rem; letter-spacing: .12em; text-transform: uppercase; color: var(--blue); border: 1px solid var(--blue); border-radius: 4px; padding: .12rem .4rem; margin-left: .5rem; vertical-align: middle; }
+
+/* ---- leadership ---- */
+.lead-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin-bottom: clamp(1.2rem,2.5vw,1.8rem); }
+.lead-top h3 { font-family: var(--fd); font-variation-settings: "opsz" 32; font-size: 1.25rem; font-weight: 700; letter-spacing: -.02em; color: var(--text); }
+.lead-top span { font-family: var(--mono); font-size: .75rem; color: var(--text-3); }
+.lgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: clamp(.7rem,1.6vw,1rem); }
+.lcard { background: var(--white); border: 1px solid var(--border); border-radius: var(--r); padding: clamp(1rem,2.2vw,1.35rem); box-shadow: var(--sd-sm); }
+.lcard .num { font-family: var(--fd); font-variation-settings: "opsz" 32; font-size: 1.75rem; font-weight: 800; letter-spacing: -.04em; color: var(--blue); display: block; line-height: 1; }
+.lcard h4 { font-size: .9375rem; font-weight: 700; color: var(--text); margin-top: .6rem; }
+.lcard p { font-size: .8125rem; color: var(--text-3); line-height: 1.6; margin-top: .3rem; }
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: #0A1220; }
@@ -112,8 +127,8 @@ h4 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.018em; }
   text-decoration: none; border: 1px solid transparent; cursor: pointer; white-space: nowrap;
   transition: background-color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease), box-shadow .2s var(--ease);
 }
-.btn-p { background: var(--blue); color: #fff; box-shadow: 0 2px 8px rgba(13,128,242,.28); }
-.btn-p:hover { background: var(--blue-700); transform: translateY(-1px); box-shadow: 0 6px 18px rgba(13,128,242,.34); }
+.btn-p { background: var(--blue); color: var(--on-blue); box-shadow: 0 2px 10px rgba(90,175,255,.24); }
+.btn-p:hover { background: var(--blue-700); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(90,175,255,.30); }
 .btn-s { background: var(--white); color: var(--text); border-color: var(--border-2); }
 .btn-s:hover { border-color: var(--blue); color: var(--blue); }
 .btn-sm { padding: .52rem 1rem; font-size: .875rem; }
@@ -128,13 +143,17 @@ h4 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.018em; }
 
 .ann { background: rgba(4,8,16,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); color: rgba(255,255,255,.9); font-size: .8125rem; position: relative; z-index: 2; }
 .ann-in { display: flex; align-items: center; justify-content: center; gap: .5rem; padding-block: .55rem; text-align: center; }
+.roll { display: inline-block; min-width: 8.6em; text-align: left; font-weight: 700; color: #8FC4FF;
+  transition: opacity .38s var(--ease), transform .38s var(--ease); }
+.roll.out { opacity: 0; transform: translateY(-5px); }
+@media (max-width: 560px) { .roll { min-width: 0; } }
 .ann a { color: #8FC4FF; text-decoration: none; font-weight: 600; }
 .ann a:hover { text-decoration: underline; }
 
 .nav { position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--white) 86%, transparent); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
 .nav-in { display: flex; align-items: center; gap: 1.25rem; padding-block: .8rem; }
 .logo { display: flex; align-items: center; gap: .55rem; text-decoration: none; font-family: var(--fd); font-variation-settings: "opsz" 28; font-weight: 800; font-size: 1.0625rem; letter-spacing: -.03em; }
-.logo-mark { font-family: var(--fd); width: 28px; height: 28px; border-radius: 7px; background: var(--blue); display: grid; place-items: center; color: #fff; font-size: .8125rem; font-weight: 800; flex: none; }
+.logo-mark { font-family: var(--fd); width: 28px; height: 28px; border-radius: 7px; background: var(--blue); display: grid; place-items: center; color: var(--on-blue); font-size: .8125rem; font-weight: 800; flex: none; }
 .nav-mid { display: flex; gap: .15rem; margin-left: .75rem; }
 .nav-mid a { padding: .45rem .75rem; border-radius: var(--r-s); font-size: .9063rem; font-weight: 600; color: var(--text-2); text-decoration: none; transition: background-color .18s, color .18s; }
 .nav-mid a:hover { background: var(--blue-50); color: var(--blue); }
@@ -155,10 +174,15 @@ h4 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.018em; }
 .scene-title {
   font-family: var(--fd); font-variation-settings: "opsz" 32;
   text-shadow: 0 2px 40px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.4);
-  font-size: clamp(4rem, 15vw, 13rem); font-weight: 700; letter-spacing: -.055em; line-height: .92;
+  font-size: clamp(2.6rem, 8.4vw, 6.5rem); font-weight: 700; letter-spacing: -.04em; line-height: .95;
+  text-wrap: balance;
   color: #F4EFE6; margin: clamp(.4rem,1.4vw,1rem) 0 clamp(1rem,2.4vw,1.6rem);
 }
-.scene-sub { text-shadow: 0 1px 16px rgba(0,0,0,.7); color: rgba(248,244,236,.86); font-size: clamp(.95rem,1.5vw,1.15rem); line-height: 1.55; max-width: 34rem; margin: 0 auto; }
+.scene-role { text-shadow: 0 1px 16px rgba(0,0,0,.7); color: #E4DCCC; font-size: clamp(1rem,1.8vw,1.3rem);
+  font-weight: 500; letter-spacing: -.01em; margin: 0 0 clamp(1rem,2vw,1.4rem); }
+.scene-role b { font-weight: 700; color: #FFFFFF; }
+.scene-sub { text-shadow: 0 1px 16px rgba(0,0,0,.7); color: rgba(248,244,236,.88); font-size: clamp(.98rem,1.55vw,1.18rem); line-height: 1.55; max-width: 36rem; margin: 0 auto; }
+.scene-sub2 { text-shadow: 0 1px 16px rgba(0,0,0,.7); color: rgba(248,244,236,.68); font-size: clamp(.9rem,1.35vw,1.03rem); line-height: 1.6; max-width: 36rem; margin: clamp(.85rem,1.8vw,1.2rem) auto 0; }
 .scene-btn {
   display: inline-block; margin-top: clamp(1.6rem,3.4vw,2.4rem);
   background: #F4EFE6; color: #0B1220; text-decoration: none;
@@ -180,20 +204,11 @@ h4 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.018em; }
 .nav.over .logo { color: #F4EFE6; }
 .nav.over .nav-mid a { color: rgba(244,239,230,.72); }
 .nav.over .nav-mid a:hover { background: rgba(244,239,230,.12); color: #fff; }
-.nav.over .ibtn, .nav.over .sound { background: transparent; border-color: rgba(244,239,230,.28); color: rgba(244,239,230,.8); }
-.nav.over .ibtn:hover, .nav.over .sound:hover { color: #fff; border-color: #fff; }
+.nav.over .ibtn { background: transparent; border-color: rgba(244,239,230,.28); color: rgba(244,239,230,.8); }
+.nav.over .ibtn:hover { color: #fff; border-color: #fff; }
 .nav.over .btn-s { background: transparent; color: #F4EFE6; border-color: rgba(244,239,230,.35); }
 .nav.over .btn-p { background: #F4EFE6; color: #0B1220; box-shadow: none; }
 
-.sound { display: inline-flex; align-items: center; gap: .4rem; height: 34px; padding: 0 .7rem; border-radius: var(--r-s); border: 1px solid var(--border); background: var(--white); color: var(--text-2); font-family: var(--f); font-size: .8125rem; font-weight: 600; cursor: pointer; }
-.sound:hover { color: var(--blue); border-color: var(--blue); }
-.sound .bars { display: flex; align-items: flex-end; gap: 2px; height: 11px; }
-.sound .bars i { width: 2px; background: currentColor; height: 30%; border-radius: 1px; }
-.sound.on .bars i { animation: eq .9s ease-in-out infinite alternate; }
-.sound.on .bars i:nth-child(2) { animation-delay: .15s; }
-.sound.on .bars i:nth-child(3) { animation-delay: .3s; }
-@keyframes eq { from { height: 25%; } to { height: 100%; } }
-@media (max-width: 700px) { .sound span { display: none; } }
 
 /* ---------- hero ---------- */
 
@@ -433,7 +448,7 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .up, .up.in { opacity: 1; transform: none; transition: none; }
-  .led::after, .glow, .cta::before, .scene-scroll i, .sound.on .bars i { animation: none; }
+  .led::after, .glow, .cta::before, .scene-scroll i { animation: none; }
   .brk { min-height: 44vh; }
   #field { display: none; }
 }
@@ -443,7 +458,7 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
 
 <div class="ann">
   <div class="wrap ann-in">
-    <span>Open to full-time ML engineering roles — Bengaluru or remote.</span>
+    <span>Open to <b class="roll" id="roll">ML Engineer</b> roles — Bengaluru or remote.</span>
     <a href="#contact">Get in touch →</a>
   </div>
 </div>
@@ -452,16 +467,14 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
   <div class="wrap nav-in">
     <a class="logo" href="#top"><span class="logo-mark">D</span>Dhanush</a>
     <div class="nav-mid">
-      <a href="#work">Work</a>
-      <a href="#benchmarks">Benchmarks</a>
-      <a href="#developers">For engineers</a>
+      <a href="#about">About</a>
       <a href="#experience">Experience</a>
-      <a href="#faq">FAQ</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#certifications">Certifications</a>
     </div>
     <div class="nav-end">
-      <button class="sound" id="snd" type="button" aria-pressed="false" aria-label="Toggle ambient rain"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>sound</span></button>
-      <button class="ibtn" id="tg" type="button" aria-label="Switch colour theme">◐</button>
-      <a class="btn btn-s btn-sm" href="#">Résumé</a>
+      <a class="btn btn-s btn-sm" href="/Dhanush_Rathinavelu.pdf">Résumé</a>
       <a class="btn btn-p btn-sm" href="#contact">Hire me <i>→</i></a>
     </div>
   </div>
@@ -473,14 +486,15 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
   <header class="scene" id="scene">
     <div class="scene-veil"></div>
     <div class="wrap scene-in">
-      <p class="scene-kicker">Think a model can handle how India actually speaks?</p>
-      <h1 class="scene-title">Break it first.</h1>
-      <p class="scene-sub">I work out exactly how a system fails before I try to fix it. That's how the Tamil&ndash;English speech model got 41% better.</p>
-      <a class="scene-btn" href="#work">See the work</a>
+      <h1 class="scene-title">Dhanush Rathinavelu</h1>
+      <p class="scene-role">Data Scientist at <b>CropIn</b> &middot; Bengaluru, India</p>
+      <p class="scene-sub">At CropIn I test geospatial foundation models on crop-specific satellite data &mdash; measuring how well they transfer across remote sensing ML tasks.</p>
+      <p class="scene-sub2">What I like most is the awkward end of Indian data: speech that switches language mid-sentence, farm plots too small to resolve from orbit. My instinct is to measure exactly how a system fails before trying to fix it.</p>
+      <a class="scene-btn" href="#research">See the work</a>
       <div class="scene-meta">
-        <span>/ ML Engineer</span>
-        <span>/ Bengaluru, India</span>
-        <span>/ Open to full-time roles</span>
+        <span>/ Speech &amp; multilingual NLP</span>
+        <span>/ Geospatial foundation models</span>
+        <span>/ Computer vision</span>
       </div>
     </div>
     <div class="scene-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
@@ -497,115 +511,174 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
     </div>
   </section>
 
-  <!-- ============ WHAT I DO ============ -->
-  <section class="wrap sec">
+  <!-- ============ ABOUT ============ -->
+  <section class="wrap sec" id="about">
     <div class="dev">
       <div>
-        <span class="eyebrow up">What I do</span>
-        <h2 class="up" style="--d:50ms">Evaluation first. Then the fix.</h2>
-        <p class="lede up" style="--d:100ms">Most of what I build starts with measuring how the existing thing breaks. Before fine-tuning the Tamil–English speech model I catalogued exactly where every baseline failed, and that taxonomy is what determined the training mix.</p>
-        <p class="sub up" style="--d:140ms;margin-top:1rem">The same instinct runs through the observability layer at InCruiter and the foundation-model benchmarking at CropIn: find out what is actually failing, then change the one thing that fixes it.</p>
-        <div style="margin-top:1.6rem" class="up"><a class="btn btn-s" href="#benchmarks">See the numbers <i>→</i></a></div>
+        <span class="eyebrow up">About</span>
+        <h2 class="up" style="--d:50ms">Break it first.</h2>
+        <p class="lede up" style="--d:100ms">Most of what I build starts with measuring how the existing thing breaks. Before fine-tuning the Tamil&ndash;English speech model I catalogued exactly where every baseline failed, and that taxonomy is what determined the training mix.</p>
+        <p class="sub up" style="--d:140ms;margin-top:1rem">The same instinct runs through the observability layer at InCruiter and the foundation-model work at CropIn's AI Labs: find out what is actually failing, name it, then change the one thing that fixes it.</p>
+        <p class="sub up" style="--d:170ms;margin-top:1rem">I'm based in Bengaluru, finishing an MSc, and I work mostly on speech, multilingual NLP and geospatial ML &mdash; the places where models trained elsewhere meet data from here.</p>
+        <div style="margin-top:1.6rem" class="up"><a class="btn btn-s" href="#research">See the research <i>&rarr;</i></a></div>
       </div>
       <div class="up" style="--d:120ms">
-        <div class="panel">
-          <div class="panel-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="t">tanglish_utterance.wav — 4.2s</span></div>
-          <div class="panel-tabs"><span class="on">Transcription</span><span>Metrics</span><span>Taxonomy</span></div>
-          <canvas id="wave" aria-label="Waveform of a Tamil-English code-switched utterance"></canvas>
-          <div class="panel-body">
-            <div class="res res-bad">
-              <div class="h"><span class="n">whisper-small</span><span class="tagx tag-bad">Repetition collapse</span></div>
-              <div class="v">இருக்கேன் இருக்கேன் இருக்கேன் இருக்கேன் … ×25</div>
-            </div>
-            <div class="res">
-              <div class="h"><span class="n">whisper-small + LoRA</span><span class="tagx tag-good">Pass</span></div>
-              <div class="v"><span class="ta">நான் ஒரு</span> meeting<span class="ta">-ல இருக்கேன்,</span> call me back in ten minutes.</div>
-            </div>
+        <article class="fcard">
+          <div class="viz"><span class="vtag">Parcel segmentation</span><canvas id="crop"></canvas></div>
+          <div class="bd">
+            <h4>Currently: foundation models for crop detection</h4>
+            <p class="sub" style="margin-top:.5rem">At CropIn's AI Labs &mdash; testing geospatial foundation models on Sentinel-1 radar and Sentinel-2 optical imagery, and working out which self-supervised pre-training strategies actually transfer to Indian smallholder plots.</p>
+            <div class="chips" style="margin-top:1rem"><span>PyTorch</span><span>Sentinel-1/2</span><span>Remote sensing</span></div>
           </div>
-          <div class="panel-foot"><span>Code-switched WER</span><span>0.964 → <b>0.564</b></span></div>
-        </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <!-- ============ WORK, GROUPED ============ -->
-  <section class="sec sec-alt" id="work">
+  <!-- ============ SKILLS ============ -->
+  <section class="sec sec-alt" id="skills">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow up">Work</span>
-        <h2 class="up" style="--d:50ms">Ten projects, grouped by what they solve.</h2>
-        <p class="lede up" style="--d:100ms">Every repository is public and every number comes from an evaluation run.</p>
+        <span class="eyebrow up">Skills</span>
+        <h2 class="up" style="--d:50ms">What I reach for.</h2>
       </div>
+      <div class="stack4">
+        <div class="scard up"><h4>LLMs &amp; Speech</h4><div class="chips"><span>Agentic AI</span><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>DSPy</span><span>Whisper</span><span>VAPI</span><span>ElevenLabs</span><span>Deepgram</span><span>LiveKit</span><span>BERT</span></div></div>
+        <div class="scard up" style="--d:60ms"><h4>ML &amp; Deep Learning</h4><div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>LoRA / PEFT</span><span>Hugging Face</span><span>YOLOv8</span><span>InsightFace</span><span>MTCNN</span><span>OpenCV</span><span>GANs</span></div></div>
+        <div class="scard up" style="--d:120ms"><h4>Languages &amp; Tools</h4><div class="chips"><span>Python</span><span>SQL</span><span>Bash</span><span>FastAPI</span><span>Pandas</span><span>NumPy</span><span>Docker</span><span>Git</span><span>n8n</span></div></div>
+        <div class="scard up" style="--d:180ms"><h4>Cloud &amp; MLOps</h4><div class="chips"><span>GCP</span><span>BigQuery</span><span>Pub/Sub</span><span>Cloud Functions</span><span>AWS</span><span>FAISS</span><span>Prometheus</span><span>Grafana</span><span>Loki</span></div></div>
+      </div>
+    </div>
+  </section>
 
-      <div class="grp up">
-        <div class="grp-head"><h3>Speech &amp; language</h3><span class="cnt">3 projects</span></div>
-        <div class="cgrid">
-          <div class="pcard"><div class="ic">◍</div><h4>Tamil–English Code-Switched ASR</h4><p class="sub">First structured failure taxonomy for Tanglish ASR, then targeted LoRA fine-tuning. 41% relative WER reduction on code-switched speech.</p><div class="acts"><a class="lnk" href="#benchmarks">See benchmarks <i>→</i></a><a class="lnk" href="https://github.com/Rvdhanush/indic_codeswitched_asr">GitHub <i>↗</i></a></div></div>
-          <div class="pcard"><div class="ic">◑</div><h4>STT/TTS interview pipeline</h4><p class="sub">Benchmarked VAPI, Millis AI, Azure Speech and Whisper across seven Indian languages for telephonic AI interviews. Sub-500ms TTS in production.</p><div class="acts"><a class="lnk" href="#experience">At InCruiter <i>→</i></a></div></div>
-          <div class="pcard"><div class="ic">◔</div><h4>SpeakCoach</h4><p class="sub">Gamified public-speaking trainer with real-time Gemini speech analysis across three interactive game modes.</p><div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/AI-Powered-Public-Speaking-Training-Platform">GitHub <i>↗</i></a></div></div>
-        </div>
-      </div>
-
-      <div class="grp up">
-        <div class="grp-head"><h3>Geospatial &amp; vision</h3><span class="cnt">3 projects</span></div>
-        <div class="cgrid">
-          <div class="pcard"><div class="ic">▦</div><h4>Geospatial foundation models</h4><p class="sub">Benchmarking TerraMind, Presto and OLMoEarth for satellite crop detection on Sentinel-1/2 imagery. 15+ architectures compared.</p><div class="acts"><a class="lnk" href="#experience">At CropIn <i>→</i></a></div></div>
-          <div class="pcard"><div class="ic">◎</div><h4>Real-time face tracking</h4><p class="sub">YOLOv8 → ArcFace → Kalman ByteTrack → SQLite, with quality gating. 22 FPS with identity held across occlusions.</p><div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/-Intelligent-Face-Tracker-with-Auto--Registration-and-Visitor-Counting">GitHub <i>↗</i></a></div></div>
-          <div class="pcard"><div class="ic">▣</div><h4>Face Mask Detection</h4><p class="sub">MobileNetV2 detector at 94%+ accuracy, optimised for deployment on resource-constrained edge devices.</p><div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/Face-Mask-Detection-using-MobileNetV2">GitHub <i>↗</i></a></div></div>
-        </div>
-      </div>
-
-      <div class="grp up">
-        <div class="grp-head"><h3>Retrieval &amp; agents</h3><span class="cnt">3 projects</span></div>
-        <div class="cgrid">
-          <div class="pcard"><div class="ic">◈</div><h4>Adaptive RAG with web search</h4><p class="sub">LLM grades every retrieved document before generation and falls through to live web search. 35% better answer quality.</p><div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/-Adaptive-RAG-system-with-web-search">GitHub <i>↗</i></a></div></div>
-          <div class="pcard"><div class="ic">◇</div><h4>CLIMATEgpt</h4><p class="sub">Domain-tuned climate and sustainability assistant with retrieval-augmented, explainable responses over a curated corpus.</p><div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/CLIMATEgpt">GitHub <i>↗</i></a></div></div>
-          <div class="pcard"><div class="ic">◆</div><h4>Luminator Assistant</h4><p class="sub">Field-engineer RAG chatbot on GPT-4 + FAISS, shipped at Schnell Energy. 50% faster query resolution.</p><div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/LUMINATOR-ASSISTANT-CHATBOT-OPENAI-MODEL-">GitHub <i>↗</i></a></div></div>
-        </div>
-      </div>
-
-      <div class="grp up" style="margin-bottom:0">
-        <div class="grp-head"><h3>Modelling &amp; tooling</h3><span class="cnt">2 projects</span></div>
-        <div class="cgrid">
-          <div class="pcard"><div class="ic">◊</div><h4>LanPaint-ComfyUI</h4><p class="sub">Interactive local image editing workflow on ComfyUI with efficient diffusion pipelines and custom node work.</p><div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/LanPaint-ComfyUI">GitHub <i>↗</i></a></div></div>
-          <div class="pcard"><div class="ic">◐</div><h4>ML-Enhanced PSO-FA</h4><p class="sub">Hybrid particle-swarm / firefly portfolio optimiser with ML-based risk modelling and sensitivity analysis.</p><div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/ML-Enhanced-PSO-FA-Portfolio">GitHub <i>↗</i></a></div></div>
-        </div>
-      </div>
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="wrap sec" id="experience">
+    <div class="sec-head">
+      <span class="eyebrow up">Experience</span>
+      <h2 class="up" style="--d:50ms">Three teams, all shipping.</h2>
+    </div>
+    <div class="jobs">
+      <article class="job up">
+        <div class="job-top"><h3>CropIn Technology Solutions</h3><span class="job-when">Jun 2026 &mdash; Present &middot; Bengaluru</span></div>
+        <p class="job-role">Data Science Intern &middot; AI Labs Applied Research</p>
+        <ul>
+          <li><b>Geospatial foundation model evaluation.</b> Testing transformer architectures &mdash; TerraMind, Presto, OLMoEarth &mdash; for crop detection on multimodal satellite imagery, Sentinel-1 SAR paired with Sentinel-2 optical.<br><span class="win">15+ architectures compared across remote-sensing tasks</span></li>
+          <li><b>Downstream evaluation pipelines.</b> Building pipelines with classical ML heads to measure how well self-supervised representations transfer, rather than trusting the pre-training benchmark.</li>
+        </ul>
+      </article>
+      <article class="job up">
+        <div class="job-top"><h3>InCruiter</h3><span class="job-when">Nov 2025 &mdash; May 2026 &middot; Bengaluru</span></div>
+        <p class="job-role">Data Scientist Intern &middot; IncBot, IncScreen, IncServe</p>
+        <ul>
+          <li><b>STT/TTS pipeline for telephonic AI interviews.</b> Benchmarked VAPI, Millis AI, Azure Speech and Whisper across seven Indian languages; built the scheduling agent with dynamic model distribution and SSML-tuned TTS.<br><span class="win">Sub-500ms TTS latency in production</span></li>
+          <li><b>Proctoring &amp; lip-sync evaluation.</b> MTCNN face/blur/lighting pipeline tuned on real candidates; evaluated SyncNet, Wav2Lip, TalkNet and LipFD; DSPy scoring optimisation.</li>
+          <li><b>LLM observability.</b> Unified decorator and service layer with Structlog and Jinja2 templating, instrumented end to end.<br><span class="win">Latency, cost, tokens and error traces on every LLM call</span></li>
+          <li><b>MLOps &amp; automation.</b> Prometheus, Grafana and Loki for API observability; n8n orchestration over Azure GPT-4.1, MongoDB and 8+ API tools.</li>
+        </ul>
+      </article>
+      <article class="job up">
+        <div class="job-top"><h3>Schnell Energy</h3><span class="job-when">Jul 2024 &mdash; Dec 2024 &middot; Coimbatore</span></div>
+        <p class="job-role">Data Science Intern &middot; Data Engineering &amp; Analytics</p>
+        <ul>
+          <li><b>Domain-specific RAG chatbot.</b> GPT-4 and FAISS with semantic retrieval, shipped on FastAPI and Docker against the company knowledge base.<br><span class="win">50% faster field-engineer query resolution</span></li>
+          <li><b>Real-time IoT ETL on GCP.</b> BigQuery, Pub/Sub and Cloud Functions for smart-lighting telemetry, partitioned and clustered for query cost.<br><span class="win">25% faster queries &middot; 30% less manual effort</span></li>
+        </ul>
+      </article>
     </div>
   </section>
 
   <section class="brk">
     <div class="brk-in">
-      <p class="brk-line">None of these numbers are <em>estimates.</em></p>
-      <p class="brk-note">Every figure came from an evaluation run, and every run is in a public repository.</p>
+      <p class="brk-line">Same question every time. <em>Where does it break?</em></p>
+      <p class="brk-note">Find the failure, name it, then change the one thing that fixes it.</p>
     </div>
   </section>
 
-  <!-- ============ HIGHLIGHTS ============ -->
-  <section class="wrap sec">
-    <div class="sec-head">
-      <span class="eyebrow up">Highlights</span>
-      <h2 class="up" style="--d:50ms">Two systems worth a closer look.</h2>
+  <!-- ============ APPLIED RESEARCH ============ -->
+  <section class="sec sec-alt" id="research">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow up">Applied research</span>
+        <h2 class="up" style="--d:50ms">Teaching a speech model to hear Tanglish.</h2>
+        <p class="lede up" style="--d:100ms">Half of India switches language mid-sentence. Speech models are trained as if nobody does. This is the one piece of work I took all the way &mdash; from a production pipeline, through a failure taxonomy, to a published adapter anyone can download.</p>
+      </div>
+
+      <div class="arcwrap up" id="arc">
+        <i class="arc-fill" id="arc-fill"></i>
+        <ol class="arc">
+        <li class="arcstep"><span class="arcn">01</span>
+          <span class="when">Nov 2025 &middot; InCruiter</span>
+          <h4>Speech in production, seven languages</h4>
+          <p>Building the STT/TTS pipeline for telephonic AI interviews meant benchmarking VAPI, Millis AI, Azure Speech and Whisper across seven Indian languages, and holding TTS under 500ms on a phone line. Candidates did not speak one language at a time. The models assumed they would.</p>
+        </li>
+        <li class="arcstep"><span class="arcn">02</span>
+          <span class="when">The question</span>
+          <h4>How badly does code-switching actually break ASR?</h4>
+          <p>Nobody had measured it in a structured way for Tamil&ndash;English. So rather than guess at a fix, I built a test set &mdash; IndicVoices-R Tamil spliced with LibriSpeech English &mdash; and ran Whisper, IndicWhisper and Wav2Vec2 against it.</p>
+        </li>
+        <li class="arcstep"><span class="arcn">03</span>
+          <span class="when">The taxonomy</span>
+          <h4>Five ways it fails, named</h4>
+          <p>The first structured failure taxonomy for Tanglish ASR. The worst was repetition collapse &mdash; the model latching onto one Tamil token and emitting it twenty-five times. Naming the categories mattered more than the headline error rate, because the categories are what the training mix could be aimed at.</p>
+        </li>
+        <li class="arcstep"><span class="arcn">04</span>
+          <span class="when">The fix</span>
+          <h4>Targeted LoRA, not more data</h4>
+          <p>Whisper-small fine-tuned with LoRA at rank 32 &mdash; 1.44% of the base model's parameters &mdash; with the failure categories oversampled 3&times; and high-switch-point segments 2&times;. The taxonomy chose the weights; the weights did the work.</p>
+        </li>
+        <li class="arcstep"><span class="arcn">05</span>
+          <span class="when">Published</span>
+          <h4>A 14 MB adapter, MIT licensed</h4>
+          <p>Model card and adapter on Hugging Face, evaluation harness and results committed to the repo, and a FastAPI <code class="mono">/compare</code> endpoint that transcribes the same clip through both models side by side. Nothing here has to be taken on trust.</p>
+        </li>
+        </ol>
+      </div>
+
+      <div class="wer up" id="wer">
+        <div class="wer-top">
+          <div>
+            <span class="wer-k">Code-switched word error rate</span>
+            <span class="wer-v" id="wer-v">0.964</span>
+          </div>
+          <div class="wer-end">
+            <span class="wer-k">Baseline &rarr; tuned</span>
+            <span class="wer-v">0.964 &rarr; 0.564</span>
+          </div>
+        </div>
+        <div class="wer-bar"><i id="wer-bar"></i></div>
+        <p class="wer-note">A 41% relative reduction, and it beats IndicWhisper &mdash; a substantially larger model &mdash; at 0.564 against 0.879. Repetition-collapse hallucinations disappear entirely.</p>
+      </div>
     </div>
-    <div class="f2">
-      <article class="fcard up">
-        <div class="viz"><span class="vtag">Language segmentation</span><canvas data-wave></canvas></div>
-        <div class="bd">
-          <h4>Tamil–English Code-Switched ASR</h4>
-          <p class="sub" style="margin-top:.5rem">Five failure categories identified across Whisper, IndicWhisper and Wav2Vec2, then used to drive a weighted training mix — code-switched audio oversampled 3×, high-switch-point segments 2×. The code-switch penalty inverts: the tuned model reads mixed speech better than monolingual.</p>
-          <div class="chips" style="margin-top:1rem"><span>Whisper</span><span>LoRA / PEFT</span><span>Hugging Face</span></div>
-          <div style="margin-top:1.1rem"><a class="lnk" href="#benchmarks">Full benchmark table <i>→</i></a></div>
+  </section>
+
+  <!-- ============ THE SPECIMEN ============ -->
+  <section class="wrap sec">
+    <div class="dev">
+      <div class="up">
+        <div class="panel">
+          <div class="panel-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="t">tanglish_utterance.wav &mdash; 4.2s</span></div>
+          <div class="panel-tabs"><span class="on">Transcription</span><span>Metrics</span><span>Taxonomy</span></div>
+          <canvas id="wave" aria-label="Waveform of a Tamil-English code-switched utterance"></canvas>
+          <div class="panel-body">
+            <div class="res res-bad">
+              <div class="h"><span class="n">whisper-small</span><span class="tagx tag-bad">Repetition collapse</span></div>
+              <div class="v">&#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &hellip; &times;25</div>
+            </div>
+            <div class="res">
+              <div class="h"><span class="n">whisper-small + LoRA</span><span class="tagx tag-good">Pass</span></div>
+              <div class="v"><span class="ta">&#2984;&#3006;&#2985;&#3021; &#2962;&#2992;&#3009;</span> meeting<span class="ta">-&#2996; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021;,</span> call me back in ten minutes.</div>
+            </div>
+          </div>
+          <div class="panel-foot"><span>Code-switched WER</span><span>0.964 &rarr; <b>0.564</b></span></div>
         </div>
-      </article>
-      <article class="fcard up" style="--d:80ms">
-        <div class="viz"><span class="vtag">Parcel segmentation</span><canvas id="crop"></canvas></div>
-        <div class="bd">
-          <h4>Foundation models for crop detection</h4>
-          <p class="sub" style="margin-top:.5rem">At CropIn's AI Labs: benchmarking TerraMind, Presto and OLMoEarth on Sentinel-1 and Sentinel-2 imagery, and analysing which self-supervised pre-training strategies actually transfer to Indian smallholder plots.</p>
-          <div class="chips" style="margin-top:1rem"><span>PyTorch</span><span>Sentinel-1/2</span><span>Remote sensing</span></div>
-          <div style="margin-top:1.1rem"><a class="lnk" href="#experience">See the role <i>→</i></a></div>
-        </div>
-      </article>
+      </div>
+      <div>
+        <span class="eyebrow up">One utterance</span>
+        <h2 class="up" style="--d:50ms">This is what breaking looks like.</h2>
+        <p class="lede up" style="--d:100ms">Four seconds of speech: a Tamil clause, the English word <em>meeting</em>, a Tamil suffix attached to it, then a full English sentence. The switch happens mid-word.</p>
+        <p class="sub up" style="--d:140ms;margin-top:1rem">The baseline does not fail politely. It locks onto one token and repeats it twenty-five times &mdash; confident, fluent and completely wrong. That is the failure mode that makes a transcript unusable rather than merely inaccurate, and it is the one the taxonomy was built to target.</p>
+        <div style="margin-top:1.6rem" class="up"><a class="btn btn-p" href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">Model card on Hugging Face <i>&rarr;</i></a></div>
+      </div>
     </div>
   </section>
 
@@ -615,37 +688,37 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
       <div class="sec-head">
         <span class="eyebrow up">Benchmarks</span>
         <h2 class="up" style="--d:50ms">Word error rate, by segment type.</h2>
-        <p class="lede up" style="--d:100ms">Four models on the same Tamil–English test set. Lower is better. The last column is the code-switch penalty — how much worse each model gets when the speaker switches language.</p>
+        <p class="lede up" style="--d:100ms">Four models on the same Tamil&ndash;English test set. Lower is better. The last column is the code-switch penalty &mdash; how much worse each model gets when the speaker switches language.</p>
       </div>
       <div class="tbl-wrap up">
         <table>
           <thead><tr><th>Model</th><th>Overall WER</th><th>Mono-Tamil</th><th>Mono-English</th><th>Code-switched</th><th>CS penalty</th></tr></thead>
           <tbody>
-            <tr><td>Whisper-small <span style="color:var(--text-3)">(baseline)</span></td><td class="num">0.976</td><td class="num">0.957</td><td class="num">1.009</td><td class="num">0.964</td><td class="num">0.98×</td></tr>
-            <tr><td>Whisper-tamil-medium</td><td class="num">0.829</td><td class="num">0.688</td><td class="num">0.980</td><td class="num">0.879</td><td class="num">1.05×</td></tr>
-            <tr><td>Wav2Vec2-tamil</td><td class="num">1.013</td><td class="num">1.031</td><td class="num">1.000</td><td class="num">0.999</td><td class="num">0.98×</td></tr>
-            <tr class="best"><td>Whisper-small + LoRA</td><td class="num">0.682</td><td class="num">0.769</td><td class="num">0.566</td><td class="num">0.564</td><td class="num">0.84×</td></tr>
+            <tr><td>Whisper-small <span style="color:var(--text-3)">(baseline)</span></td><td class="num">0.976</td><td class="num">0.957</td><td class="num">1.009</td><td class="num">0.964</td><td class="num">0.98&times;</td></tr>
+            <tr><td>Whisper-tamil-medium</td><td class="num">0.829</td><td class="num">0.688</td><td class="num">0.980</td><td class="num">0.879</td><td class="num">1.05&times;</td></tr>
+            <tr><td>Wav2Vec2-tamil</td><td class="num">1.013</td><td class="num">1.031</td><td class="num">1.000</td><td class="num">0.999</td><td class="num">0.98&times;</td></tr>
+            <tr class="best"><td>Whisper-small + LoRA</td><td class="num">0.682</td><td class="num">0.769</td><td class="num">0.566</td><td class="num">0.564</td><td class="num">0.84&times;</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tbl-note up">A CS penalty below 1.0 means the model handles code-switched speech <em>better</em> than monolingual — the opposite of all three baselines. Evaluated on 50 samples for baselines and 150 for the tuned model; larger sets would be needed for statistically robust estimates.</p>
+      <p class="tbl-note up">A CS penalty below 1.0 means the model handles code-switched speech <em>better</em> than monolingual &mdash; the opposite of all three baselines. Evaluated on 50 samples for baselines and 150 for the tuned model; larger sets would be needed for statistically robust estimates.</p>
     </div>
   </section>
 
-  <!-- ============ FOR ENGINEERS ============ -->
+  <!-- ============ RUN IT YOURSELF ============ -->
   <section class="wrap sec" id="developers">
     <div class="dev">
       <div>
-        <span class="eyebrow up">For engineers</span>
-        <h2 class="up" style="--d:50ms">Don't take my word for it — run it.</h2>
+        <span class="eyebrow up">Reproduce it</span>
+        <h2 class="up" style="--d:50ms">Don't take my word for it &mdash; run it.</h2>
         <p class="lede up" style="--d:100ms">The adapter is public on Hugging Face under MIT. It's 14 MB and trains 1.44% of the base model's parameters.</p>
         <ul class="up" style="--d:150ms">
-          <li>LoRA adapter published, MIT licensed</li>
+          <li>LoRA adapter published with a full model card</li>
           <li>Evaluation harness and results committed to the repo</li>
           <li>FastAPI <code class="mono">/compare</code> endpoint for side-by-side transcription</li>
           <li>Tests and CI on every push</li>
         </ul>
-        <div style="margin-top:1.6rem" class="up"><a class="btn btn-p" href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">View on Hugging Face <i>→</i></a></div>
+        <div style="margin-top:1.6rem" class="up"><a class="btn btn-p" href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">View on Hugging Face <i>&rarr;</i></a></div>
       </div>
       <div class="code up" style="--d:80ms">
         <div class="code-bar"><span>python</span><button class="copy" id="cp" type="button">Copy</button></div>
@@ -667,79 +740,89 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
     </div>
   </section>
 
-  <!-- ============ EXPERIENCE ============ -->
-  <section class="sec sec-alt" id="experience">
+  <!-- ============ PROJECTS ============ -->
+  <section class="sec sec-alt" id="projects">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow up">Experience</span>
-        <h2 class="up" style="--d:50ms">Three teams, all shipping.</h2>
+        <span class="eyebrow up">Projects</span>
+        <h2 class="up" style="--d:50ms">Five I'd actually defend.</h2>
+        <p class="lede up" style="--d:100ms">Every repository is public and every number below came from an evaluation run, not an estimate.</p>
       </div>
-      <div class="jobs">
-        <article class="job up">
-          <div class="job-top"><h3>CropIn Technology Solutions</h3><span class="job-when">Jun 2026 — Present · Bengaluru</span></div>
-          <p class="job-role">Data Science Intern · AI Labs Applied Research</p>
-          <ul>
-            <li><b>Geospatial foundation model evaluation.</b> Benchmarking TerraMind, Presto and OLMoEarth for satellite crop detection on Sentinel-1 and Sentinel-2 imagery.<br><span class="win">15+ architectures compared across remote-sensing tasks</span></li>
-            <li><b>Self-supervised architecture analysis.</b> Assessing SSL pre-training strategies to drive model selection for crop-intelligence pipelines.</li>
-          </ul>
-        </article>
-        <article class="job up">
-          <div class="job-top"><h3>InCruiter</h3><span class="job-when">Nov 2025 — May 2026 · Bengaluru</span></div>
-          <p class="job-role">Data Scientist Intern · IncBot, IncScreen, IncServe</p>
-          <ul>
-            <li><b>STT/TTS pipeline for telephonic AI interviews.</b> Benchmarked VAPI, Millis AI, Azure Speech and Whisper across seven Indian languages; built the scheduling agent with dynamic model distribution and SSML-tuned TTS.<br><span class="win">Sub-500ms TTS latency in production</span></li>
-            <li><b>Proctoring &amp; lip-sync evaluation.</b> MTCNN face/blur/lighting pipeline tuned on real candidates; evaluated SyncNet, Wav2Lip, TalkNet and LipFD; DSPy scoring optimisation.</li>
-            <li><b>LLM observability.</b> Unified decorator and service layer with Structlog and Jinja2 templating, instrumented end to end.<br><span class="win">Latency, cost, tokens and error traces on every LLM call</span></li>
-            <li><b>MLOps &amp; automation.</b> Prometheus, Grafana and Loki for API observability; n8n orchestration over Azure GPT-4.1, MongoDB and 8+ API tools.</li>
-          </ul>
-        </article>
-        <article class="job up">
-          <div class="job-top"><h3>Schnell Energy</h3><span class="job-when">Jul 2024 — Dec 2024 · Coimbatore</span></div>
-          <p class="job-role">Data Science Intern · Data Engineering &amp; Analytics</p>
-          <ul>
-            <li><b>Domain-specific RAG chatbot.</b> GPT-4 and FAISS with semantic retrieval, shipped on FastAPI and Docker against the company knowledge base.<br><span class="win">50% faster field-engineer query resolution</span></li>
-            <li><b>Real-time IoT ETL on GCP.</b> BigQuery, Pub/Sub and Cloud Functions for smart-lighting telemetry, partitioned and clustered for query cost.<br><span class="win">25% faster queries · 30% less manual effort</span></li>
-          </ul>
-        </article>
+      <div class="cgrid">
+        <div class="pcard up"><div class="ic">&#9683;</div>
+          <h4>Kavach<span class="flag">Live</span></h4>
+          <p class="sub">An independent robustness benchmark for LLM guardrails, because the vendors grade their own homework. 300 attacks and 300 benign inputs through Llama Guard, Prompt Guard and ProtectAI &mdash; then the whole set re-run in Tanglish to see whether code-switching slips past them.</p>
+          <span class="met">Prompt Guard: 79.0% detection, 99.7% false positives</span>
+          <div class="acts"><a class="lnk" href="https://rvdhanush.github.io/kavach/">Explore the results <i>&rarr;</i></a><a class="lnk" href="https://github.com/Rvdhanush/kavach">GitHub <i>&#8599;</i></a></div>
+        </div>
+        <div class="pcard up" style="--d:60ms"><div class="ic">&#9635;</div>
+          <h4>repo-doctor</h4>
+          <p class="sub">An agent that repairs broken ML repositories. Clones one into a Docker sandbox, tries to install and import it, classifies whatever went wrong, proposes a fix and retries &mdash; capped at five attempts or a 20,000-token budget, and it says so plainly when it cannot finish.</p>
+          <span class="met">Groq, Gemini and Cerebras backends</span>
+          <div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/repo-doctor">GitHub <i>&#8599;</i></a></div>
+        </div>
+        <div class="pcard up" style="--d:120ms"><div class="ic">&#9678;</div>
+          <h4>Real-time face tracking</h4>
+          <p class="sub">A multi-stage vision pipeline on live RTSP streams: YOLOv8 detection into ArcFace 512-dim embeddings, Kalman-filtered ByteTrack for identity, SQLite for the ledger, and a Flask dashboard with MJPEG streaming on top.</p>
+          <span class="met">22 FPS, identity held across occlusions</span>
+          <div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/-Intelligent-Face-Tracker-with-Auto--Registration-and-Visitor-Counting">GitHub <i>&#8599;</i></a></div>
+        </div>
+        <div class="pcard up" style="--d:180ms"><div class="ic">&#9672;</div>
+          <h4>Adaptive RAG with web search</h4>
+          <p class="sub">Retrieval that checks itself. An LLM grades every retrieved document for relevance before generation, and when the corpus comes up short the system falls through to live web search rather than answering from nothing.</p>
+          <span class="met">35% better answer quality</span>
+          <div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/-Adaptive-RAG-system-with-web-search">GitHub <i>&#8599;</i></a></div>
+        </div>
+        <div class="pcard up" style="--d:240ms"><div class="ic">&#9671;</div>
+          <h4>CLIMATEgpt</h4>
+          <p class="sub">A domain-tuned climate and sustainability assistant built on a curated corpus, with retrieval-augmented and explainable answers &mdash; every claim traceable back to the source it came from.</p>
+          <span class="met">RAG &middot; FastAPI &middot; vector store</span>
+          <div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/CLIMATEgpt">GitHub <i>&#8599;</i></a></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="brk">
     <div class="brk-in">
-      <p class="brk-line">Same question every time. <em>Where does it break?</em></p>
-      <p class="brk-note">Find the failure, name it, then change the one thing that fixes it.</p>
+      <p class="brk-line">None of these numbers are <em>estimates.</em></p>
+      <p class="brk-note">Every figure came from an evaluation run, and every run is in a public repository.</p>
     </div>
   </section>
 
-  <!-- ============ STACK ============ -->
-  <section class="wrap sec">
+  <!-- ============ LEADERSHIP ============ -->
+  <section class="wrap sec" id="leadership">
     <div class="sec-head">
-      <span class="eyebrow up">Stack</span>
-      <h2 class="up" style="--d:50ms">What I reach for.</h2>
+      <span class="eyebrow up">Leadership</span>
+      <h2 class="up" style="--d:50ms">Running the open-source club.</h2>
     </div>
-    <div class="stack4">
-      <div class="scard up"><h4>LLMs &amp; Speech</h4><div class="chips"><span>Agentic AI</span><span>RAG</span><span>LangChain</span><span>LangGraph</span><span>LlamaIndex</span><span>DSPy</span><span>Whisper</span><span>VAPI</span><span>ElevenLabs</span><span>Deepgram</span><span>LiveKit</span><span>BERT</span></div></div>
-      <div class="scard up" style="--d:60ms"><h4>ML &amp; Deep Learning</h4><div class="chips"><span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>LoRA / PEFT</span><span>Hugging Face</span><span>YOLOv8</span><span>InsightFace</span><span>MTCNN</span><span>OpenCV</span><span>GANs</span></div></div>
-      <div class="scard up" style="--d:120ms"><h4>Languages &amp; Tools</h4><div class="chips"><span>Python</span><span>SQL</span><span>Bash</span><span>FastAPI</span><span>Pandas</span><span>NumPy</span><span>Docker</span><span>Git</span><span>n8n</span></div></div>
-      <div class="scard up" style="--d:180ms"><h4>Cloud &amp; MLOps</h4><div class="chips"><span>GCP</span><span>BigQuery</span><span>Pub/Sub</span><span>Cloud Functions</span><span>AWS</span><span>FAISS</span><span>Prometheus</span><span>Grafana</span><span>Loki</span></div></div>
+    <div class="up">
+      <div class="lead-top">
+        <h3>Innovation Head &middot; FOSS Club of CIT</h3>
+        <span>Chennai Institute of Technology</span>
+      </div>
+      <div class="lgrid">
+        <div class="lcard"><span class="num">20+</span><h4>Team leadership</h4><p>Led the core team, keeping a volunteer group shipping across a full academic year.</p></div>
+        <div class="lcard"><span class="num">50+</span><h4>Workshops &amp; events</h4><p>Ran hands-on sessions to build open-source habits, not just awareness of them.</p></div>
+        <div class="lcard"><span class="num">120+</span><h4>The Coding Season</h4><p>Organised the club's flagship event, focused on LLMs and practical programming.</p></div>
+        <div class="lcard"><span class="num">150+</span><h4>First-year outreach</h4><p>Designed a separate track for first-years, since the usual events assume too much.</p></div>
+      </div>
     </div>
   </section>
 
-  <!-- ============ FAQ ============ -->
-  <section class="sec sec-alt" id="faq">
+  <!-- ============ CERTIFICATIONS ============ -->
+  <section class="sec sec-alt" id="certifications">
     <div class="wrap">
       <div class="sec-head">
-        <span class="eyebrow up">FAQ</span>
-        <h2 class="up" style="--d:50ms">Questions I usually get asked.</h2>
+        <span class="eyebrow up">Certifications</span>
+        <h2 class="up" style="--d:50ms">Coursework worth listing.</h2>
       </div>
       <div class="faq up">
-        <details open><summary>What kind of role are you looking for?</summary><p>Full-time ML engineering, ideally on speech, multilingual NLP, or applied computer vision. I'm most useful on teams where the model has to work on real, messy input rather than a clean benchmark.</p></details>
-        <details><summary>When are you available?</summary><p>My MSc finishes in 2026 and I'm currently interning at CropIn's AI Labs. I can discuss start dates immediately.</p></details>
-        <details><summary>Where are you based?</summary><p>Bengaluru. Open to remote, and open to relocating for the right team.</p></details>
-        <details><summary>Do you have production experience, or just projects?</summary><p>Both. The STT/TTS pipeline at InCruiter runs in a live telephonic interview product at sub-500ms TTS latency, and the RAG assistant at Schnell Energy is used by field engineers. The observability stack — Prometheus, Grafana, Loki — is mine too.</p></details>
-        <details><summary>Can I see the code?</summary><p>Yes. Every project links to a public repository, the ASR adapter is on Hugging Face under MIT, and the evaluation harness and results are committed alongside it.</p></details>
-        <details><summary>What are you strongest at?</summary><p>Evaluation and diagnosis. I'm good at working out precisely how a system fails, categorising it, and then changing the one thing that fixes it — which is how the 41% WER reduction happened.</p></details>
+        <details open><summary>Cyber Threat Management &mdash; Cisco Networking Academy &middot; Aug 2024</summary><p>Threat assessment, vulnerability management, risk planning and incident response, with compliance frameworks, security controls and forensic investigation technique.</p></details>
+        <details><summary>Google Cloud Data Engineering Fundamentals &mdash; Google Cloud &middot; 2024</summary><p>Data engineering on GCP &mdash; the BigQuery, Pub/Sub and Cloud Functions work at Schnell Energy came directly out of this.</p></details>
+        <details><summary>Natural Language Processing Specialization &mdash; Coursera &middot; 2023</summary><p>Sequence models, attention and applied NLP technique, which is the groundwork the ASR research sits on.</p></details>
+        <details><summary>Prompt Engineering for LLMs &mdash; DeepLearning.AI &middot; 2023</summary><p>Designing and evaluating prompts for large language models, including structured output and failure handling.</p></details>
+        <details><summary>Introduction to Generative AI &mdash; Google &middot; 2023</summary><p>Foundations of generative models and where they are and are not the right tool.</p></details>
       </div>
     </div>
   </section>
@@ -748,10 +831,10 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
   <section class="cta" id="contact">
     <div class="wrap cta-in">
       <h2>Building something that has to work in the real world?</h2>
-      <p>I'm looking for full-time ML engineering roles where the data is messy and the latency matters.</p>
+      <p>I'm looking for data science and ML roles where the data is messy and the latency matters.</p>
       <div class="btns">
         <a class="btn btn-p" href="mailto:veludhanush93@gmail.com">veludhanush93@gmail.com</a>
-        <a class="btn btn-s" href="#">Download résumé</a>
+        <a class="btn btn-s" href="/Dhanush_Rathinavelu.pdf">Download résumé</a>
       </div>
     </div>
   </section>
@@ -761,14 +844,14 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
       <div class="fcols">
         <div>
           <div class="fbrand"><span class="logo-mark">D</span>Dhanush Rathinavelu</div>
-          <p style="margin-bottom:.9rem">ML Engineer working on speech, multilingual NLP and geospatial systems. Bengaluru, India.</p>
+          <p style="margin-bottom:.9rem">Data Scientist working on speech, multilingual NLP and geospatial systems. Bengaluru, India.</p>
           <p style="font-size:.8125rem;color:rgba(255,255,255,.45)">MSc Artificial Intelligence &amp; Machine Learning<br>Coimbatore Institute of Technology, 2021–2026</p>
         </div>
-        <div><h5>Explore</h5><a href="#work">Work</a><a href="#benchmarks">Benchmarks</a><a href="#experience">Experience</a><a href="#faq">FAQ</a></div>
+        <div><h5>Explore</h5><a href="#about">About</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a></div>
         <div><h5>Build</h5><a href="https://github.com/Rvdhanush">GitHub</a><a href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">Hugging Face</a><a href="#developers">For engineers</a></div>
-        <div><h5>Contact</h5><a href="mailto:veludhanush93@gmail.com">Email</a><a href="https://www.linkedin.com/in/dhanush-rathinavelu-365b3b184/">LinkedIn</a><a href="#">Résumé</a></div>
+        <div><h5>Contact</h5><a href="mailto:veludhanush93@gmail.com">Email</a><a href="https://www.linkedin.com/in/dhanush-rathinavelu-365b3b184/">LinkedIn</a><a href="/Dhanush_Rathinavelu.pdf">Résumé</a></div>
       </div>
-      <div class="fbot"><span>© 2026 Dhanush Rathinavelu</span><span>Open to full-time ML engineering roles</span></div>
+      <div class="fbot"><span>© 2026 Dhanush Rathinavelu</span><span>Open to data science and ML roles</span></div>
     </div>
   </footer>
 </main>
@@ -1054,29 +1137,39 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
   /* =========================================================
      PALETTE — the page lightens behind the sky, never ahead
      ========================================================= */
-  var PAL_NIGHT = {
-    "--white": [13,20,34],   "--alt": [17,26,42],      "--text": [236,242,250],
-    "--text-2": [176,190,208], "--text-3": [130,146,168],
-    "--border": [34,48,70],  "--border-2": [48,64,90],
-    "--blue-50": [19,40,66], "--blue-100": [26,56,86],  "--blue": [90,175,255]
-  };
-  var PAL_DAY = {
-    "--white": [255,255,255], "--alt": [245,248,252],   "--text": [11,37,69],
-    "--text-2": [71,87,110],  "--text-3": [123,138,158],
-    "--border": [225,232,242],"--border-2": [203,214,229],
-    "--blue-50": [234,243,254],"--blue-100": [211,230,253], "--blue": [13,128,242]
-  };
-
-  var root = document.documentElement;
-  var paletteLocked = false;
-  function applyPalette(f) {
-    if (paletteLocked) return;
-    for (var k in PAL_DAY) root.style.setProperty(k, rgb(mixRGB(PAL_NIGHT[k], PAL_DAY[k], f)));
-  }
+  var root = document.documentElement;  var root = document.documentElement;
 
   /* =========================================================
      SCROLL
      ========================================================= */
+  /* ---- the research arc and the WER readout both track scroll ---- */
+  var arcEl   = document.getElementById("arc"),
+      arcFill = document.getElementById("arc-fill"),
+      arcSteps = arcEl ? arcEl.querySelectorAll(".arcstep") : [],
+      werEl   = document.getElementById("wer"),
+      werV    = document.getElementById("wer-v"),
+      werBar  = document.getElementById("wer-bar");
+  var WER_FROM = 0.964, WER_TO = 0.564;
+
+  function researchScroll() {
+    var vh = window.innerHeight, i, r, p;
+    if (arcEl && arcFill) {
+      r = arcEl.getBoundingClientRect();
+      p = clamp((vh * 0.62 - r.top) / Math.max(1, r.height * 0.82), 0, 1);
+      arcFill.style.height = (p * 100) + "%";
+      for (i = 0; i < arcSteps.length; i++) {
+        arcSteps[i].classList.toggle("lit", (i + 0.35) / arcSteps.length <= p);
+      }
+    }
+    if (werEl && werV && werBar) {
+      r = werEl.getBoundingClientRect();
+      p = clamp((vh * 0.86 - r.top) / Math.max(1, vh * 0.5), 0, 1);
+      werV.textContent = (WER_FROM + (WER_TO - WER_FROM) * p).toFixed(3);
+      werBar.style.transform = "scaleX(" + p + ")";
+      werEl.classList.toggle("done", p > 0.99);
+    }
+  }
+
   var navEl = document.querySelector(".nav");
   var sceneEl = document.getElementById("scene");
 
@@ -1088,6 +1181,7 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
     TOD = clamp((y - startAt) / Math.max(1, docH - startAt - vh * 0.1), 0, 1);
     KEN = clamp(y / docH, 0, 1);
     if (navEl && sceneEl) navEl.classList.toggle("over", sceneEl.getBoundingClientRect().bottom > 90);
+    researchScroll();
   }
 
   var scrollTick = false;
@@ -1095,9 +1189,6 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
     if (!scrollTick) { scrollTick = true; requestAnimationFrame(function () { scrollTick = false; readScroll(); }); }
   }, { passive: true });
 
-  /* one fixed palette for the whole page — the hero's. The plates
-     carry the night-to-morning story on their own. */
-  applyPalette(0);
   buildScene();
   readScroll();
 
@@ -1131,38 +1222,7 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
   tickClock();
   setInterval(tickClock, 10000);
 
-  /* ambient rain, synthesised. Off until asked for. */
-  var snd = document.getElementById("snd"), actx = null, rainGain = null, rainOn = false;
-  function makeRain() {
-    var AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return false;
-    actx = new AC();
-    var len = actx.sampleRate * 2;
-    var buf = actx.createBuffer(1, len, actx.sampleRate);
-    var ch = buf.getChannelData(0);
-    for (var i = 0; i < len; i++) ch[i] = Math.random() * 2 - 1;
-    var src = actx.createBufferSource(); src.buffer = buf; src.loop = true;
-    var hp = actx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 420;
-    var lp = actx.createBiquadFilter(); lp.type = "lowpass";  lp.frequency.value = 1500;
-    rainGain = actx.createGain(); rainGain.gain.value = 0;
-    src.connect(hp); hp.connect(lp); lp.connect(rainGain); rainGain.connect(actx.destination);
-    src.start();
-    return true;
-  }
-  if (snd) {
-    snd.addEventListener("click", function () {
-      if (!actx && !makeRain()) return;
-      if (actx.state === "suspended") actx.resume();
-      rainOn = !rainOn;
-      rainGain.gain.cancelScheduledValues(actx.currentTime);
-      rainGain.gain.setValueAtTime(rainGain.gain.value, actx.currentTime);
-      rainGain.gain.linearRampToValueAtTime(rainOn ? 0.055 : 0, actx.currentTime + (rainOn ? 1.1 : 0.5));
-      snd.classList.toggle("on", rainOn);
-      snd.setAttribute("aria-pressed", rainOn ? "true" : "false");
-    });
-  }
-
-  /* ---- reveals + counters ---- */
+  /* ---- reveals + counters ---- */  /* ---- reveals + counters ---- */
   function countUp(el) {
     var target = parseInt(el.getAttribute("data-count"), 10);
     if (reduced) { el.textContent = String(target); return; }
@@ -1217,17 +1277,28 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
     });
   }
 
-  /* ---- theme ---- */
-  var tg = document.getElementById("tg");
-  function isDark(){ var s = document.documentElement.getAttribute("data-theme");
-    return s ? s === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches; }
-  tg.addEventListener("click", function () {
-    /* an explicit choice freezes the scroll-driven palette */
-    paletteLocked = true;
-    for (var k in PAL_DAY) root.style.removeProperty(k);
-    document.documentElement.setAttribute("data-theme", isDark() ? "light" : "dark");
-    setTimeout(paintAll, 30);
-  });
+  /* ---- the role cycles: ML Engineer / AI Engineer / Data Scientist ---- */
+  var roll = document.getElementById("roll");
+  if (roll && !reduced) {
+    var ROLES = ["ML Engineer", "AI Engineer", "Data Scientist"], ri = 0;
+    setInterval(function () {
+      if (document.hidden) return;
+      roll.classList.add("out");
+      setTimeout(function () {
+        ri = (ri + 1) % ROLES.length;
+        roll.textContent = ROLES[ri];
+        roll.classList.remove("out");
+      }, 380);
+    }, 2000);
+  }
+
+  if (reduced) {
+    if (arcFill) { arcFill.style.height = "100%"; }
+    for (var ai = 0; ai < arcSteps.length; ai++) arcSteps[ai].classList.add("lit");
+    if (werV) { werV.textContent = WER_TO.toFixed(3); }
+    if (werBar) { werBar.style.transform = "scaleX(1)"; }
+    if (werEl) { werEl.classList.add("done"); }
+  }
 
   /* failsafe */
   setTimeout(function () {
