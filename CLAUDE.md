@@ -101,6 +101,10 @@
 - **`public/Dhanush_Rathinavelu.pdf` is current** as of 2026-08-21 (128,938 bytes, replaced
   Aug 17). Committed on `design/blueprint` only — **`main` still serves the older PDF** until the
   rebuild merges.
+- **Applied Research's `h2` is "Applied research."**, not the Tanglish headline. Every other section
+  names itself twice — small `.eyebrow` plus a full-size `h2` repeating the name — and this one used
+  to spend its `h2` on a sentence, so the section name only ever appeared at 13px. The headline
+  moved down to an `h3.subh` between the `h2` and the `.lede`. `.subh` exists for this one place.
 - **Applied Research carries an `Independent research` pill** beside its eyebrow (`.ownt`, mono and
   grey, deliberately not blue). It exists so the section is not read as CropIn work — keep it.
 - **Nav (2026-08-22):** `About · Experience · Applied Research · Projects · Skills`, matching page

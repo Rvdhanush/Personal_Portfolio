@@ -431,6 +431,10 @@ h4 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.018em; }
 .sec-alt { background: var(--alt); }
 .sec-head { max-width: 44rem; margin-bottom: clamp(1.75rem,3.5vw,2.75rem); }
 .sec-head h2 { margin-block: .7rem .8rem; }
+/* One section carries a headline under its name. Sits between h2 and .lede so the
+   name reads as the section and the sentence reads as the argument. */
+.subh { font-size: clamp(1.25rem, 2.1vw, 1.7rem); font-weight: 700; letter-spacing: -.026em;
+  line-height: 1.2; color: var(--text); margin: 0 0 .7rem; }
 
 .grp { margin-bottom: clamp(2rem,4vw,3rem); }
 .grp-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; padding-bottom: .8rem; margin-bottom: 1.1rem; border-bottom: 1px solid var(--border); }
@@ -730,7 +734,8 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
             <p class="status-v">Scaling the evaluation set with samples from more sources, then extending the taxonomy to further Indian language pairs.</p>
           </div>
         </div>
-        <h2 class="up" style="--d:50ms">Teaching a speech model to hear Tanglish.</h2>
+        <h2 class="up" style="--d:50ms">Applied research.</h2>
+        <h3 class="subh up" style="--d:80ms">Teaching a speech model to hear Tanglish.</h3>
         <p class="lede up" style="--d:100ms">Two billion people code-switch. No production ASR system expects it.</p>
       </div>
 
