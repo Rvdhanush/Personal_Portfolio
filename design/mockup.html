@@ -112,7 +112,7 @@
 
 
 /* ---- live status, above the research headline ---- */
-.status { display: flex; align-items: flex-start; gap: .7rem; margin: .9rem 0 .2rem;
+.status { display: flex; align-items: flex-start; gap: .7rem; margin: .3rem 0 1rem;
   padding-left: .9rem; border-left: 2px solid var(--ok); }
 .status .led { margin-top: .42rem; }
 .status-k { font-family: var(--mono); font-size: .625rem; letter-spacing: .16em; text-transform: uppercase; color: var(--ok); display: block; }
@@ -725,19 +725,19 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
   <section class="sec sec-alt" id="research">
     <div class="wrap">
       <div class="sec-head">
-        <div class="status up" style="--d:30ms">
+        <div class="h2row">
+          <h2 class="up" style="--d:50ms">Applied research.</h2>
+          <span class="ownt up" style="--d:70ms">Independent research</span>
+        </div>
+        <div class="status up" style="--d:90ms">
           <i class="led"></i>
           <div>
             <span class="status-k">Currently</span>
             <p class="status-v">Scaling the evaluation set with samples from more sources, then extending the taxonomy to further Indian language pairs.</p>
           </div>
         </div>
-        <div class="h2row">
-          <h2 class="up" style="--d:50ms">Applied research.</h2>
-          <span class="ownt up" style="--d:70ms">Independent research</span>
-        </div>
-        <h3 class="subh up" style="--d:80ms">Teaching a speech model to hear Tanglish.</h3>
-        <p class="lede up" style="--d:100ms">Two billion people code-switch. No production ASR system expects it.</p>
+        <h3 class="subh up" style="--d:110ms">Teaching a speech model to hear Tanglish.</h3>
+        <p class="lede up" style="--d:130ms">Two billion people code-switch. No production ASR system expects it.</p>
       </div>
 
       <div class="arcwrap up" id="arc">

@@ -75,9 +75,10 @@
 - `.brk-in` had `max-width: 22ch`, which resolves against the *body* font rather than the display
   size — about 176px, so every word wrapped onto its own line. Now `min(92vw, 44rem)`. Beware `ch`
   and `em` on containers whose children set a much larger font-size.
-- **Applied Research opens with a live `.status` block** (pulsing `.led` + "Currently"): extending
-  the failure taxonomy beyond Tamil–English to further Indian language pairs. It must state
-  something true — never invent ongoing work to fill it.
+- **Applied Research carries a live `.status` block** (pulsing `.led` + "Currently") **directly under
+  the heading**, above the Tanglish headline: extending the failure taxonomy beyond Tamil–English to
+  further Indian language pairs. It must state something true — never invent ongoing work to fill it.
+  Its margins (`.3rem 0 1rem`) are tuned for that slot; it sat above the `h2` until 2026-08-22.
 - **The waveform plays.** `drawWave(cv, onDark, head, t)` sweeps a playhead across 4.2s with a 0.8s
   hold, lit behind and dimmed ahead, a per-bar sine breath, a `#clk` counter, and a `#ribbon` strip
   naming the Tamil/English spans from `SEG`. One rAF loop, gated by IntersectionObserver and
