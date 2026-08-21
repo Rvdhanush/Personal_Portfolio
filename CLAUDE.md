@@ -106,8 +106,9 @@
   to spend its `h2` on a sentence, so the section name only ever appeared at 13px. The headline
   moved down to an `h3.subh` between the `h2` and the `.lede`. `.subh` exists for this one place.
 - **Applied Research carries an `Independent research` pill** (`.ownt`, mono and grey, deliberately
-  not blue), alone in `.eyebrow-row` above the status block. It exists so the section is not read as
-  CropIn work — keep it.
+  not blue), sitting on the same line as the `h2` inside `.h2row` — baseline-aligned, not centred,
+  since a 10px pill centred against a 2.6rem heading floats mid-letter. It exists so the section is
+  not read as CropIn work — keep it.
 - **Applied Research has no `.eyebrow`, on purpose.** Every other section needs one because its `h2`
   restates the name in a longer form ("Experience" → "Professional experience."); here the `h2` *is*
   the name, so an eyebrow above it just says it twice. Don't add one back for consistency.
