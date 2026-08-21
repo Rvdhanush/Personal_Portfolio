@@ -272,7 +272,7 @@ h4 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.018em; }
 .logo { display: flex; align-items: center; gap: .55rem; text-decoration: none; font-family: var(--fd); font-variation-settings: "opsz" 28; font-weight: 800; font-size: 1.0625rem; letter-spacing: -.03em; }
 .logo-mark { font-family: var(--fd); width: 28px; height: 28px; border-radius: 7px; background: var(--blue); display: grid; place-items: center; color: var(--on-blue); font-size: .8125rem; font-weight: 800; flex: none; }
 .nav-mid { display: flex; gap: .15rem; margin-left: .75rem; }
-.nav-mid a { padding: .45rem .75rem; border-radius: var(--r-s); font-size: .9063rem; font-weight: 600; color: var(--text-2); text-decoration: none; transition: background-color .18s, color .18s; }
+.nav-mid a { padding: .45rem .6rem; border-radius: var(--r-s); font-size: .9063rem; font-weight: 600; color: var(--text-2); text-decoration: none; white-space: nowrap; transition: background-color .18s, color .18s; }
 .nav-mid a:hover { background: var(--blue-50); color: var(--blue); }
 .nav-end { display: flex; align-items: center; gap: .5rem; margin-left: auto; }
 .ibtn { width: 34px; height: 34px; border-radius: var(--r-s); border: 1px solid var(--border); background: var(--white); color: var(--text-2); cursor: pointer; font-size: .875rem; }
@@ -525,8 +525,8 @@ details p { padding: 0 1.2rem 1.15rem; color: var(--text-2); font-size: .9375rem
 .spec-row:last-child { border-bottom: 1px solid var(--border); }
 .spec dt { font-family: var(--fd); font-variation-settings: "opsz" 24; font-weight: 700;
   font-size: .9375rem; letter-spacing: -.015em; color: var(--text); margin: 0; }
-.spec dd { margin: 0; font-size: .9375rem; line-height: 1.9; color: var(--text-2); text-wrap: pretty; }
-.spec dd i { font-style: normal; color: var(--border-2); padding: 0 .3rem; }
+.spec dd { margin: 0; font-size: .9375rem; font-weight: 500; line-height: 1.9; color: var(--text); text-wrap: pretty; }
+.spec dd i { font-style: normal; font-weight: 400; color: var(--border); padding: 0 .3rem; }
 @media (max-width: 680px) { .spec-row { grid-template-columns: 1fr; gap: .35rem; } }
 
 /* ---------- CTA + footer ---------- */
@@ -591,11 +591,11 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
   <div class="wrap nav-in">
     <a class="logo" href="#top"><span class="logo-mark">D</span>Dhanush</a>
     <div class="nav-mid">
+      <a href="#research">Applied Research</a>
       <a href="#about">About</a>
+      <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
-      <a href="#research">Research</a>
       <a href="#projects">Projects</a>
-      <a href="#certifications">Certifications</a>
     </div>
     <div class="nav-end">
       <a class="btn btn-s btn-sm" href="/Dhanush_Rathinavelu.pdf">Résumé</a>

@@ -68,6 +68,12 @@
   rebuild merges.
 - **Applied Research carries an `Independent research` pill** beside its eyebrow (`.ownt`, mono and
   grey, deliberately not blue). It exists so the section is not read as CropIn work — keep it.
+- **Nav is settled (2026-08-21):** `Applied Research · About · Skills · Experience · Projects`, in
+  page order. `Research` alone did not read as the Applied Research section, and Skills was missing
+  entirely. Certifications, Leadership and Contact are scroll-reachable only — Contact has the
+  "Hire me" button, and the bar is capped at 960px with ~600px for links, so a sixth item wraps.
+- **Skill names sit at `--text` weight 500, separators at `--border`.** They were `--text-2`, the
+  same grey as body copy, which read as prose rather than a list.
 - **Skills is a spec sheet, not chips.** `.spec` / `.spec-row` — category in a 12rem rail, tools as
   one middot-separated run per row. The four `.scard` boxes were a 40-pill wall with an orphaned
   fourth card; `.chips` / `.stack4` / `.scard` are gone. Don't reintroduce them.
@@ -114,11 +120,6 @@ These were tried and rejected for concrete reasons. Re-suggesting them wastes a 
   than the watermark. The plates are cropped instead — right 10.8%, identically on all three.
 - **Austere monochrome editorial minimalism.** Explored across three earlier directions and
   rejected. The brief is a vivid product-site register, referenced to razorpay.com.
-
-## Open questions — ask before assuming
-
-- **Nav carries five items** (About, Experience, Research, Projects, Certifications). Skills,
-  Leadership and Contact are scroll-reachable only — confirm that is acceptable.
 
 ## Known issues carried into the rebuild
 
