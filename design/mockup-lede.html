@@ -1024,6 +1024,19 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
 
 </main>
 
+<aside class="tsw" aria-label="Typeface preview switcher">
+  <span class="tsw-k">Lead paragraph typeface</span>
+  <select id="tsw-sel" aria-label="Lead paragraph typeface">
+    <option value="inter">Inter &mdash; current</option>
+    <option value="instrument">Instrument Serif</option>
+    <option value="newsreader">Newsreader</option>
+    <option value="fraunces">Fraunces</option>
+    <option value="spectral">Spectral</option>
+    <option value="literata">Literata</option>
+  </select>
+  <span class="tsw-now">Showing <b id="tsw-now">Inter</b> &middot; preview only</span>
+</aside>
+
 <script>
 (function () {
   "use strict";
@@ -1613,9 +1626,8 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
       spectral:   { name: "Spectral",         stack: '"Spectral", Georgia, serif',             kind: "serif" },
       literata:   { name: "Literata",         stack: '"Literata", Georgia, serif',             kind: "serif" }
     };
-    var sel = document.getElementById("tsw-sel"), now = document.getElementById("tsw-now");
-    if (!sel) return;
     var KEY = "lede-face";
+    var sel, now;
 
     function apply(k) {
       var f = FACES[k] || FACES.inter;
@@ -1629,23 +1641,20 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
       try { localStorage.setItem(KEY, k); } catch (e) {}
     }
 
-    var start = "inter";
-    try { var saved = localStorage.getItem(KEY); if (saved && FACES[saved]) start = saved; } catch (e) {}
-    sel.value = start;
-    apply(start);
-    sel.addEventListener("change", function () { apply(sel.value); });
+    function init() {
+      sel = document.getElementById("tsw-sel");
+      now = document.getElementById("tsw-now");
+      if (!sel) return;
+      var start = "inter";
+      try { var saved = localStorage.getItem(KEY); if (saved && FACES[saved]) start = saved; } catch (e) {}
+      sel.value = start;
+      apply(start);
+      sel.addEventListener("change", function () { apply(sel.value); });
+    }
+    /* The panel used to sit below this script, so init found nothing and bailed
+       silently. Run once the document is parsed, whatever the source order. */
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", init, { once: true });
+    } else { init(); }
   })();
 </script>
-
-<aside class="tsw" aria-label="Typeface preview switcher">
-  <span class="tsw-k">Lead paragraph typeface</span>
-  <select id="tsw-sel" aria-label="Lead paragraph typeface">
-    <option value="inter">Inter &mdash; current</option>
-    <option value="instrument">Instrument Serif</option>
-    <option value="newsreader">Newsreader</option>
-    <option value="fraunces">Fraunces</option>
-    <option value="spectral">Spectral</option>
-    <option value="literata">Literata</option>
-  </select>
-  <span class="tsw-now">Showing <b id="tsw-now">Inter</b> &middot; preview only</span>
-</aside>
