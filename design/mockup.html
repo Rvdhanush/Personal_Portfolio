@@ -593,11 +593,11 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
   <div class="wrap nav-in">
     <a class="logo" href="#top"><span class="logo-mark">D</span>Dhanush</a>
     <div class="nav-mid">
-      <a href="#research">Applied Research</a>
       <a href="#about">About</a>
-      <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#research">Applied Research</a>
       <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
     </div>
     <div class="nav-end">
       <a class="btn btn-s btn-sm" href="/Dhanush_Rathinavelu.pdf">Résumé</a>
@@ -626,6 +626,94 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
     <div class="scene-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
     <div class="scene-clock mono" id="clock">--:--</div>
   </header>
+
+  <!-- ============ ABOUT ============ -->
+  <section class="wrap sec sec-alt" id="about">
+    <div class="sec-head">
+      <span class="eyebrow up">About</span>
+      <h2 class="up" style="--d:50ms">About me.</h2>
+    </div>
+    <div class="dev">
+      <div>
+        <span class="badge up"><i class="led"></i>Currently @ CropIn Technology, Bengaluru</span>
+        <p class="lede up" style="--d:60ms">I'm a results-driven <b>Data Scientist</b> with a proven track record of building and deploying intelligent systems at scale. With hands-on experience shipping production-ready ML solutions, I specialise in end-to-end ML workflows, real-time data pipelines and LLM-powered applications that drive measurable business impact.</p>
+        <div class="lgrid up" style="--d:110ms;margin-top:1.6rem;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
+          <div class="lcard"><h4>Proven impact</h4><p>Every number on this page came from an evaluation run.</p></div>
+          <div class="lcard"><h4>Fast execution</h4><p>Research through to a deployed, downloadable artefact.</p></div>
+        </div>
+        <div style="margin-top:1.6rem" class="up"><a class="btn btn-p" href="mailto:veludhanush93@gmail.com?subject=Interested%20in%20Hiring%20-%20Dhanush%20Rathinavelu">Hire me <i>&rarr;</i></a></div>
+      </div>
+      <div class="up" style="--d:120ms">
+        <article class="fcard">
+          <div class="viz"><span class="vtag">Parcel detection &middot; Sentinel-2</span><canvas id="crop"></canvas></div>
+          <div class="bd">
+            <h4>What I'm building now</h4>
+            <div class="nowlist" style="margin-top:.9rem">
+              <div class="nowitem"><b>Geospatial foundation models</b><span>Evaluating TerraMind, Presto and OLMoEarth for satellite crop detection.</span></div>
+              <div class="nowitem"><b>Self-supervised learning</b><span>Benchmarking SSL architectures across remote sensing tasks.</span></div>
+              <div class="nowitem"><b>Crop intelligence</b><span>Sentinel-1 and Sentinel-2 imagery for agricultural monitoring.</span></div>
+            </div>
+          </div>
+        </article>
+        <div class="lcard" style="margin-top:1rem">
+          <h4>Education</h4>
+          <p style="color:var(--text-2);font-size:.9375rem;margin-top:.35rem">MSc in Artificial Intelligence &amp; Machine Learning<br>Coimbatore Institute of Technology</p>
+          <p style="margin-top:.2rem">2021 &ndash; 2026</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ EXPERIENCE ============ -->
+  <section class="wrap sec" id="experience">
+    <div class="sec-head">
+      <span class="eyebrow up">Experience</span>
+      <h2 class="up" style="--d:50ms">Professional experience.</h2>
+    </div>
+    <div class="jobs">
+      <article class="job up">
+        <div class="job-top"><h3>CropIn Technology Solutions</h3><span class="job-when">Jun 2026 &mdash; Present &middot; Bengaluru</span></div>
+        <p class="job-role">Data Science Intern &middot; AI Labs Applied Research</p>
+        <p class="job-what"><b>Agritech.</b> Cloud software that digitises farm operations and forecasts yield for agribusinesses, food companies and governments.</p>
+        <div class="jmedia">
+          <figure><img src="/exp-satellite.webp" alt="An Earth-observation satellite in orbit above the ocean." loading="lazy" width="1400" height="603"><figcaption>Sentinel-1 SAR &middot; Sentinel-2 optical</figcaption></figure>
+          <figure><img src="/exp-earth.webp" alt="The Indian subcontinent seen from orbit." loading="lazy" width="1400" height="603"><figcaption>Subcontinent-scale coverage</figcaption></figure>
+        </div>
+        <ul>
+          <li><b>Geospatial foundation model evaluation.</b> Testing transformer architectures &mdash; TerraMind, Presto, OLMoEarth &mdash; for crop detection on multimodal satellite imagery, Sentinel-1 SAR paired with Sentinel-2 optical.<br><span class="win">15+ architectures compared across remote-sensing tasks</span></li>
+          <li><b>Downstream evaluation pipelines.</b> Building pipelines with classical ML heads to measure how well self-supervised representations transfer, rather than trusting the pre-training benchmark.</li>
+        </ul>
+      </article>
+      <article class="job up">
+        <div class="job-top"><h3>InCruiter</h3><span class="job-when">Nov 2025 &mdash; May 2026 &middot; Bengaluru</span></div>
+        <p class="job-role">Data Science Intern &middot; IncBot, IncScreen, IncServe</p>
+        <p class="job-what"><b>Interview-as-a-service.</b> AI interview software plus a network of expert interviewers, used to run and score technical hiring.</p>
+        <div class="jmedia">
+          <figure><img src="/exp-studio.webp" alt="A studio recording booth: a condenser microphone on a boom arm, with a monitor behind it showing an audio waveform." loading="lazy" width="1400" height="617"><figcaption>Seven Indian languages &middot; STT/TTS</figcaption></figure>
+          <figure><img src="/exp-call.webp" alt="A phone lying on a desk mid-call, its screen showing a live speech waveform, with headphones beside it." loading="lazy" width="1400" height="603"><figcaption>Telephonic AI interviews</figcaption></figure>
+        </div>
+        <ul>
+          <li><b>STT/TTS pipeline for telephonic AI interviews.</b> Architected the end-to-end call path and benchmarked VAPI, Millis AI, Azure Speech and Whisper across seven Indian languages; built the scheduling agent with dynamic model distribution and SSML-tuned TTS.<br><span class="win">Sub-500ms TTS latency in production</span></li>
+          <li><b>Proctoring &amp; lip-sync evaluation.</b> MTCNN face/blur/lighting pipeline tuned on real candidates; evaluated SyncNet, Wav2Lip, TalkNet and LipFD; DSPy scoring optimisation.</li>
+          <li><b>LLM observability.</b> Unified decorator and service layer with Structlog and Jinja2 templating, instrumented end to end.<br><span class="win">Latency, cost, tokens and error traces on every LLM call</span></li>
+          <li><b>MLOps &amp; automation.</b> Prometheus, Grafana and Loki for API observability; n8n orchestration over Azure GPT-4.1, MongoDB and 8+ API tools.</li>
+        </ul>
+      </article>
+      <article class="job up">
+        <div class="job-top"><h3>Schnell Energy</h3><span class="job-when">Jul 2024 &mdash; Dec 2024 &middot; Coimbatore</span></div>
+        <p class="job-role">Data Science Intern &middot; Data Engineering &amp; Analytics</p>
+        <p class="job-what"><b>IoT for street lighting.</b> Smart lamp controllers and a central management system for remotely monitoring municipal lighting.</p>
+        <div class="jmedia">
+          <figure><img src="/exp-street.webp" alt="A city highway at dusk lined with LED street lights, each carrying a lit blue control node, with traffic light-trails running through it." loading="lazy" width="1400" height="603"><figcaption>Smart-lighting telemetry</figcaption></figure>
+          <figure><img src="/exp-node.webp" alt="Close-up of an LED street light fixture with a glowing blue wireless control node mounted on top, city skyline behind." loading="lazy" width="1400" height="603"><figcaption>IoT node &middot; Pub/Sub ingest</figcaption></figure>
+        </div>
+        <ul>
+          <li><b>Domain-specific RAG chatbot.</b> GPT-4 and FAISS with semantic retrieval, shipped on FastAPI and Docker against the company knowledge base.<br><span class="win">50% faster field-engineer query resolution</span></li>
+          <li><b>Real-time IoT ETL on GCP.</b> BigQuery, Pub/Sub and Cloud Functions for smart-lighting telemetry, partitioned and clustered for query cost.<br><span class="win">25% faster queries &middot; 30% less manual effort</span></li>
+        </ul>
+      </article>
+    </div>
+  </section>
 
   <!-- ============ APPLIED RESEARCH ============ -->
   <section class="sec sec-alt" id="research">
@@ -750,112 +838,8 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
     </div>
   </section>
 
-  <!-- ============ ABOUT ============ -->
-  <section class="wrap sec" id="about">
-    <div class="sec-head">
-      <span class="eyebrow up">About</span>
-      <h2 class="up" style="--d:50ms">About me.</h2>
-    </div>
-    <div class="dev">
-      <div>
-        <span class="badge up"><i class="led"></i>Currently @ CropIn Technology, Bengaluru</span>
-        <p class="lede up" style="--d:60ms">I'm a results-driven <b>Data Scientist</b> with a proven track record of building and deploying intelligent systems at scale. With hands-on experience shipping production-ready ML solutions, I specialise in end-to-end ML workflows, real-time data pipelines and LLM-powered applications that drive measurable business impact.</p>
-        <div class="lgrid up" style="--d:110ms;margin-top:1.6rem;grid-template-columns:repeat(auto-fit,minmax(160px,1fr))">
-          <div class="lcard"><h4>Proven impact</h4><p>Every number on this page came from an evaluation run.</p></div>
-          <div class="lcard"><h4>Fast execution</h4><p>Research through to a deployed, downloadable artefact.</p></div>
-        </div>
-        <div style="margin-top:1.6rem" class="up"><a class="btn btn-p" href="mailto:veludhanush93@gmail.com?subject=Interested%20in%20Hiring%20-%20Dhanush%20Rathinavelu">Hire me <i>&rarr;</i></a></div>
-      </div>
-      <div class="up" style="--d:120ms">
-        <article class="fcard">
-          <div class="viz"><span class="vtag">Parcel detection &middot; Sentinel-2</span><canvas id="crop"></canvas></div>
-          <div class="bd">
-            <h4>What I'm building now</h4>
-            <div class="nowlist" style="margin-top:.9rem">
-              <div class="nowitem"><b>Geospatial foundation models</b><span>Evaluating TerraMind, Presto and OLMoEarth for satellite crop detection.</span></div>
-              <div class="nowitem"><b>Self-supervised learning</b><span>Benchmarking SSL architectures across remote sensing tasks.</span></div>
-              <div class="nowitem"><b>Crop intelligence</b><span>Sentinel-1 and Sentinel-2 imagery for agricultural monitoring.</span></div>
-            </div>
-          </div>
-        </article>
-        <div class="lcard" style="margin-top:1rem">
-          <h4>Education</h4>
-          <p style="color:var(--text-2);font-size:.9375rem;margin-top:.35rem">MSc in Artificial Intelligence &amp; Machine Learning<br>Coimbatore Institute of Technology</p>
-          <p style="margin-top:.2rem">2021 &ndash; 2026</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ SKILLS ============ -->
-  <section class="sec sec-alt" id="skills">
-    <div class="wrap">
-      <div class="sec-head">
-        <span class="eyebrow up">Skills</span>
-        <h2 class="up" style="--d:50ms">Technical skills.</h2>
-      </div>
-      <dl class="spec">
-        <div class="spec-row up"><dt>LLMs &amp; Speech AI</dt><dd>Agentic AI <i>&middot;</i> RAG <i>&middot;</i> LangChain <i>&middot;</i> LangGraph <i>&middot;</i> LlamaIndex <i>&middot;</i> DSPy <i>&middot;</i> BERT <i>&middot;</i> Whisper <i>&middot;</i> VAPI <i>&middot;</i> ElevenLabs <i>&middot;</i> Deepgram <i>&middot;</i> LiveKit</dd></div>
-        <div class="spec-row up" style="--d:60ms"><dt>ML &amp; Deep Learning</dt><dd>PyTorch <i>&middot;</i> TensorFlow <i>&middot;</i> Scikit-learn <i>&middot;</i> LoRA/PEFT <i>&middot;</i> GANs <i>&middot;</i> OpenCV <i>&middot;</i> MTCNN <i>&middot;</i> YOLOv8 <i>&middot;</i> InsightFace <i>&middot;</i> HuggingFace</dd></div>
-        <div class="spec-row up" style="--d:120ms"><dt>Languages &amp; Tools</dt><dd>Python <i>&middot;</i> SQL <i>&middot;</i> Bash <i>&middot;</i> FastAPI <i>&middot;</i> Pandas <i>&middot;</i> NumPy <i>&middot;</i> Docker <i>&middot;</i> Git <i>&middot;</i> n8n</dd></div>
-        <div class="spec-row up" style="--d:180ms"><dt>Cloud &amp; MLOps</dt><dd>GCP <i>&middot;</i> BigQuery <i>&middot;</i> Pub/Sub <i>&middot;</i> Cloud Functions <i>&middot;</i> AWS <i>&middot;</i> FAISS <i>&middot;</i> Prometheus <i>&middot;</i> Grafana <i>&middot;</i> Loki</dd></div>
-      </dl>
-    </div>
-  </section>
-
-  <!-- ============ EXPERIENCE ============ -->
-  <section class="wrap sec" id="experience">
-    <div class="sec-head">
-      <span class="eyebrow up">Experience</span>
-      <h2 class="up" style="--d:50ms">Professional experience.</h2>
-    </div>
-    <div class="jobs">
-      <article class="job up">
-        <div class="job-top"><h3>CropIn Technology Solutions</h3><span class="job-when">Jun 2026 &mdash; Present &middot; Bengaluru</span></div>
-        <p class="job-role">Data Science Intern &middot; AI Labs Applied Research</p>
-        <p class="job-what"><b>Agritech.</b> Cloud software that digitises farm operations and forecasts yield for agribusinesses, food companies and governments.</p>
-        <div class="jmedia">
-          <figure><img src="/exp-satellite.webp" alt="An Earth-observation satellite in orbit above the ocean." loading="lazy" width="1400" height="603"><figcaption>Sentinel-1 SAR &middot; Sentinel-2 optical</figcaption></figure>
-          <figure><img src="/exp-earth.webp" alt="The Indian subcontinent seen from orbit." loading="lazy" width="1400" height="603"><figcaption>Subcontinent-scale coverage</figcaption></figure>
-        </div>
-        <ul>
-          <li><b>Geospatial foundation model evaluation.</b> Testing transformer architectures &mdash; TerraMind, Presto, OLMoEarth &mdash; for crop detection on multimodal satellite imagery, Sentinel-1 SAR paired with Sentinel-2 optical.<br><span class="win">15+ architectures compared across remote-sensing tasks</span></li>
-          <li><b>Downstream evaluation pipelines.</b> Building pipelines with classical ML heads to measure how well self-supervised representations transfer, rather than trusting the pre-training benchmark.</li>
-        </ul>
-      </article>
-      <article class="job up">
-        <div class="job-top"><h3>InCruiter</h3><span class="job-when">Nov 2025 &mdash; May 2026 &middot; Bengaluru</span></div>
-        <p class="job-role">Data Science Intern &middot; IncBot, IncScreen, IncServe</p>
-        <p class="job-what"><b>Interview-as-a-service.</b> AI interview software plus a network of expert interviewers, used to run and score technical hiring.</p>
-        <div class="jmedia">
-          <figure><img src="/exp-studio.webp" alt="A studio recording booth: a condenser microphone on a boom arm, with a monitor behind it showing an audio waveform." loading="lazy" width="1400" height="617"><figcaption>Seven Indian languages &middot; STT/TTS</figcaption></figure>
-          <figure><img src="/exp-call.webp" alt="A phone lying on a desk mid-call, its screen showing a live speech waveform, with headphones beside it." loading="lazy" width="1400" height="603"><figcaption>Telephonic AI interviews</figcaption></figure>
-        </div>
-        <ul>
-          <li><b>STT/TTS pipeline for telephonic AI interviews.</b> Architected the end-to-end call path and benchmarked VAPI, Millis AI, Azure Speech and Whisper across seven Indian languages; built the scheduling agent with dynamic model distribution and SSML-tuned TTS.<br><span class="win">Sub-500ms TTS latency in production</span></li>
-          <li><b>Proctoring &amp; lip-sync evaluation.</b> MTCNN face/blur/lighting pipeline tuned on real candidates; evaluated SyncNet, Wav2Lip, TalkNet and LipFD; DSPy scoring optimisation.</li>
-          <li><b>LLM observability.</b> Unified decorator and service layer with Structlog and Jinja2 templating, instrumented end to end.<br><span class="win">Latency, cost, tokens and error traces on every LLM call</span></li>
-          <li><b>MLOps &amp; automation.</b> Prometheus, Grafana and Loki for API observability; n8n orchestration over Azure GPT-4.1, MongoDB and 8+ API tools.</li>
-        </ul>
-      </article>
-      <article class="job up">
-        <div class="job-top"><h3>Schnell Energy</h3><span class="job-when">Jul 2024 &mdash; Dec 2024 &middot; Coimbatore</span></div>
-        <p class="job-role">Data Science Intern &middot; Data Engineering &amp; Analytics</p>
-        <p class="job-what"><b>IoT for street lighting.</b> Smart lamp controllers and a central management system for remotely monitoring municipal lighting.</p>
-        <div class="jmedia">
-          <figure><img src="/exp-street.webp" alt="A city highway at dusk lined with LED street lights, each carrying a lit blue control node, with traffic light-trails running through it." loading="lazy" width="1400" height="603"><figcaption>Smart-lighting telemetry</figcaption></figure>
-          <figure><img src="/exp-node.webp" alt="Close-up of an LED street light fixture with a glowing blue wireless control node mounted on top, city skyline behind." loading="lazy" width="1400" height="603"><figcaption>IoT node &middot; Pub/Sub ingest</figcaption></figure>
-        </div>
-        <ul>
-          <li><b>Domain-specific RAG chatbot.</b> GPT-4 and FAISS with semantic retrieval, shipped on FastAPI and Docker against the company knowledge base.<br><span class="win">50% faster field-engineer query resolution</span></li>
-          <li><b>Real-time IoT ETL on GCP.</b> BigQuery, Pub/Sub and Cloud Functions for smart-lighting telemetry, partitioned and clustered for query cost.<br><span class="win">25% faster queries &middot; 30% less manual effort</span></li>
-        </ul>
-      </article>
-    </div>
-  </section>
-
   <!-- ============ PROJECTS ============ -->
-  <section class="sec sec-alt" id="projects">
+  <section class="sec" id="projects">
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow up">Projects</span>
@@ -920,6 +904,22 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
     </div>
   </section>
 
+  <!-- ============ SKILLS ============ -->
+  <section class="sec sec-alt" id="skills">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow up">Skills</span>
+        <h2 class="up" style="--d:50ms">Technical skills.</h2>
+      </div>
+      <dl class="spec">
+        <div class="spec-row up"><dt>LLMs &amp; Speech AI</dt><dd>Agentic AI <i>&middot;</i> RAG <i>&middot;</i> LangChain <i>&middot;</i> LangGraph <i>&middot;</i> LlamaIndex <i>&middot;</i> DSPy <i>&middot;</i> BERT <i>&middot;</i> Whisper <i>&middot;</i> VAPI <i>&middot;</i> ElevenLabs <i>&middot;</i> Deepgram <i>&middot;</i> LiveKit</dd></div>
+        <div class="spec-row up" style="--d:60ms"><dt>ML &amp; Deep Learning</dt><dd>PyTorch <i>&middot;</i> TensorFlow <i>&middot;</i> Scikit-learn <i>&middot;</i> LoRA/PEFT <i>&middot;</i> GANs <i>&middot;</i> OpenCV <i>&middot;</i> MTCNN <i>&middot;</i> YOLOv8 <i>&middot;</i> InsightFace <i>&middot;</i> HuggingFace</dd></div>
+        <div class="spec-row up" style="--d:120ms"><dt>Languages &amp; Tools</dt><dd>Python <i>&middot;</i> SQL <i>&middot;</i> Bash <i>&middot;</i> FastAPI <i>&middot;</i> Pandas <i>&middot;</i> NumPy <i>&middot;</i> Docker <i>&middot;</i> Git <i>&middot;</i> n8n</dd></div>
+        <div class="spec-row up" style="--d:180ms"><dt>Cloud &amp; MLOps</dt><dd>GCP <i>&middot;</i> BigQuery <i>&middot;</i> Pub/Sub <i>&middot;</i> Cloud Functions <i>&middot;</i> AWS <i>&middot;</i> FAISS <i>&middot;</i> Prometheus <i>&middot;</i> Grafana <i>&middot;</i> Loki</dd></div>
+      </dl>
+    </div>
+  </section>
+
   <!-- ============ LEADERSHIP ============ -->
   <section class="wrap sec" id="leadership">
     <div class="sec-head">
@@ -964,7 +964,6 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
       <p>Open to data science and ML roles where the data is messy and the latency matters.</p>
       <div class="cinfo">
         <div class="crow"><span>Email</span><a href="mailto:veludhanush93@gmail.com">veludhanush93@gmail.com</a></div>
-        <div class="crow"><span>Phone</span><a href="tel:+919360402803">+91 9360402803</a></div>
         <div class="crow"><span>Location</span><b>Bengaluru, Karnataka, India</b></div>
         <div class="crow"><span>LinkedIn</span><a href="https://www.linkedin.com/in/dhanush-rathinavelu-365b3b184/">dhanush-rathinavelu</a></div>
         <div class="crow"><span>GitHub</span><a href="https://github.com/Rvdhanush">Rvdhanush</a></div>
@@ -992,6 +991,7 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
       <div class="fbot"><span>© 2026 Dhanush Rathinavelu</span><span>Open to data science and ML roles</span></div>
     </div>
   </footer>
+
 </main>
 
 <script>

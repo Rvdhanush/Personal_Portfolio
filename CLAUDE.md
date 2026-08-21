@@ -10,10 +10,20 @@
 - The design is **locked**: "Blueprint" — blue-and-white product-site format, Inter split by
   optical size, photographic night→morning scene. Reference: `design/mockup.html`.
 - **`app/` and `components/` still hold the previous design.** Nothing has been rebuilt yet.
-- **Content architecture is settled** (2026-08-21). `design/mockup.html` carries it:
-  `Hero → **Applied Research** → About → Skills → Experience → Projects → Leadership →
-  Certifications → Contact`. Applied Research sits *immediately* after the hero; from there the
-  order follows the deployed site (`app/page.tsx`) exactly.
+- **Content architecture, reordered 2026-08-22.** `design/mockup.html` now carries:
+  `Hero → About → Experience → **Applied Research** → [break] → Projects → [break] → Skills →
+  Leadership → Certifications → Contact`, with the nav matching:
+  `About · Experience · Applied Research · Projects · Skills`.
+  **Two earlier notes here are now void:** Applied Research no longer sits immediately after the
+  hero, and the order **no longer follows `app/page.tsx`** (which renders About → Skills →
+  Experience). The mockup diverges deliberately — **the rebuild follows the mockup**, not the
+  deployed order.
+  Scene breaks stay attached to the sections they close: the taxonomy break after Applied Research,
+  the README break after Projects. This puts only Projects between the two breaks, which was
+  considered and accepted.
+  `sec-alt` follows the *position*, not the section — panels alternate background, so any future
+  reorder must re-check that no two neighbours match. The run is currently
+  about(alt) / experience / research(alt) / projects / skills(alt) / leadership / certifications(alt).
 - **Every section but the hero and Applied Research takes its content from the deployed site**
   (`components/*.tsx`). Do not invent copy for them — read the component and use what is there.
 - **Applied Research is ONE section, ~290 words, four beats**: why this / what I did / what it
@@ -93,10 +103,12 @@
   rebuild merges.
 - **Applied Research carries an `Independent research` pill** beside its eyebrow (`.ownt`, mono and
   grey, deliberately not blue). It exists so the section is not read as CropIn work — keep it.
-- **Nav is settled (2026-08-21):** `Applied Research · About · Skills · Experience · Projects`, in
-  page order. `Research` alone did not read as the Applied Research section, and Skills was missing
-  entirely. Certifications, Leadership and Contact are scroll-reachable only — Contact has the
-  "Hire me" button, and the bar is capped at 960px with ~600px for links, so a sixth item wraps.
+- **Nav (2026-08-22):** `About · Experience · Applied Research · Projects · Skills`, matching page
+  order. `Research` alone did not read as the Applied Research section, hence the longer label.
+  Certifications, Leadership and Contact are scroll-reachable only — Contact has the "Hire me"
+  button, and the bar is capped at 960px with ~600px for links, so a sixth item wraps.
+- **No phone number on the page** (removed 2026-08-22). Contact carries email, location, LinkedIn,
+  GitHub and Hugging Face. A mobile number cannot be un-scraped; email covers the same need.
 - **Skill names sit at `--text` weight 500, separators at `--border`.** They were `--text-2`, the
   same grey as body copy, which read as prose rather than a list.
 - **Skills is a spec sheet, not chips.** `.spec` / `.spec-row` — category in a 12rem rail, tools as
