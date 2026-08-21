@@ -33,8 +33,16 @@
   All three were Gemini-generated and carried the **SynthID star at x≈0.90–0.93, y≈0.81–0.885**;
   removed by cropping the **bottom 21%**, not the right edge as on the scene plates — a right crop
   would have cut the satellite's solar panel. Sources stay gitignored under `public/*.png`.
-- **Projects carries three entries only**: kavach, repo-doctor, real-time face tracking. No
-  fillers were wanted. The ASR project is *not* here — it lives in Applied Research.
+- **Projects carries two entries**, as horizontal `.prow` rows (alternating with `.flip`), not a
+  card grid: kavach (with `kavach-site.webp` and a `.pstat` findings table) and repo-doctor (with a
+  `.term` run log from its real results). Content comes from the repo READMEs — re-fetch rather
+  than paraphrase from memory. The ASR project is *not* here; it lives in Applied Research.
+- **Scene-break copy** (2026-08-21): "A score tells you how well. A *taxonomy* tells you why." and
+  "Everyone's numbers look good in their *own README*." The second one is what ties kavach and
+  repo-doctor together — both exist to check somebody's claim.
+- `.brk-in` had `max-width: 22ch`, which resolves against the *body* font rather than the display
+  size — about 176px, so every word wrapped onto its own line. Now `min(92vw, 44rem)`. Beware `ch`
+  and `em` on containers whose children set a much larger font-size.
 - **Applied Research opens with a live `.status` block** (pulsing `.led` + "Currently"): extending
   the failure taxonomy beyond Tamil–English to further Indian language pairs. It must state
   something true — never invent ongoing work to fill it.

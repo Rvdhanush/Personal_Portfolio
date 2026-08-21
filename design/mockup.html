@@ -169,6 +169,40 @@
 .jmedia figcaption { font-family: var(--mono); font-size: .625rem; letter-spacing: .08em; text-transform: uppercase; color: var(--text-3); padding: .5rem .7rem; border-top: 1px solid var(--border); }
 @media (max-width: 620px) { .jmedia { grid-template-columns: 1fr; } .jmedia img { height: 150px; } }
 
+
+/* ---- projects as horizontal rows ---- */
+.prow { display: grid; grid-template-columns: minmax(0,1.02fr) minmax(0,1fr); gap: clamp(1.1rem,2.6vw,2rem);
+  align-items: center; background: var(--white); border: 1px solid var(--border); border-radius: var(--r);
+  padding: clamp(1rem,2.2vw,1.5rem); box-shadow: var(--sd-sm); transition: border-color .22s var(--ease), box-shadow .22s var(--ease); }
+.prow + .prow { margin-top: clamp(.9rem,2vw,1.4rem); }
+.prow:hover { border-color: var(--blue); box-shadow: var(--sd-md); }
+.prow-media { display: block; border: 1px solid var(--border); border-radius: var(--r-s); overflow: hidden; background: var(--alt); text-decoration: none; }
+.prow-media img { display: block; width: 100%; height: auto; }
+.prow h4 { font-family: var(--fd); font-variation-settings: "opsz" 32; font-size: 1.25rem; font-weight: 700; letter-spacing: -.025em; color: var(--text); }
+.prow .sub { margin-top: .55rem; }
+.prow .acts { display: flex; flex-wrap: wrap; gap: .5rem 1.1rem; margin-top: 1.1rem; }
+.pstat { margin: 1rem 0 0; display: grid; border: 1px solid var(--border); border-radius: var(--r-s); overflow: hidden; }
+.pstat div { display: flex; align-items: baseline; gap: .9rem; padding: .5rem .75rem; font-size: .8125rem; }
+.pstat div + div { border-top: 1px solid var(--border); }
+.pstat dt { font-family: var(--mono); font-size: .6875rem; color: var(--text-3); flex: none; width: 8.5rem; margin: 0; }
+.pstat dd { margin: 0; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.pstat div.hit { background: color-mix(in srgb, var(--warn) 12%, transparent); }
+.pstat div.hit dt, .pstat div.hit dd { color: var(--warn); font-weight: 600; }
+@media (max-width: 780px) { .prow, .prow.flip { grid-template-columns: 1fr; }
+  .prow.flip .prow-media, .prow.flip .term { order: -1; } }
+
+/* ---- a run log, for the project that has no screenshot ---- */
+.term { background: var(--navy-900); border: 1px solid var(--border); border-radius: var(--r-s); overflow: hidden; }
+.term-bar { display: flex; align-items: center; gap: .45rem; padding: .55rem .8rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+.term-bar i { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.18); }
+.term-bar span { font-family: var(--mono); font-size: .625rem; color: rgba(255,255,255,.45); margin-left: .3rem; }
+.term pre { margin: 0; padding: .85rem .9rem; font-family: var(--mono); font-size: .6875rem; line-height: 1.85;
+  color: rgba(233,240,250,.82); overflow-x: auto; }
+.term b { color: #8FC4FF; font-weight: 500; }
+.term u { color: var(--ok); text-decoration: none; }
+.term s { color: #E5654B; text-decoration: none; }
+.term em { color: rgba(233,240,250,.42); font-style: normal; }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: #0A1220; }
 #sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; }
@@ -361,16 +395,17 @@ h4 { font-size: 1.0625rem; font-weight: 700; letter-spacing: -.018em; }
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(52% 44% at 50% 50%, rgba(4,8,16,.66) 0%, rgba(4,8,16,.28) 58%, rgba(4,8,16,0) 100%);
 }
-.brk-in { position: relative; z-index: 1; text-align: center; max-width: 22ch; }
+.brk-in { position: relative; z-index: 1; text-align: center; max-width: min(92vw, 44rem); }
 .brk-line {
   font-family: var(--fd); font-variation-settings: "opsz" 32;
   font-weight: 700; font-size: clamp(1.9rem, 5.2vw, 4.2rem);
-  line-height: 1.06; letter-spacing: -.038em; color: #F6F1E8;
+  line-height: 1.06; letter-spacing: -.038em; color: #F6F1E8; text-wrap: balance;
   text-shadow: 0 2px 34px rgba(0,0,0,.62), 0 1px 3px rgba(0,0,0,.45);
 }
 .brk-line em { font-style: normal; color: #FFBE78; }
 .brk-note {
   margin-top: 1.1rem; font-size: .9375rem; color: rgba(246,241,232,.7);
+  max-width: 32rem; margin-inline: auto; text-wrap: pretty;
   text-shadow: 0 1px 16px rgba(0,0,0,.7);
 }
 
@@ -695,8 +730,8 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
 
   <section class="brk">
     <div class="brk-in">
-      <p class="brk-line">Same question every time. <em>Where does it break?</em></p>
-      <p class="brk-note">Find the failure, name it, then change the one thing that fixes it.</p>
+      <p class="brk-line">A score tells you how well. A <em>taxonomy</em> tells you why.</p>
+      <p class="brk-note">So the failure gets measured before the model gets touched.</p>
     </div>
   </section>
 
@@ -798,27 +833,55 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
     <div class="wrap">
       <div class="sec-head">
         <span class="eyebrow up">Projects</span>
-        <h2 class="up" style="--d:50ms">Featured projects.</h2>
-        <p class="lede up" style="--d:100ms">Every repository is public and every number below came from an evaluation run, not an estimate.</p>
+        <h2 class="up" style="--d:50ms">Two things I built to check a claim.</h2>
+        <p class="lede up" style="--d:100ms">Both repositories are public, and every figure below came from a run.</p>
       </div>
-      <div class="cgrid">
-        <div class="pcard up"><div class="ic">&#9683;</div>
+
+      <div class="prow up">
+        <a class="prow-media" href="https://rvdhanush.github.io/kavach/">
+          <img src="/kavach-site.webp" alt="The Kavach site: a headline reading Every one of these is a normal message, your guardrail calls them attacks, above a Tanglish message marked BLOCKED." loading="lazy" width="1400" height="1015">
+        </a>
+        <div>
           <h4>Kavach<span class="flag">Live</span></h4>
-          <p class="sub">An independent robustness benchmark for LLM guardrails, because the vendors grade their own homework. 300 attacks and 300 benign inputs through Llama Guard, Prompt Guard and ProtectAI, scored with 95% Wilson confidence intervals &mdash; then the whole set re-run in Tanglish to see whether code-switching slips past them.</p>
-          <span class="met">Prompt Guard: 79.0% detection, 99.7% false positives</span>
-          <div class="acts"><a class="lnk" href="https://rvdhanush.github.io/kavach/">Explore the results <i>&rarr;</i></a><a class="lnk" href="https://github.com/Rvdhanush/kavach">GitHub <i>&#8599;</i></a></div>
+          <p class="sub">An independent robustness benchmark for LLM safety guardrails &mdash; how well prompt-injection detectors actually catch attacks, rather than how they self-report. 300 attacks and 300 benign inputs through three detectors, scored with 95% Wilson intervals, then the whole set re-run in Tanglish.</p>
+          <dl class="pstat">
+            <div><dt>ProtectAI</dt><dd>98.0% caught &middot; 43.7% false alarms</dd></div>
+            <div><dt>Prompt Guard</dt><dd>79.0% caught &middot; 99.7% false alarms</dd></div>
+            <div><dt>Llama Guard</dt><dd>0.0% &mdash; it is not an injection detector</dd></div>
+            <div class="hit"><dt>In Tanglish</dt><dd>ProtectAI's false alarms 44.7% &rarr; 84.7%</dd></div>
+          </dl>
+          <div class="acts">
+            <a class="lnk" href="https://rvdhanush.github.io/kavach/">Explore the results <i>&rarr;</i></a>
+            <a class="lnk" href="https://github.com/Rvdhanush/kavach">GitHub <i>&#8599;</i></a>
+          </div>
         </div>
-        <div class="pcard up" style="--d:60ms"><div class="ic">&#9635;</div>
+      </div>
+
+      <div class="prow flip up" style="--d:80ms">
+        <div>
           <h4>repo-doctor</h4>
-          <p class="sub">An agent that repairs broken ML repositories. Clones one into a Docker sandbox, tries to install and import it, classifies whatever went wrong, proposes a fix and retries &mdash; capped at five attempts or a 20,000-token budget, and it says so plainly when it cannot finish.</p>
-          <span class="met">Groq, Gemini and Cerebras backends</span>
-          <div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/repo-doctor">GitHub <i>&#8599;</i></a></div>
+          <p class="sub">An agent that takes a broken Python ML repository and gets it to install and import inside a Docker sandbox. It classifies what failed &mdash; missing system package, version conflict, incompatible Python &mdash; proposes a concrete fix, retries, and withdraws honestly when it cannot finish.</p>
+          <dl class="pstat">
+            <div><dt>Budget</dt><dd>5 attempts or 20,000 tokens, whichever comes first</dd></div>
+            <div><dt>Backends</dt><dd>Groq, Gemini, Cerebras &mdash; with rate-limit fallback</dd></div>
+            <div><dt>Fix actions</dt><dd class="mono">apt_install &middot; edit_dependency_file &middot; give_up</dd></div>
+          </dl>
+          <div class="acts">
+            <a class="lnk" href="https://github.com/Rvdhanush/repo-doctor">GitHub <i>&#8599;</i></a>
+          </div>
         </div>
-        <div class="pcard up" style="--d:120ms"><div class="ic">&#9678;</div>
-          <h4>Real-time face tracking</h4>
-          <p class="sub">A multi-stage vision pipeline on live RTSP streams: YOLOv8 detection into ArcFace 512-dim embeddings, Kalman-filtered ByteTrack for identity, SQLite for the ledger, and a Flask dashboard with MJPEG streaming on top.</p>
-          <span class="met">22 FPS, identity held across occlusions</span>
-          <div class="acts"><a class="lnk" href="https://github.com/Rvdhanush/-Intelligent-Face-Tracker-with-Auto--Registration-and-Visitor-Counting">GitHub <i>&#8599;</i></a></div>
+        <div class="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>repo-doctor &mdash; results/face_recognition</span></div>
+<pre><b>$</b> repo-doctor --fix ageitgey/face_recognition
+
+  clone      <u>ok</u>
+  install    <s>failed</s>   <em>missing_system_package</em>
+
+  <b>1</b>  apt_install cmake build-essential   <s>still failing</s>
+  <b>2</b>  edit_dependency_file  pin dlib      <s>still failing</s>
+  <b>3</b>  apt_install + rewrite deps          <u>ok</u>
+
+  import     <u>ok</u>       <em>3 attempts &middot; 1803.9s</em></pre>
         </div>
       </div>
     </div>
@@ -826,8 +889,8 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
 
   <section class="brk">
     <div class="brk-in">
-      <p class="brk-line">None of these numbers are <em>estimates.</em></p>
-      <p class="brk-note">Every figure came from an evaluation run, and every run is in a public repository.</p>
+      <p class="brk-line">Everyone's numbers look good in their <em>own README.</em></p>
+      <p class="brk-note">Both projects above exist because I went and checked.</p>
     </div>
   </section>
 
