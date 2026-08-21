@@ -129,6 +129,24 @@
 .ribbon i.en { background: color-mix(in srgb, var(--text-3) 12%, transparent); }
 .panel-bar .clk { font-family: var(--mono); font-size: .6875rem; color: var(--blue); margin-left: auto; font-variant-numeric: tabular-nums; }
 
+
+/* ---- results chart ---- */
+.chart { background: var(--alt); border: 1px solid var(--border); border-radius: var(--r); padding: clamp(1.1rem,2.4vw,1.6rem); box-shadow: var(--sd-sm); }
+.chart-h { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: .9rem; }
+.chart-h span { font-family: var(--mono); font-size: .6875rem; letter-spacing: .12em; text-transform: uppercase; color: var(--text-3); }
+#wchart { display: block; width: 100%; height: 168px; }
+.chart-note { font-size: .8125rem; color: var(--text-3); margin-top: .9rem; line-height: 1.6; }
+
+/* ---- the published write-up ---- */
+.shot { display: block; border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; box-shadow: var(--sd-md); text-decoration: none; background: var(--alt); }
+.shot-bar { display: flex; align-items: center; gap: .6rem; padding: .6rem .9rem; border-bottom: 1px solid var(--border); }
+.shot-bar .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border-2); flex: none; }
+.shot-bar .u { font-family: var(--mono); font-size: .6875rem; color: var(--text-3); margin-left: .3rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.shot-bar .go { margin-left: auto; font-family: var(--mono); font-size: .6875rem; color: var(--blue); flex: none; }
+.shot img { display: block; width: 100%; height: auto; }
+.shot:hover { border-color: var(--blue); }
+.shot:hover .go { text-decoration: underline; }
+
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: #0A1220; }
 #sky { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; }
@@ -549,41 +567,35 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
           <i class="led"></i>
           <div>
             <span class="status-k">Currently</span>
-            <p class="status-v">Extending the failure taxonomy beyond Tamil&ndash;English to further Indian language pairs.</p>
+            <p class="status-v">Scaling the evaluation set with samples from more sources, then extending the taxonomy to further Indian language pairs.</p>
           </div>
         </div>
         <h2 class="up" style="--d:50ms">Teaching a speech model to hear Tanglish.</h2>
-        <p class="lede up" style="--d:100ms">Half of India switches language mid-sentence. Speech models are trained as if nobody does. This is the one piece of work I took all the way &mdash; from a production pipeline, through a failure taxonomy, to a published adapter anyone can download.</p>
+        <p class="lede up" style="--d:100ms">Two billion people code-switch. No production ASR system expects it.</p>
       </div>
 
-      <!-- part 1: how it developed -->
       <div class="arcwrap up" id="arc">
         <i class="arc-fill" id="arc-fill"></i>
         <ol class="arc">
         <li class="arcstep"><span class="arcn">01</span>
-          <span class="when">Nov 2025 &middot; InCruiter</span>
-          <h4>Speech in production, seven languages</h4>
-          <p>Building the STT/TTS pipeline for telephonic AI interviews meant benchmarking VAPI, Millis AI, Azure Speech and Whisper across seven Indian languages, and holding TTS under 500ms on a phone line. Candidates did not speak one language at a time. The models assumed they would.</p>
+          <span class="when">Why this</span>
+          <h4>Half of India switches language mid-sentence</h4>
+          <p>Every production ASR system is trained on clean monolingual audio, so every one of them breaks on Tanglish. Nobody had measured how badly.</p>
         </li>
         <li class="arcstep"><span class="arcn">02</span>
-          <span class="when">The question</span>
-          <h4>How badly does code-switching actually break ASR?</h4>
-          <p>Nobody had measured it in a structured way for Tamil&ndash;English. So rather than guess at a fix, I built a test set &mdash; IndicVoices-R Tamil spliced with LibriSpeech English &mdash; and ran Whisper, IndicWhisper and Wav2Vec2 against it.</p>
+          <span class="when">What I did</span>
+          <h4>Mapped the failure, then aimed at it</h4>
+          <p>The first structured failure taxonomy for Tanglish ASR &mdash; five categories across Whisper, IndicWhisper and Wav2Vec2 &mdash; then LoRA fine-tuning weighted squarely at the categories it exposed.</p>
         </li>
         <li class="arcstep"><span class="arcn">03</span>
-          <span class="when">The taxonomy</span>
-          <h4>Five ways it fails, named</h4>
-          <p>The first structured failure taxonomy for Tanglish ASR. The worst was repetition collapse &mdash; the model latching onto one Tamil token and emitting it twenty-five times. Naming the categories mattered more than the headline error rate, because the categories are what the training mix could be aimed at.</p>
+          <span class="when">What it achieved</span>
+          <h4>41% lower error, from a 14 MB adapter</h4>
+          <p>Code-switched WER 0.964 &rarr; 0.564, beating IndicWhisper &mdash; a substantially larger model &mdash; while training 1.44% of the parameters. Published on Hugging Face under MIT.</p>
         </li>
         <li class="arcstep"><span class="arcn">04</span>
-          <span class="when">The fix</span>
-          <h4>Targeted LoRA, not more data</h4>
-          <p>Whisper-small fine-tuned with LoRA at rank 32 &mdash; 1.44% of the base model's parameters &mdash; with the failure categories oversampled 3&times; and high-switch-point segments 2&times;. The taxonomy chose the weights; the weights did the work.</p>
-        </li>
-        <li class="arcstep"><span class="arcn">05</span>
-          <span class="when">Published</span>
-          <h4>A 14 MB adapter, MIT licensed</h4>
-          <p>Model card and adapter on Hugging Face, evaluation harness and results committed to the repo, and a FastAPI <code class="mono">/compare</code> endpoint that transcribes the same clip through both models side by side. Nothing here has to be taken on trust.</p>
+          <span class="when">What's next</span>
+          <h4>More samples, then more languages</h4>
+          <p>Widening the evaluation set with samples from more sources so the numbers are statistically sound, then taking the taxonomy to further Indian language pairs.</p>
         </li>
         </ol>
       </div>
@@ -600,17 +612,18 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
           </div>
         </div>
         <div class="wer-bar"><i id="wer-bar"></i></div>
-        <p class="wer-note">A 41% relative reduction, and it beats IndicWhisper &mdash; a substantially larger model &mdash; at 0.564 against 0.879. Repetition-collapse hallucinations disappear entirely.</p>
       </div>
 
-      <!-- part 2: one utterance -->
       <div class="rpart">
-        <div class="rpart-h"><h3>This is what breaking looks like</h3><span>One utterance &middot; 4.2s</span></div>
         <div class="dev">
-          <div class="up">
+          <div class="chart up">
+            <div class="chart-h"><span>Code-switched WER</span><span>lower is better</span></div>
+            <canvas id="wchart" aria-label="Code-switched word error rate: Wav2Vec2-tamil 0.999, Whisper-small 0.964, Whisper-tamil-medium 0.879, Whisper-small plus LoRA 0.564"></canvas>
+            <p class="chart-note">The tuned model's code-switch penalty falls below 1.0 &mdash; it reads mixed speech <em>better</em> than monolingual, the opposite of all three baselines. Baselines were scored on 50 samples against 150 for the tuned model, which is exactly why the evaluation set is being widened.</p>
+          </div>
+          <div class="up" style="--d:80ms">
             <div class="panel">
               <div class="panel-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="t">tanglish_utterance.wav</span><span class="clk" id="clk">0.0s / 4.2s</span></div>
-              <div class="panel-tabs"><span class="on">Transcription</span><span>Metrics</span><span>Taxonomy</span></div>
               <div class="wave-wrap">
                 <canvas id="wave" aria-label="Waveform of a Tamil-English code-switched utterance, playing"></canvas>
                 <div class="ribbon" id="ribbon" aria-hidden="true"></div>
@@ -618,72 +631,28 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
               <div class="panel-body">
                 <div class="res res-bad">
                   <div class="h"><span class="n">whisper-small</span><span class="tagx tag-bad">Repetition collapse</span></div>
-                  <div class="v">&#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &hellip; &times;25</div>
+                  <div class="v">&#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021; &hellip; &times;25</div>
                 </div>
                 <div class="res">
                   <div class="h"><span class="n">whisper-small + LoRA</span><span class="tagx tag-good">Pass</span></div>
                   <div class="v"><span class="ta">&#2984;&#3006;&#2985;&#3021; &#2962;&#2992;&#3009;</span> meeting<span class="ta">-&#2996; &#2951;&#2992;&#3009;&#2965;&#3021;&#2965;&#3015;&#2985;&#3021;,</span> call me back in ten minutes.</div>
                 </div>
               </div>
-              <div class="panel-foot"><span>Code-switched WER</span><span>0.964 &rarr; <b>0.564</b></span></div>
+              <div class="panel-foot"><span>One utterance, three switch points</span><span>0.964 &rarr; <b>0.564</b></span></div>
             </div>
           </div>
-          <div>
-            <p class="lede up">Four seconds of speech: a Tamil clause, the English word <em>meeting</em>, a Tamil suffix attached to it, then a full English sentence. The switch happens mid-word.</p>
-            <p class="sub up" style="--d:60ms;margin-top:1rem">The baseline does not fail politely. It locks onto one token and repeats it twenty-five times &mdash; confident, fluent and completely wrong. That is the failure mode that makes a transcript unusable rather than merely inaccurate, and it is the one the taxonomy was built to target.</p>
-          </div>
         </div>
       </div>
 
-      <!-- part 3: the numbers -->
-      <div class="rpart" id="benchmarks">
-        <div class="rpart-h"><h3>Word error rate, by segment type</h3><span>Four models &middot; same test set</span></div>
-        <p class="lede up" style="margin-bottom:1.2rem">Lower is better. The last column is the code-switch penalty &mdash; how much worse each model gets when the speaker switches language.</p>
-        <div class="tbl-wrap up">
-          <table>
-            <thead><tr><th>Model</th><th>Overall WER</th><th>Mono-Tamil</th><th>Mono-English</th><th>Code-switched</th><th>CS penalty</th></tr></thead>
-            <tbody>
-              <tr><td>Whisper-small <span style="color:var(--text-3)">(baseline)</span></td><td class="num">0.976</td><td class="num">0.957</td><td class="num">1.009</td><td class="num">0.964</td><td class="num">0.98&times;</td></tr>
-              <tr><td>Whisper-tamil-medium</td><td class="num">0.829</td><td class="num">0.688</td><td class="num">0.980</td><td class="num">0.879</td><td class="num">1.05&times;</td></tr>
-              <tr><td>Wav2Vec2-tamil</td><td class="num">1.013</td><td class="num">1.031</td><td class="num">1.000</td><td class="num">0.999</td><td class="num">0.98&times;</td></tr>
-              <tr class="best"><td>Whisper-small + LoRA</td><td class="num">0.682</td><td class="num">0.769</td><td class="num">0.566</td><td class="num">0.564</td><td class="num">0.84&times;</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="tbl-note up">A CS penalty below 1.0 means the model handles code-switched speech <em>better</em> than monolingual &mdash; the opposite of all three baselines. Evaluated on 50 samples for baselines and 150 for the tuned model; larger sets would be needed for statistically robust estimates.</p>
-      </div>
-
-      <!-- part 4: the model card -->
-      <div class="rpart" id="developers">
-        <div class="rpart-h"><h3>Don't take my word for it &mdash; run it</h3><span>Model card &middot; MIT</span></div>
-        <div class="dev">
-          <div>
-            <p class="lede up">The adapter is public on Hugging Face under MIT. It's 14 MB and trains 1.44% of the base model's parameters.</p>
-            <ul class="up" style="--d:60ms">
-              <li>LoRA adapter published with a full model card</li>
-              <li>Evaluation harness and results committed to the repo</li>
-              <li>FastAPI <code class="mono">/compare</code> endpoint for side-by-side transcription</li>
-              <li>Tests and CI on every push</li>
-            </ul>
-            <div style="margin-top:1.6rem" class="up"><a class="btn btn-p" href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">View on Hugging Face <i>&rarr;</i></a></div>
-          </div>
-          <div class="code up" style="--d:80ms">
-            <div class="code-bar"><span>python</span><button class="copy" id="cp" type="button">Copy</button></div>
-            <pre><code id="snip"><span class="c-kw">from</span> transformers <span class="c-kw">import</span> WhisperProcessor, WhisperForConditionalGeneration
-<span class="c-kw">from</span> peft <span class="c-kw">import</span> PeftModel
-
-processor = WhisperProcessor.<span class="c-fn">from_pretrained</span>(
-    <span class="c-st">"Dhanush66-rv/whisper-small-tanglish-lora"</span>
-)
-base = WhisperForConditionalGeneration.<span class="c-fn">from_pretrained</span>(
-    <span class="c-st">"openai/whisper-small"</span>
-)
-model = PeftModel.<span class="c-fn">from_pretrained</span>(
-    base, <span class="c-st">"Dhanush66-rv/whisper-small-tanglish-lora"</span>
-)
-
-<span class="c-cm"># 41% relative WER reduction on code-switched speech</span></code></pre>
-          </div>
+      <div class="rpart">
+        <div class="rpart-h"><h3>The write-up</h3><span>Method, taxonomy and results in full</span></div>
+        <a class="shot up" href="https://rvdhanush.github.io/indic_codeswitched_asr/">
+          <div class="shot-bar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span class="u">rvdhanush.github.io/indic_codeswitched_asr</span><span class="go">Open &#8599;</span></div>
+          <img src="/asr-writeup.webp" alt="The Tanglish ASR write-up: a headline reading Speech that switches mid-sentence, above a waveform with the Tamil and English spans of one utterance labelled." loading="lazy" width="1400" height="1052">
+        </a>
+        <div class="btns" style="display:flex;gap:.65rem;flex-wrap:wrap;margin-top:1.4rem">
+          <a class="btn btn-p" href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">Model card on Hugging Face <i>&rarr;</i></a>
+          <a class="btn btn-s" href="https://github.com/Rvdhanush/indic_codeswitched_asr">Repository <i>&#8599;</i></a>
         </div>
       </div>
     </div>
@@ -889,7 +858,7 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
           <p style="font-size:.8125rem;color:rgba(255,255,255,.45)">MSc Artificial Intelligence &amp; Machine Learning<br>Coimbatore Institute of Technology, 2021–2026</p>
         </div>
         <div><h5>Explore</h5><a href="#about">About</a><a href="#experience">Experience</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#certifications">Certifications</a></div>
-        <div><h5>Build</h5><a href="https://github.com/Rvdhanush">GitHub</a><a href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">Hugging Face</a><a href="#developers">For engineers</a></div>
+        <div><h5>Build</h5><a href="https://github.com/Rvdhanush">GitHub</a><a href="https://huggingface.co/Dhanush66-rv/whisper-small-tanglish-lora">Hugging Face</a><a href="https://github.com/Rvdhanush/indic_codeswitched_asr">ASR research</a></div>
         <div><h5>Contact</h5><a href="mailto:veludhanush93@gmail.com">Email</a><a href="https://www.linkedin.com/in/dhanush-rathinavelu-365b3b184/">LinkedIn</a><a href="/Dhanush_Rathinavelu.pdf">Résumé</a></div>
       </div>
       <div class="fbot"><span>© 2026 Dhanush Rathinavelu</span><span>Open to data science and ML roles</span></div>
@@ -1059,10 +1028,54 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
     });
   }
 
+  /* ---- results chart: one number per model, worst to best ---- */
+  var WCHART = [
+    { n: "Wav2Vec2-tamil",       v: 0.999 },
+    { n: "Whisper-small",        v: 0.964, note: "baseline" },
+    { n: "Whisper-tamil-medium", v: 0.879 },
+    { n: "Whisper-small + LoRA", v: 0.564, best: true }
+  ];
+  var wchart = document.getElementById("wchart"), wchartP = 0;
+
+  function drawChart(prog) {
+    if (!wchart) return;
+    var m = fit(wchart); if (!m) return;
+    var rows = WCHART.length, rowH = m.h / rows, pad = 6;
+    var labelW = Math.min(168, Math.max(120, m.w * 0.34)), valW = 52;
+    var trackW = Math.max(20, m.w - labelW - valW);
+    var maxV = 1.05;
+    m.c.clearRect(0, 0, m.w, m.h);
+    m.c.textBaseline = "middle";
+    for (var i = 0; i < rows; i++) {
+      var r = WCHART[i], y = i * rowH + rowH / 2, bh = Math.min(16, rowH - pad * 2);
+      var lit = clamp((prog - i * 0.08) / 0.6, 0, 1);
+      /* label */
+      m.c.font = (r.best ? "700 " : "400 ") + "12px " + (css("--mono") || "monospace");
+      m.c.fillStyle = r.best ? css("--ok") : css("--text-2");
+      m.c.textAlign = "left";
+      m.c.fillText(r.n, 0, y);
+      /* track */
+      m.c.fillStyle = css("--border");
+      m.c.fillRect(labelW, y - bh / 2, trackW, bh);
+      /* bar */
+      var w = trackW * (r.v / maxV) * lit;
+      m.c.fillStyle = r.best ? css("--ok") : css("--text-3");
+      m.c.globalAlpha = r.best ? 1 : .55;
+      m.c.fillRect(labelW, y - bh / 2, w, bh);
+      m.c.globalAlpha = 1;
+      /* value */
+      m.c.font = (r.best ? "700 " : "400 ") + "12px " + (css("--mono") || "monospace");
+      m.c.fillStyle = r.best ? css("--ok") : css("--text-2");
+      m.c.textAlign = "right";
+      m.c.fillText(r.v.toFixed(3), m.w, y);
+    }
+  }
+
   function paintAll() {
     if (waveEl) drawWave(waveEl, false, reduced ? 1 : waveHead, 0);
     document.querySelectorAll("[data-wave]").forEach(function (w) { drawWave(w, true, 1, 0); });
     drawCrop(1);
+    drawChart(wchartP);
   }
 
   /* served from public/ — see README */
@@ -1381,21 +1394,24 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
       });
     }, { threshold: .3 });
     if (crop) cio.observe(crop);
+
+    var wio = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        wio.unobserve(e.target);
+        if (reduced) { wchartP = 1; drawChart(1); return; }
+        var s0 = null;
+        function step(ts){ if(s0===null)s0=ts; var p=Math.min(1,(ts-s0)/900);
+          wchartP = p; drawChart(p); if(p<1) requestAnimationFrame(step); }
+        requestAnimationFrame(step);
+      });
+    }, { threshold: .3 });
+    if (wchart) wio.observe(wchart);
   }
 
   paintAll();
   var rt;
   window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ buildScene(); readScroll(); if (reduced) drawScene(6); paintAll(); }, 160); }, { passive: true });
-
-  /* ---- copy button ---- */
-  var cp = document.getElementById("cp"), snip = document.getElementById("snip");
-  if (cp && snip && navigator.clipboard) {
-    cp.addEventListener("click", function () {
-      navigator.clipboard.writeText(snip.innerText).then(function () {
-        cp.textContent = "Copied"; setTimeout(function(){ cp.textContent = "Copy"; }, 1600);
-      });
-    });
-  }
 
   /* ---- the role cycles: ML Engineer / AI Engineer / Data Scientist ---- */
   var roll = document.getElementById("roll");
@@ -1415,6 +1431,7 @@ model = PeftModel.<span class="c-fn">from_pretrained</span>(
   if (reduced) {
     /* the clip is not playing, so do not imply a playhead at zero */
     if (clkEl) { clkEl.textContent = "4.2s"; }
+    wchartP = 1; drawChart(1);
     if (arcFill) { arcFill.style.height = "100%"; }
     for (var ai = 0; ai < arcSteps.length; ai++) arcSteps[ai].classList.add("lit");
     if (werV) { werV.textContent = WER_TO.toFixed(3); }

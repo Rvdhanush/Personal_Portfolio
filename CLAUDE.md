@@ -16,11 +16,16 @@
   order follows the deployed site (`app/page.tsx`) exactly.
 - **Every section but the hero and Applied Research takes its content from the deployed site**
   (`components/*.tsx`). Do not invent copy for them — read the component and use what is there.
-- **Applied Research is ONE section, four parts**: the five-step arc (production speech at
-  InCruiter → the question → the failure taxonomy → targeted LoRA → published adapter) with a
-  scroll-driven WER readout counting 0.964 → 0.564; the waveform specimen panel; the benchmark
-  table (`#benchmarks`); the Hugging Face model card (`#developers`). It was split across four
-  top-level sections once — that was wrong, don't re-split it.
+- **Applied Research is ONE section, ~290 words, four beats**: why this / what I did / what it
+  achieved / what's next, on the `.arc` rail with the scroll-driven WER readout (0.964 → 0.564).
+  Then a drawn results chart (`#wchart`) beside the waveform specimen panel, then the published
+  write-up figure linking to `rvdhanush.github.io/indic_codeswitched_asr`.
+  It ran to 682 words once and read like the repo README transplanted — **do not re-expand it**,
+  and do not re-split it across top-level sections. Detail belongs on GitHub behind the links.
+- **`#benchmarks` and `#developers` are gone** — the six-column table became `#wchart`, and the
+  Python snippet plus repo bullets were cut as repo material. Don't reintroduce them.
+- **`public/asr-writeup.webp`** is a screenshot of the write-up page, 52 KB. The page itself has
+  no charts or figures on it — nothing there to reuse, which is why the results are drawn natively.
 - **Projects carries three entries only**: kavach, repo-doctor, real-time face tracking. No
   fillers were wanted. The ASR project is *not* here — it lives in Applied Research.
 - **Applied Research opens with a live `.status` block** (pulsing `.led` + "Currently"): extending
