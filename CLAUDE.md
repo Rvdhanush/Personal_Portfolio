@@ -36,9 +36,9 @@
 - **All three roles now carry a `.jmedia` pair** (2026-08-21). InCruiter: `exp-studio.webp` +
   `exp-call.webp`. Schnell Energy: `exp-street.webp` + `exp-node.webp`. Same SynthID treatment —
   the star measured y≈0.83–0.93 on all four, so the standard bottom-21% crop clears it.
-- **The hero's closing line is the degree** (`.scene-sub2`): "MSc in Artificial Intelligence &
-  Machine Learning — Coimbatore Institute of Technology, 2021–2026", matching the About education
-  card so the two cannot contradict. Two earlier versions were cut **on purpose**, not lost: a
+- **The hero's closing line is the course alone** (`.scene-sub2`): "MSc in Artificial Intelligence &
+  Machine Learning". No institution, no years — those live on the About education card and were
+  explicitly not wanted here. Two earlier versions were cut **on purpose**, not lost: a
   reflective paragraph about "the awkward end of Indian data", then an availability line with a
   cycling role and a pulsing `.led`. Do not restore either. The green `.led` means *live* elsewhere
   on the page (Applied Research "Currently", About "Currently @ CropIn") — a degree is not a status.
