@@ -37,7 +37,7 @@
   `exp-call.webp`. Schnell Energy: `exp-street.webp` + `exp-node.webp`. Same SynthID treatment —
   the star measured y≈0.83–0.93 on all four, so the standard bottom-21% crop clears it.
 - **The hero's closing line is an availability statement** (`.scene-sub2.scene-open`, pulsing `.led`):
-  "Open to Data Science, AI and ML roles...". It **replaced** a reflective paragraph about "the
+  "Open to <cycling role> roles — curious by default, and quick to make myself useful." It **replaced** a reflective paragraph about "the
   awkward end of Indian data ... measure exactly how a system fails" — that copy was cut on purpose
   (2026-08-21), not lost. Do not restore it.
 - **The InCruiter STT/TTS bullet claims the architecture** — "Architected the end-to-end call path
@@ -75,8 +75,10 @@
   **if the file is missing it falls back to the procedural grid**, so the page never breaks.
 - **The four-number stat band under the hero was removed** and is not to come back.
 - Both full-viewport scene breaks stay — they carry pacing, not content.
-- Title is **Data Scientist**, not ML Engineer. The announcement bar cycles
-  ML Engineer / AI Engineer / Data Scientist on a 2s fade.
+- Title is **Data Scientist**, not ML Engineer. **Both** the announcement bar and the hero's
+  availability line cycle ML Engineer / AI Engineer / Data Scientist on a 2s fade. One interval
+  drives every `.roll` element and seeds their text from the array, so they change on the same beat
+  and the markup cannot drift out of step. Held still under `prefers-reduced-motion`.
 - **Palette is locked dark.** No theme toggle. The old JS `applyPalette()` wrote tokens as inline
   `:root` styles, which beat every stylesheet rule — that was the light/dark mismatch. CSS owns
   colour outright now; do not reintroduce runtime palette injection.

@@ -619,7 +619,7 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
       <h1 class="scene-title">Dhanush Rathinavelu</h1>
       <p class="scene-role">Data Scientist at <b>CropIn</b> &middot; Bengaluru, India</p>
       <p class="scene-sub">At CropIn I test geospatial foundation models on crop-specific satellite data &mdash; measuring how well they transfer across remote sensing ML tasks.</p>
-      <p class="scene-sub2 scene-open"><i class="led"></i><span>Open to Data Science, AI and ML roles &mdash; curious by default, and quick to make myself useful.</span></p>
+      <p class="scene-sub2 scene-open"><i class="led"></i><span>Open to <b class="roll">ML Engineer</b> roles &mdash; curious by default, and quick to make myself useful.</span></p>
       <a class="scene-btn" href="#research">See the work</a>
       <div class="scene-meta">
         <span>/ Speech &amp; multilingual NLP</span>
@@ -1540,16 +1540,20 @@ footer { background: var(--navy-900); color: rgba(255,255,255,.72); padding-bloc
   window.addEventListener("resize", function(){ clearTimeout(rt); rt = setTimeout(function(){ buildScene(); readScroll(); if (reduced) drawScene(6); paintAll(); }, 160); }, { passive: true });
 
   /* ---- the role cycles: ML Engineer / AI Engineer / Data Scientist ---- */
-  var roll = document.getElementById("roll");
-  if (roll && !reduced) {
+  var rolls = document.querySelectorAll(".roll");
+  if (rolls.length) {
     var ROLES = ["ML Engineer", "AI Engineer", "Data Scientist"], ri = 0;
-    setInterval(function () {
+    /* seed from the array so the markup can never drift out of step with it */
+    rolls.forEach(function (el) { el.textContent = ROLES[0]; });
+    if (!reduced) setInterval(function () {
       if (document.hidden) return;
-      roll.classList.add("out");
+      rolls.forEach(function (el) { el.classList.add("out"); });
       setTimeout(function () {
         ri = (ri + 1) % ROLES.length;
-        roll.textContent = ROLES[ri];
-        roll.classList.remove("out");
+        rolls.forEach(function (el) {
+          el.textContent = ROLES[ri];
+          el.classList.remove("out");
+        });
       }, 380);
     }, 2000);
   }
