@@ -140,7 +140,9 @@
 ## Rules
 
 - **Do not modify `app/` or `components/` yet.** The rebuild waits on content decisions.
-- **Do not commit to `main`.** Work on `design/blueprint` or a branch off it.
+- **`main` is the deployed branch.** It was merged from `design/blueprint` on 2026-08-22 to put the
+  new design live. Before that the standing rule was never to touch it; now, treat a push to `main`
+  as a production deploy and get explicit sign-off first.
 - **`public/*.png` is gitignored.** The scene source plates are ~36 MB. Only the optimised
   `.webp` files ship. Never commit the PNGs — it is irreversible once in history.
 - **`design/mockup.html` references `/scene-*.webp` from `public/`.** Do not re-inline them as
@@ -157,9 +159,14 @@
   `https://claude.ai/code/artifact/03d03290-ec71-4424-a1a9-93fad38d4ff4`. **Blueprint remains the
   locked, shipping design.** Build the variant with
   `node design/build-artifact.mjs <out> --src=design/mockup-yc.html`.
-- **To review locally:** `cp design/mockup.html public/ && python -m http.server 3005 --directory public`,
-  then `localhost:3005/mockup.html`. The paths are root-absolute, so `file://` and a repo-root server
-  both 404 every plate. **Delete `public/mockup.html` afterwards** — it is not gitignored.
+- **`public/mockup.html` IS THE DEPLOYED SITE** as of 2026-08-22 — do **not** delete it. Earlier
+  sessions treated it as scratch and removed it after previewing; that rule is reversed.
+  `next.config.js` rewrites `/` to it in `beforeFiles`, which runs ahead of Next's route handlers so
+  it beats `app/page.tsx` (an `afterFiles` rewrite would silently lose). **It is a copy** — edit
+  `design/mockup.html`, then `cp design/mockup.html public/mockup.html`, or the two drift.
+  When the React port lands, delete the rewrite and this copy together.
+- **To review locally:** `npm run build && npm start`, then `localhost:3000`. Use a production
+  build — rewrites and static-file resolution differ from `npm run dev`.
 - When the design changes, update `design/mockup.html` and README together so they cannot drift.
 - **Keep this file current.** Before ending any session that moved state — branch, phase, a
   decision settled, a question answered, an issue fixed — update the relevant section here and
