@@ -7,8 +7,16 @@
 
 - **Branch `design/blueprint`** holds the locked redesign. **`main` is untouched** and is what
   Vercel deploys. Keep it that way until told otherwise.
-- The design is **locked**: "Blueprint" — blue-and-white product-site format, Inter split by
-  optical size, photographic night→morning scene. Reference: `design/mockup.html`.
+- The design is **locked**: "Blueprint" — blue-and-white product-site format, photographic
+  night→morning scene. Reference: `design/mockup.html`.
+- **Typography changed 2026-08-22** — Space Grotesk (display) / DM Sans (body) / DM Mono, adopted
+  from `supermemory.ai` and read from that site's own compiled CSS. Anek Tamil unchanged.
+  **Space Grotesk has no `opsz` axis and caps at weight 700** — both verified against the Google
+  Fonts css2 endpoint, which returns HTTP 400 for `opsz@32` and for `wght@800`. So the fourteen
+  display `font-variation-settings: "opsz" …` declarations were **deliberately removed** and the six
+  `font-weight: 800` display rules dropped to `700`. **Do not restore either** — they would be CSS
+  asking for axes and weights the font does not have. `body` keeps `opsz 16`; DM Sans has the axis.
+  Display tracking was loosened for the wider face (headings `-.032em → -.022em`).
 - **`app/` and `components/` still hold the previous design.** Nothing has been rebuilt yet.
 - **Content architecture, reordered 2026-08-22.** `design/mockup.html` now carries:
   `Hero → About → Experience → **Applied Research** → [break] → Projects → [break] → Skills →

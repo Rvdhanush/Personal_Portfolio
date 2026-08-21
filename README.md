@@ -49,16 +49,27 @@ participate.
 
 ### Typography
 
-Inter throughout, split by optical size exactly as `razorpay.com` does it:
+Adopted from `supermemory.ai` (2026-08-22), read from that site's own compiled CSS:
 
 ```
-body      font-variation-settings: "opsz" 16     /* Inter Text    */
-buttons   font-variation-settings: "opsz" 28
-headings  font-variation-settings: "opsz" 32     /* Inter Display */
+--fd    Space Grotesk     display: headings, buttons, logotype, numerals
+--f     DM Sans           body
+--mono  DM Mono           code, data, canvas labels
+--ta    Anek Tamil        Tamil script in the transcription examples
 ```
 
-`JetBrains Mono` for code and data, `Anek Tamil` for Tamil script in the transcription examples.
 All from Google Fonts.
+
+**Two things the previous Inter setup did that this one cannot.** Inter was split by optical size —
+`opsz 16` on body, `opsz 32` on display. **Space Grotesk has no `opsz` axis and stops at weight 700**
+(both confirmed against the Google Fonts css2 endpoint: `Space+Grotesk:opsz@32` and
+`Space+Grotesk:wght@800` each return HTTP 400). So the fourteen `font-variation-settings` on display
+elements were removed rather than left as CSS claiming a mechanic the font lacks, and the six
+`font-weight: 800` display rules are now `700` — the value the font can actually produce.
+
+`body` keeps its `opsz 16`: DM Sans *does* have the axis, so the optical-size idea survives on the
+body side. Display tracking was loosened (headings `-.032em → -.022em`) because Inter's negative
+tracking crushes a wider grotesque; supermemory.ai itself sets `-.03em` on its logotype.
 
 ### Surfaces
 
