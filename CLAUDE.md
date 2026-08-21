@@ -36,6 +36,12 @@
 - **All three roles now carry a `.jmedia` pair** (2026-08-21). InCruiter: `exp-studio.webp` +
   `exp-call.webp`. Schnell Energy: `exp-street.webp` + `exp-node.webp`. Same SynthID treatment —
   the star measured y≈0.83–0.93 on all four, so the standard bottom-21% crop clears it.
+- **The hero's closing line is an availability statement** (`.scene-sub2.scene-open`, pulsing `.led`):
+  "Open to Data Science, AI and ML roles...". It **replaced** a reflective paragraph about "the
+  awkward end of Indian data ... measure exactly how a system fails" — that copy was cut on purpose
+  (2026-08-21), not lost. Do not restore it.
+- **The InCruiter STT/TTS bullet claims the architecture** — "Architected the end-to-end call path
+  and benchmarked...". It previously read as benchmarking and assembly only.
 - **Each role carries a `.job-what` line** naming what the company actually does — agritech,
   interview-as-a-service, IoT street lighting. Written from the companies' own sites (cropin.com,
   incruiter.com, schnellenergy.com), not from memory. The bullets stay résumé content; this line is
