@@ -8,15 +8,22 @@
  *
  * This produces that second form. The repo source is never modified.
  *
- *   node design/build-artifact.mjs [outfile]
+ *   node design/build-artifact.mjs [outfile] [--src=design/mockup-yc.html]
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const src = join(root, "design", "mockup.html");
-const out = process.argv[2] || join(root, "design", "mockup.artifact.html");
+const args = process.argv.slice(2);
+const srcArg = args.find((a) => a.startsWith("--src="));
+const src = srcArg ? join(root, srcArg.slice(6)) : join(root, "design", "mockup.html");
+const outArg = args.find((a) => !a.startsWith("--"));
+if (!outArg) {
+  console.error("usage: node design/build-artifact.mjs <outfile> [--src=design/mockup-yc.html]");
+  process.exit(2);
+}
+const out = outArg;
 
 let html = readFileSync(src, "utf8");
 const before = Buffer.byteLength(html);

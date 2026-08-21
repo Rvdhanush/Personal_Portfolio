@@ -143,6 +143,12 @@
   `node design/build-artifact.mjs <out>` — never by hand, and never into the repo source.
 - **The mockup is published at** `https://claude.ai/code/artifact/4b72e721-5d11-405c-8c50-022358b087a1`
   (title `Blueprint`). Always republish by passing that URL, or a second artifact is created.
+- **`design/mockup-yc.html` is an exploration, not the design.** A YC-startup-register variant of the
+  same content — white, near-monochrome, one indigo accent, no photography, typographic hero, scene
+  breaks reduced to `.band`. Published separately as `Blueprint Light`,
+  `https://claude.ai/code/artifact/03d03290-ec71-4424-a1a9-93fad38d4ff4`. **Blueprint remains the
+  locked, shipping design.** Build the variant with
+  `node design/build-artifact.mjs <out> --src=design/mockup-yc.html`.
 - **To review locally:** `cp design/mockup.html public/ && python -m http.server 3005 --directory public`,
   then `localhost:3005/mockup.html`. The paths are root-absolute, so `file://` and a repo-root server
   both 404 every plate. **Delete `public/mockup.html` afterwards** — it is not gitignored.
