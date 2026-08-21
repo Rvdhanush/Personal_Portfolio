@@ -5,8 +5,9 @@
 
 ## Where things stand
 
-- **Branch `design/blueprint`** holds the locked redesign. **`main` is untouched** and is what
-  Vercel deploys. Keep it that way until told otherwise.
+- **SHIPPED 2026-08-22.** `design/blueprint` was merged to `main` at `8cd6522` and deployed; the two
+  branches are identical. The live site is `public/mockup.html`, served at `/` by a `beforeFiles`
+  rewrite in `next.config.js`. The redesign is no longer a proposal — it is production.
 - The design is **locked**: "Blueprint" — blue-and-white product-site format, photographic
   night→morning scene. Reference: `design/mockup.html`.
 - **Typography changed 2026-08-22** — Space Grotesk (display) / DM Sans (body) / DM Mono, adopted
@@ -139,7 +140,11 @@
 
 ## Rules
 
-- **Do not modify `app/` or `components/` yet.** The rebuild waits on content decisions.
+- **`app/` and `components/` are dead code, and the React port is the next task.** Nothing reaches
+  them: the rewrite serves the static page instead. The old "do not modify them yet, the rebuild
+  waits on content decisions" rule is **retired** — content is settled and shipped. Porting the
+  page into components is now the work, and when it lands, delete both the rewrite in
+  `next.config.js` and `public/mockup.html`.
 - **`main` is the deployed branch.** It was merged from `design/blueprint` on 2026-08-22 to put the
   new design live. Before that the standing rule was never to touch it; now, treat a push to `main`
   as a production deploy and get explicit sign-off first.

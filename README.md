@@ -10,18 +10,21 @@
 
 | | |
 |---|---|
-| **Design direction** | **Locked** — "Blueprint" (2026-08-21) |
-| **Design reference** | [`design/mockup.html`](design/mockup.html) — full-fidelity, self-contained |
-| **Scene plates** | In `public/`, optimised and de-watermarked |
-| **Site implementation** | **Not started.** `app/` and `components/` still hold the previous design |
-| **What's deployed** | The previous design. `main` is unchanged and still shipping it |
+| **Design direction** | **Locked** — "Blueprint" |
+| **Design source** | [`design/mockup.html`](design/mockup.html) — full-fidelity, self-contained |
+| **What's deployed** | **The Blueprint design, live since 2026-08-22** (`main` @ `8cd6522`) |
+| **How it's served** | `public/mockup.html`, routed from `/` by a `beforeFiles` rewrite in `next.config.js` |
+| **React implementation** | **Not started.** `app/` and `components/` hold the previous design and are now dead code |
 
 The redesign was approved from a static mockup rather than built in place, so the live site kept
-deploying throughout. Component work begins after content arrangement is settled.
+deploying throughout. Rather than wait for the React port, the mockup itself was put behind a
+rewrite and shipped — the port then happens without deadline pressure.
 
-**Open questions blocking implementation**
-- CropIn reads `Jun 2026 – Present` while InCruiter ends `May 2026` — one of those dates is wrong.
-- Whether `kavach`, `repo-doctor` and `indic_codeswitched_asr` get surfaced as first-class work.
+**`design/mockup.html` and `public/mockup.html` are two copies.** Edit the design one and copy it
+across, or they drift. Both are deleted when the React port lands, along with the rewrite.
+
+**Next task:** port the page into `app/` and `components/`, taking the carried-in bugs listed at the
+bottom of this file with it.
 
 ---
 
@@ -178,7 +181,8 @@ Ordered so the visual rebuild is safe:
 1. Extract all inline component data to `lib/content.ts`; one shared motion variant set in `lib/motion.ts`
    (currently duplicated across 8 components with no easing specified).
 2. Rewrite `tailwind.config.js` tokens; wire the four fonts as CSS variables in `app/layout.tsx`
-   (`font-sans` currently points at a bare `'Inter'` string that never resolves).
+   (`font-sans` still points at a bare `'Inter'` string — which never resolved, and is now the wrong
+   family too: the page uses Space Grotesk / DM Sans / DM Mono / Anek Tamil).
 3. **Replace the `max-width: 768px` block in `globals.css`** (lines 22–58). It kills all motion below
    768px with `transform: none !important` on `*` and will break every transform in the new design.
    Use `prefers-reduced-motion` plus Framer's `useReducedMotion` instead — then re-verify the bug it
@@ -194,15 +198,19 @@ links; footer reads © 2025; `useMobile` flashes desktop-first on hydration.
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build
+npm run build && npm start    # http://localhost:3000 — serves the live page
+npm run dev                   # the React app; NOT what is deployed
 ```
+
+**Use the production build to check the site.** `/` is served by a `beforeFiles` rewrite pointing at
+`public/mockup.html`; rewrites and static-file resolution behave differently under `dev`, so dev
+passing is not evidence that the deploy is right.
 
 ---
 
 ## Contact
 
-**Dhanush Rathinavelu** — ML Engineer, Bengaluru
+**Dhanush Rathinavelu** — Data Scientist, Bengaluru
 [veludhanush93@gmail.com](mailto:veludhanush93@gmail.com) ·
 [LinkedIn](https://www.linkedin.com/in/dhanush-rathinavelu-365b3b184/) ·
 [GitHub](https://github.com/Rvdhanush) ·
