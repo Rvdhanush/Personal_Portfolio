@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
+  <!-- The nav's mark. The D is a path, not <text>: a favicon cannot rely on
+       Space Grotesk being installed wherever it is rendered. -->
+  <rect width="32" height="32" rx="8" fill="#5AAFFF"/>
+  <path fill="#06182E" fill-rule="evenodd"
+        d="M10 8h7a8 8 0 0 1 0 16h-7zM14 12h3a4 4 0 0 1 0 8h-3z"/>
+</svg>

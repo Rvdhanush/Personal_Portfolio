@@ -11,7 +11,7 @@
  *   node design/build-artifact.mjs [outfile] [--src=design/mockup-yc.html]
  */
 import { readFileSync, writeFileSync, existsSync } from "node:fs";
-import { join, dirname } from "node:path";
+import { join, dirname, basename } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -27,6 +27,31 @@ const out = outArg;
 
 let html = readFileSync(src, "utf8");
 const before = Buffer.byteLength(html);
+
+/* The published Artifacts are a named set and their titles must stay put — a renamed
+   page reads as a different one. design/mockup.html carries the SITE's title now
+   ("Dhanush Rathinavelu — Data Scientist"), which is not the artifact's name, so map
+   source -> artifact title here rather than relying on anyone remembering a flag. */
+const ARTIFACT_TITLES = {
+  "mockup.html": "Blueprint",
+  "mockup-yc.html": "Blueprint Light",
+  "mockup-lede.html": "Lede Lab",
+};
+const titleArg = args.find((a) => a.startsWith("--title="));
+const artifactTitle = titleArg ? titleArg.slice(8) : ARTIFACT_TITLES[basename(src)];
+if (artifactTitle) {
+  html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${artifactTitle}</title>`);
+  console.log(`  title    ${artifactTitle}`);
+}
+
+/* The artifact has no public/ behind it and is not a search-indexed page, so the
+   canonical URL, the favicon link and the og:/twitter: block would all be dead
+   references pointing at the live site. Strip them. */
+let dropped = 0;
+html = html.replace(/^[ \t]*<meta (?:property="og:|name="twitter:)[^>]*>\r?\n/gm, () => { dropped++; return ""; });
+html = html.replace(/^[ \t]*<link rel="(?:canonical|icon)"[^>]*>\r?\n/gm, () => { dropped++; return ""; });
+html = html.replace(/^[ \t]*<!-- Link preview\.[\s\S]*?-->\r?\n/m, "");
+if (dropped) console.log(`  stripped ${dropped} site-only head tag(s)`);
 
 const MIME = { webp: "image/webp", png: "image/png", jpg: "image/jpeg", jpeg: "image/jpeg", svg: "image/svg+xml" };
 const seen = new Map();

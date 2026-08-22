@@ -173,6 +173,8 @@ PORTFOLIO/
 │   └── plates.py            # Gemini source -> shipping .webp (crop, grade, encode)
 ├── public/
 │   ├── mockup.html          # a copy of design/mockup.html — THIS IS WHAT IS SERVED
+│   ├── favicon.svg          # the nav mark, drawn as a path
+│   ├── og-cover.jpg         # 1200x630 link preview, cut from scene-night.webp
 │   ├── scene-night.webp     # the three scene plates
 │   ├── scene-dawn.webp
 │   ├── scene-morning.webp
@@ -193,6 +195,9 @@ PORTFOLIO/
 ```
 
 `public/*.png` — the full-resolution scene sources, ~36 MB — are gitignored. Only the `.webp` ship.
+That rule is why the favicon is `.svg` and the link preview is `.jpg`: a `.png` of either would be
+silently dropped by git and 404 in production. The preview is cut from `scene-night.webp` rather
+than the PNG source, which still carries the SynthID watermark.
 
 **`public/mockup.html` is the deployed site.** It is a copy: edit `design/mockup.html`, then
 `cp design/mockup.html public/mockup.html`, or the two drift.

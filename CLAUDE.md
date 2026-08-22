@@ -172,6 +172,22 @@
   overflow at every one, tab bar absent at 1440, all four canvases resizing, waveform still
   playing. Re-run that sweep after any layout change; the probe scripts were scratch, but the
   check is `document.documentElement.scrollWidth > clientWidth` at each width.
+- **The page's `<title>` is `Dhanush Rathinavelu — Data Scientist`** (2026-08-22). It used to be
+  `Blueprint`, the design codename, which is what the browser tab showed on the live site. The
+  codename now survives only as the *Artifact's* name — see the build-artifact rule below.
+- **`public/favicon.svg` and `public/og-cover.jpg` must stay `.svg` and `.jpg`.**
+  `.gitignore:83` is `public/*.png`, so a PNG icon or preview image is silently never committed and
+  404s in production with no error anywhere. Do not "upgrade" either to PNG.
+- **Regenerate `og-cover.jpg` from `public/scene-night.webp`, never from `public/scene_night.png`.**
+  The `.webp` plates are the de-watermarked ones; the full-res PNG sources still carry the SynthID
+  star, which would then appear in every shared link preview. 1200×630, centre-crop to 1.905:1,
+  JPEG q82 — currently 122 KB.
+- **`og:url`, `og:image` and the canonical link hardcode `https://dhanushrv.vercel.app/`.** Open
+  Graph requires absolute URLs, so these cannot be relative. **If a custom domain is ever added,
+  all four must be updated** or every link preview keeps pointing at the vercel.app host.
+- **The favicon is a drawn path, not `<text>`.** A favicon cannot rely on Space Grotesk being
+  installed wherever it renders, so the "D" is a single `fill-rule="evenodd"` path over a
+  `#5AAFFF` rounded square. Verified legible at 16px.
 - **No rebuild is pending.** The work now is content and design edits to `design/mockup.html`,
   copied to `public/mockup.html`. Going fully static — dropping Next entirely — is the one
   open structural idea; it needs Vercel's framework preset changed in the dashboard, which is
@@ -215,6 +231,11 @@
   `node design/build-artifact.mjs <out>` — never by hand, and never into the repo source.
 - **The mockup is published at** `https://claude.ai/code/artifact/4b72e721-5d11-405c-8c50-022358b087a1`
   (title `Blueprint`). Always republish by passing that URL, or a second artifact is created.
+  **`build-artifact.mjs` rewrites the title back to the artifact's name on the way out**, from a
+  source→title map (`mockup.html`→`Blueprint`, `mockup-yc.html`→`Blueprint Light`,
+  `mockup-lede.html`→`Lede Lab`), overridable with `--title=`. Without that the artifact would be
+  renamed to the site's title on the next republish. It also strips the `og:`/`twitter:` block,
+  the canonical link and the favicon link, which are all dead references inside an artifact.
 - **`design/mockup-yc.html` is an exploration, not the design.** A YC-startup-register variant of the
   same content — white, near-monochrome, one indigo accent, no photography, typographic hero, scene
   breaks reduced to `.band`. Published separately as `Blueprint Light`,
