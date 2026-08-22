@@ -5,9 +5,12 @@
 
 ## Where things stand
 
-- **SHIPPED 2026-08-22.** `design/blueprint` was merged to `main` at `8cd6522` and deployed; the two
-  branches are identical. The live site is `public/mockup.html`, served at `/` by a `beforeFiles`
-  rewrite in `next.config.js`. The redesign is no longer a proposal — it is production.
+- **SHIPPED and current at `94cb8e6`** (2026-08-22). `main` and `design/blueprint` are identical and
+  both pushed. The live site is `public/mockup.html`, served at `/` by a `beforeFiles` rewrite in
+  `next.config.js`. The redesign is not a proposal — it is production.
+  Five deploys landed on 2026-08-22, in order: the design merge (`8cd6522`), the mobile viewport
+  fix (`4d567a7`), the React-app deletion (`7735b3e`), the toolchain removal (`b321647`), and the
+  title/favicon/link-preview work (`94cb8e6`).
 - The design is **locked**: "Blueprint" — blue-and-white product-site format, photographic
   night→morning scene. Reference: `design/mockup.html`.
 - **Typography changed 2026-08-22** — Space Grotesk (display) / DM Sans (body) / DM Mono, adopted
