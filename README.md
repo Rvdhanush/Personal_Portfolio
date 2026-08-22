@@ -14,17 +14,17 @@
 | **Design source** | [`design/mockup.html`](design/mockup.html) — full-fidelity, self-contained |
 | **What's deployed** | **The Blueprint design, live since 2026-08-22** (`main` @ `8cd6522`) |
 | **How it's served** | `public/mockup.html`, routed from `/` by a `beforeFiles` rewrite in `next.config.js` |
-| **React implementation** | **Not started.** `app/` and `components/` hold the previous design and are now dead code |
+| **React implementation** | **Cancelled 2026-08-22.** The static page is the architecture; the old React app was deleted |
 
 The redesign was approved from a static mockup rather than built in place, so the live site kept
-deploying throughout. Rather than wait for the React port, the mockup itself was put behind a
-rewrite and shipped — the port then happens without deadline pressure.
+deploying throughout. The mockup was then put behind a rewrite and shipped as-is — and on review
+that turned out to be the right end state, not a stopgap. The React port was cancelled and its
+2,298 lines removed. See [Architecture](#architecture) for why.
 
 **`design/mockup.html` and `public/mockup.html` are two copies.** Edit the design one and copy it
-across, or they drift. Both are deleted when the React port lands, along with the rewrite.
+across, or they drift. Both are permanent, as is the rewrite.
 
-**Next task:** port the page into `app/` and `components/`, taking the carried-in bugs listed at the
-bottom of this file with it.
+**Next task:** none pending. Work is content and design edits to `design/mockup.html`.
 
 ---
 
@@ -116,7 +116,7 @@ sound from filtered white noise — no audio asset, off by default.
 ### Mobile
 
 The page is served as a static file through a rewrite, which means it never passes through
-`app/layout.tsx` — and that is where Next would otherwise have injected the viewport tag. Without
+`app/layout.jsx` — and that is where Next would otherwise have injected the viewport tag. Without
 it phones fell back to a ~980px layout viewport and scaled the desktop layout down to fit, so the
 site read like a zoomed-out PDF. `design/mockup.html` now declares its own `charset` and
 `viewport` in the first two lines. **Both must survive any future edit to the top of the file.**
@@ -152,10 +152,12 @@ absent on desktop, and all four canvases resizing and animating.
 
 | | |
 |---|---|
-| Framework | Next.js 14 (App Router) |
-| Styling | Tailwind CSS — `darkMode: 'class'` |
-| Animation | Framer Motion |
-| Language | TypeScript (strict) |
+| The page | One self-contained HTML file — markup, CSS and vanilla JS |
+| Styling | Hand-written CSS with custom properties. No framework |
+| Animation | Canvas + `requestAnimationFrame`, gated on IntersectionObserver |
+| Fonts | Google Fonts — Space Grotesk, DM Sans, DM Mono, Anek Tamil. The only external runtime dependency |
+| Server | Next.js 14, used *only* for the rewrite that serves the file |
+| Dependencies | 3 direct: `next`, `react`, `react-dom` (19 packages installed) |
 | Deployment | Vercel, auto-deploy from `main` (~2 min, no `vercel.json`) |
 
 ---
@@ -164,41 +166,43 @@ absent on desktop, and all four canvases resizing and animating.
 
 ```
 PORTFOLIO/
-├── app/                  # ← previous design, awaiting rebuild
-│   ├── globals.css
-│   ├── layout.tsx
-│   └── page.tsx
-├── components/           # ← previous design, awaiting rebuild
 ├── design/
-│   ├── mockup.html          # locked design, single source of truth
+│   ├── mockup.html          # THE SITE — single source of truth
+│   ├── mockup-yc.html       # a variant, exploration only
 │   ├── build-artifact.mjs   # inlines the plates for the published Artifact
 │   └── plates.py            # Gemini source -> shipping .webp (crop, grade, encode)
-├── hooks/useMobile.ts
-├── lib/                  # empty — content + motion modules land here
-├── public/               # *.png sources are gitignored; only .webp ships
-│   ├── scene-night.webp
+├── public/
+│   ├── mockup.html          # a copy of design/mockup.html — THIS IS WHAT IS SERVED
+│   ├── scene-night.webp     # the three scene plates
 │   ├── scene-dawn.webp
 │   ├── scene-morning.webp
 │   ├── crop-field.webp      # About canvas
 │   ├── exp-satellite.webp   # CropIn role
-│   ├── exp-earth.webp       # CropIn role
+│   ├── exp-earth.webp
 │   ├── asr-writeup.webp     # Applied Research
 │   ├── exp-studio.webp      # InCruiter role
-│   ├── exp-call.webp        # InCruiter role
+│   ├── exp-call.webp
 │   ├── exp-street.webp      # Schnell Energy role
-│   ├── exp-node.webp        # Schnell Energy role
+│   ├── exp-node.webp
 │   ├── kavach-site.webp     # Projects
 │   └── Dhanush_Rathinavelu.pdf
-└── tailwind.config.js
+├── app/                  # two stubs; next build needs a route, neither renders
+│   ├── layout.jsx
+│   └── page.jsx
+└── next.config.js        # the rewrite that serves public/mockup.html at /
 ```
 
-The mockup's plates are root-absolute (`/scene-night.webp`), so `file://` and a repo-root server both
-404 them. Serve `public/` as the document root instead:
+`public/*.png` — the full-resolution scene sources, ~36 MB — are gitignored. Only the `.webp` ship.
+
+**`public/mockup.html` is the deployed site.** It is a copy: edit `design/mockup.html`, then
+`cp design/mockup.html public/mockup.html`, or the two drift.
+
+To review locally, use a production build — rewrites and static-file resolution differ from
+`next dev`:
 
 ```bash
-cp design/mockup.html public/          # temporary; delete it afterwards
-python -m http.server 3005 --directory public
-# → http://localhost:3005/mockup.html
+npm run build && npm start
+# → http://localhost:3000
 ```
 
 The published Artifact is a **second form** of the same page, with all eight images inlined as base64
@@ -207,23 +211,28 @@ inline into `design/mockup.html` itself.
 
 ---
 
-## Implementation plan
+## Architecture
 
-Ordered so the visual rebuild is safe:
+**One static HTML file, served by a Next.js rewrite.** `next.config.js` rewrites `/` to
+`/mockup.html` under `beforeFiles`, which runs ahead of the App Router — so it beats `app/page.jsx`
+(an `afterFiles` rewrite would silently lose). `app/` holds two stubs only because `next build`
+fails without a root layout and one route.
 
-1. Extract all inline component data to `lib/content.ts`; one shared motion variant set in `lib/motion.ts`
-   (currently duplicated across 8 components with no easing specified).
-2. Rewrite `tailwind.config.js` tokens; wire the four fonts as CSS variables in `app/layout.tsx`
-   (`font-sans` still points at a bare `'Inter'` string — which never resolved, and is now the wrong
-   family too: the page uses Space Grotesk / DM Sans / DM Mono / Anek Tamil).
-3. **Replace the `max-width: 768px` block in `globals.css`** (lines 22–58). It kills all motion below
-   768px with `transform: none !important` on `*` and will break every transform in the new design.
-   Use `prefers-reduced-motion` plus Framer's `useReducedMotion` instead — then re-verify the bug it
-   was masking, where sections rendered blank on direct hash navigation.
-4. Build the scene canvas and panel primitives, compose on a temporary `app/preview` route, then swap.
+The page is self-contained: ~1,670 lines of markup, CSS and vanilla JS in one file, with Google
+Fonts as its only external runtime dependency. The JavaScript is canvas work — rain and beads over
+the scene plates, the parcel-detection overlay, the WER chart, the playing waveform — driven by one
+rAF loop gated on IntersectionObserver and `visibilitychange`.
 
-**Also carried:** `Contact.tsx` has no dark variants and stays white in dark mode; six dead `'#'`
-links; footer reads © 2025; `useMobile` flashes desktop-first on hydration.
+**There was a React version. It was deleted on 2026-08-22 and is not coming back.** It sat unused
+behind the rewrite while its `package.json`, written 2025-08-29 and never touched since, drifted
+until all 14 dependencies were behind — Next 14→16, React 18→19, Tailwind 3→4, framer-motion 10→13
+— carrying 13 audit findings. The static page needed nothing across that same year. It is also the
+wrong shape for React: ~600 of its lines are imperative canvas and rAF code, which React makes
+harder rather than easier. Removing it took direct dependencies 14 → 3 and `node_modules`
+335 → 19 packages.
+
+React would be the right call the day this grows a blog, per-project routes, or forms. It has none
+of those, and a portfolio is not an app.
 
 ---
 
@@ -232,7 +241,7 @@ links; footer reads © 2025; `useMobile` flashes desktop-first on hydration.
 ```bash
 npm install
 npm run build && npm start    # http://localhost:3000 — serves the live page
-npm run dev                   # the React app; NOT what is deployed
+npm run dev                   # dev server; rewrites behave differently, do not trust it
 ```
 
 **Use the production build to check the site.** `/` is served by a `beforeFiles` rewrite pointing at

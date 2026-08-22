@@ -18,23 +18,25 @@
   `font-weight: 800` display rules dropped to `700`. **Do not restore either** — they would be CSS
   asking for axes and weights the font does not have. `body` keeps `opsz 16`; DM Sans has the axis.
   Display tracking was loosened for the wider face (headings `-.032em → -.022em`).
-- **`app/` and `components/` still hold the previous design.** Nothing has been rebuilt yet.
+- **`app/` holds two stubs and nothing else.** `components/` was deleted 2026-08-22 with the
+  React port; see the Rules section.
 - **Content architecture, reordered 2026-08-22.** `design/mockup.html` now carries:
   `Hero → About → Experience → **Applied Research** → [break] → Projects → [break] → Skills →
   Leadership → Certifications → Contact`, with the nav matching:
   `About · Experience · Applied Research · Projects · Skills`.
-  **Two earlier notes here are now void:** Applied Research no longer sits immediately after the
-  hero, and the order **no longer follows `app/page.tsx`** (which renders About → Skills →
-  Experience). The mockup diverges deliberately — **the rebuild follows the mockup**, not the
-  deployed order.
+  **An earlier note here is now void:** Applied Research no longer sits immediately after the
+  hero. The old warning that the order diverged from `app/page.tsx` (About → Skills → Experience)
+  is moot — that file renders nothing now, and the mockup is the only order there is.
   Scene breaks stay attached to the sections they close: the taxonomy break after Applied Research,
   the README break after Projects. This puts only Projects between the two breaks, which was
   considered and accepted.
   `sec-alt` follows the *position*, not the section — panels alternate background, so any future
   reorder must re-check that no two neighbours match. The run is currently
   about(alt) / experience / research(alt) / projects / skills(alt) / leadership / certifications(alt).
-- **Every section but the hero and Applied Research takes its content from the deployed site**
-  (`components/*.tsx`). Do not invent copy for them — read the component and use what is there.
+- **Section copy came originally from the old React components**, which no longer exist. The
+  page itself is now the only source — read `design/mockup.html` and edit what is there. **Do not
+  invent replacement copy.** If you genuinely need the original wording, it is in git history:
+  `git show 7735b3e^:components/Experience.tsx`.
 - **Applied Research is ONE section, ~290 words, four beats**: why this / what I did / what it
   achieved / what's next, on the `.arc` rail with the scroll-driven WER readout (0.964 → 0.564).
   Then a drawn results chart (`#wchart`) beside the waveform specimen panel, then the published
@@ -139,7 +141,7 @@
 - **Mobile was broken until 2026-08-22, and the cause was a missing `<meta name="viewport">`** —
   the file had no `<meta>` tags at all. Phones fell back to a ~980px layout viewport and scaled the
   desktop layout down, so the site read as a zoomed-out PDF. The old React site was fine because
-  Next injects the tag by default from `app/layout.tsx`; the `beforeFiles` rewrite serves the raw
+  Next injects the tag by default from `app/layout.jsx`; the `beforeFiles` rewrite serves the raw
   static file and skips it. `design/mockup.html` now opens with its own `charset` + `viewport`.
   **Never edit the top of the file without preserving both lines** — losing them silently
   reintroduces the whole bug, and it is invisible on desktop.
@@ -170,19 +172,36 @@
   overflow at every one, tab bar absent at 1440, all four canvases resizing, waveform still
   playing. Re-run that sweep after any layout change; the probe scripts were scratch, but the
   check is `document.documentElement.scrollWidth > clientWidth` at each width.
-- **Next phase is component implementation** in `app/` and `components/`.
+- **No rebuild is pending.** The work now is content and design edits to `design/mockup.html`,
+  copied to `public/mockup.html`. Going fully static — dropping Next entirely — is the one
+  open structural idea; it needs Vercel's framework preset changed in the dashboard, which is
+  not in this repo, so it must be done deliberately and not as a side effect.
 
 ## Rules
 
-- **`app/` and `components/` are dead code, and the React port is the next task.** Nothing reaches
-  them: the rewrite serves the static page instead. The old "do not modify them yet, the rebuild
-  waits on content decisions" rule is **retired** — content is settled and shipped. Porting the
-  page into components is now the work, and when it lands, delete both the rewrite in
-  `next.config.js` and `public/mockup.html`.
-  **The port must carry the mobile work across**: `app/layout.tsx` gets the viewport tag back for
-  free from Next, but `.tabs`, the `svh` ordering, the `minmax(0,1fr)` collapses and
-  `scroll-margin-top` are all in the static file only. `components/MobileBottomNav.tsx` already
-  exists and is the closest starting point for the tab bar.
+- **The React port is CANCELLED, and the static page is the architecture** (2026-08-22). Do not
+  re-propose it. `components/`, `hooks/`, `lib/`, `app/globals.css`, `tailwind.config.js` and
+  `postcss.config.js` were deleted — 2,298 lines — along with framer-motion, lucide-react,
+  tailwindcss, autoprefixer, postcss, and then the whole TypeScript/ESLint toolchain.
+  Direct dependencies went 14 → 3, `node_modules` 335 → 19 packages, the lockfile 6,032 → 427
+  lines, `npm audit` 13 → 2.
+  **Why**, so it is not relitigated: `package.json` was written 2025-08-29 and never touched again,
+  and within a year every one of its 14 dependencies was behind — Next 14→16, React 18→19,
+  Tailwind 3→4, framer-motion 10→13. The static page needed nothing in that same year; its only
+  external runtime dependency is Google Fonts. And the page is the wrong shape for React: 600 of
+  its ~1,670 lines are canvas drawing, rAF loops and IntersectionObservers, which in React become
+  `useEffect`/`useRef` fighting the render cycle.
+  React would be the right answer the day this grows a blog, per-project routes or forms. It has
+  none of those.
+- **`app/layout.jsx` and `app/page.jsx` are stubs and must stay.** The App Router needs a root
+  layout and at least one route or `next build` fails. Neither renders — the `beforeFiles` rewrite
+  runs ahead of them. Do not put content in them.
+- **The rewrite in `next.config.js` is PERMANENT.** The old rule said to delete it and
+  `public/mockup.html` when the port landed; there is no port, so both stay for good. The rewrite
+  is the only reason the site works — treat it as load-bearing.
+- **Two `npm audit` findings remain, both against `next` itself**, needing Next 16 (breaking).
+  Left deliberately. They are largely self-hosting concerns and this deploy is one static file
+  behind one rewrite. Fix as its own change, with the live site re-verified after.
 - **`main` is the deployed branch.** It was merged from `design/blueprint` on 2026-08-22 to put the
   new design live. Before that the standing rule was never to touch it; now, treat a push to `main`
   as a production deploy and get explicit sign-off first.
@@ -205,7 +224,7 @@
 - **`public/mockup.html` IS THE DEPLOYED SITE** as of 2026-08-22 — do **not** delete it. Earlier
   sessions treated it as scratch and removed it after previewing; that rule is reversed.
   `next.config.js` rewrites `/` to it in `beforeFiles`, which runs ahead of Next's route handlers so
-  it beats `app/page.tsx` (an `afterFiles` rewrite would silently lose). **It is a copy** — edit
+  it beats `app/page.jsx` (an `afterFiles` rewrite would silently lose). **It is a copy** — edit
   `design/mockup.html`, then `cp design/mockup.html public/mockup.html`, or the two drift.
   When the React port lands, delete the rewrite and this copy together.
 - **To review locally:** `npm run build && npm start`, then `localhost:3000`. Use a production
@@ -232,13 +251,12 @@ These were tried and rejected for concrete reasons. Re-suggesting them wastes a 
 - **Austere monochrome editorial minimalism.** Explored across three earlier directions and
   rejected. The brief is a vivid product-site register, referenced to razorpay.com.
 
-## Known issues carried into the rebuild
+## Known issues
 
-- `globals.css` lines 22–58 kill all motion below 768px with `transform: none !important` on `*`.
-  This will break every transform in the new design. Replace with `prefers-reduced-motion` plus
-  Framer's `useReducedMotion` — then re-verify the bug it was masking (sections rendering blank on
-  direct hash navigation).
-- `tailwind.config.js` points `font-sans` at a bare `'Inter'` string that never resolves.
-- `Contact.tsx` has no dark variants and stays white in dark mode.
-- Six dead `'#'` links. Footer reads © 2025.
-- The `itemVariants` / `containerVariants` pair is duplicated across 8 components with no easing.
+- `README.md` still describes an "optional ambient rain toggle" in its Motion section; the ambient
+  rain was removed entirely. Not yet corrected.
+
+*(The previous list here — `globals.css` killing motion below 768px, `tailwind.config.js` pointing
+at a bare `'Inter'`, `Contact.tsx` having no dark variants, six dead `'#'` links, the duplicated
+`itemVariants`/`containerVariants` pair — is gone: every one of those files was deleted with the
+React app on 2026-08-22.)*
