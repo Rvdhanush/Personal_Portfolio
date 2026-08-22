@@ -136,6 +136,40 @@
 - **`#wchart` draws name-and-value on one line, full-width bar underneath.** It used a fixed label
   gutter (`m.w * 0.34`) with unmeasured text, so `Whisper-tamil-medium` and `Whisper-small + LoRA`
   were painted over by the track. Never reintroduce a fixed label gutter there.
+- **Mobile was broken until 2026-08-22, and the cause was a missing `<meta name="viewport">`** —
+  the file had no `<meta>` tags at all. Phones fell back to a ~980px layout viewport and scaled the
+  desktop layout down, so the site read as a zoomed-out PDF. The old React site was fine because
+  Next injects the tag by default from `app/layout.tsx`; the `beforeFiles` rewrite serves the raw
+  static file and skips it. `design/mockup.html` now opens with its own `charset` + `viewport`.
+  **Never edit the top of the file without preserving both lines** — losing them silently
+  reintroduces the whole bug, and it is invisible on desktop.
+  Mobile is ~90% of this site's traffic, so treat a mobile regression as a production outage.
+- **Eleven media queries had never fired once** before that fix (980px was wider than every
+  breakpoint). The mobile layout was written but dormant, so the first real check happened
+  2026-08-22. Four structural things came out of it:
+  - **`.tabs` is the mobile navigation** — a fixed bottom bar, shown below 900px where `.nav-mid`
+    is hidden, never both. Five destinations with inline SVG icons; the active item is tracked in
+    `tabScroll()`, hung off the existing `readScroll()` rather than given a second observer.
+    Labels match the desktop nav exactly — **"Applied Research" wraps to two lines on purpose**,
+    because "Research" alone does not read as the section (same reason as the desktop nav).
+    It stays visible under `prefers-reduced-motion`: it is navigation, not decoration.
+  - **`vh` first, `svh` second** on `.scene` and `.brk`. They were written the other way round, so
+    `vh` won everywhere and `svh` was dead code — the hero overshot the visible viewport as the
+    mobile URL bar retracted. Do not "tidy" the duplicate declarations; the pair is the fallback.
+  - **Never write a bare `1fr` in a mobile collapse rule.** `1fr` is `minmax(auto,1fr)` and honours
+    the item's content minimum; one `.prow` item refused to shrink and dragged the document 27px
+    past the screen. All six collapse rules use `minmax(0,1fr)`.
+  - **`scroll-margin-top` on the section targets**, set from `--navh`. There was none anywhere, so
+    with a sticky nav every anchor landed with its heading underneath it.
+- Smaller mobile fixes, same date: `.job-when` wraps below 400px (the date pill could not fit
+  320px and, being `nowrap`, widened the document); `.fcols` holds two columns down to 360px rather
+  than dropping to one below 480px (one column ran the footer to three screens); `.ann a` is
+  `nowrap` so "Get in touch →" keeps its arrow; skill separators use `&nbsp;<i>&middot;</i> ` so a
+  `·` never opens a wrapped line.
+- **Verified at 320 / 360 / 390 / 414 / 768 / 1440** with headless Chrome — zero horizontal
+  overflow at every one, tab bar absent at 1440, all four canvases resizing, waveform still
+  playing. Re-run that sweep after any layout change; the probe scripts were scratch, but the
+  check is `document.documentElement.scrollWidth > clientWidth` at each width.
 - **Next phase is component implementation** in `app/` and `components/`.
 
 ## Rules
@@ -145,6 +179,10 @@
   waits on content decisions" rule is **retired** — content is settled and shipped. Porting the
   page into components is now the work, and when it lands, delete both the rewrite in
   `next.config.js` and `public/mockup.html`.
+  **The port must carry the mobile work across**: `app/layout.tsx` gets the viewport tag back for
+  free from Next, but `.tabs`, the `svh` ordering, the `minmax(0,1fr)` collapses and
+  `scroll-margin-top` are all in the static file only. `components/MobileBottomNav.tsx` already
+  exists and is the closest starting point for the tab bar.
 - **`main` is the deployed branch.** It was merged from `design/blueprint` on 2026-08-22 to put the
   new design live. Before that the standing rule was never to touch it; now, treat a push to `main`
   as a production deploy and get explicit sign-off first.

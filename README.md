@@ -113,6 +113,39 @@ Reveal on scroll (`opacity` + 14px rise, 550ms), counters that run once, hover l
 a nav that goes transparent over the hero. An optional **ambient rain** toggle synthesises the
 sound from filtered white noise — no audio asset, off by default.
 
+### Mobile
+
+The page is served as a static file through a rewrite, which means it never passes through
+`app/layout.tsx` — and that is where Next would otherwise have injected the viewport tag. Without
+it phones fell back to a ~980px layout viewport and scaled the desktop layout down to fit, so the
+site read like a zoomed-out PDF. `design/mockup.html` now declares its own `charset` and
+`viewport` in the first two lines. **Both must survive any future edit to the top of the file.**
+
+That fix also switched on eleven media queries that had never fired, since 980px was wider than
+every breakpoint in the sheet. What that exposed, and how it is handled:
+
+- **Navigation.** `.nav-mid` is hidden below 900px and the `Résumé` button below 560px, which left
+  a phone with no way to reach any section. A fixed **`.tabs` bottom bar** takes over below 900px —
+  five destinations, inline SVG icons, active item tracked from `readScroll()` rather than a second
+  observer. Labels match the desktop nav exactly; "Applied Research" wraps to two lines rather than
+  shortening to "Research", which does not read as the section.
+- **`svh`, not `vh`.** `.scene` and `.brk` wrote their fallback backwards (`92svh` then `92vh`), so
+  the later `vh` won everywhere and `svh` was dead code. On a phone `vh` measures against the
+  viewport with the URL bar retracted, so the hero overshot what was visible. Order is now
+  `vh` first, `svh` second.
+- **`minmax(0,1fr)`, not `1fr`.** Every mobile column-collapse used a bare `1fr`, which is
+  `minmax(auto,1fr)` and honours a grid item's content minimum. One `.prow` item refused to shrink
+  and dragged the whole document 27px wider than the screen. All six collapse rules are explicit now.
+- **Anchor offset.** No `scroll-margin-top` existed anywhere, so with a sticky nav every anchor
+  landed with its heading tucked underneath. The section targets now carry it, set from `--navh`.
+- Smaller: `.job-when` may wrap below 400px (its date pill could not fit 320px and, being `nowrap`,
+  widened the document); the footer holds two columns down to 360px instead of one below 480px;
+  the announcement link no longer breaks before its arrow; and the skill separators bind to the
+  word on their left so a `·` never opens a line.
+
+Verified at 320 / 360 / 390 / 414 / 768 / 1440 — no horizontal overflow at any of them, tab bar
+absent on desktop, and all four canvases resizing and animating.
+
 ---
 
 ## Tech stack
